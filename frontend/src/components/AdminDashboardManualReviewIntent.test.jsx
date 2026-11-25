@@ -146,6 +146,8 @@ describe('Admin Manual Review publication intent safeguard', () => {
     act(() => root.unmount());
     container.remove();
     localStorage.clear();
+    publicArticle.image = '';
+    delete publicArticle.image_dimensions;
     AbortSignal.timeout = originalAbortTimeout;
     global.fetch = originalFetch;
     global.ResizeObserver = originalResizeObserver;
@@ -250,6 +252,78 @@ describe('Admin Manual Review publication intent safeguard', () => {
     });
     await flush();
   };
+
+  const changeImage = image => act(() => {
+    setControlValue(getEditor().querySelector('[data-testid="article-image-input"]'), image);
+  });
+
+  const loadPreview = (preview, width, height) => {
+    Object.defineProperties(preview, {
+      naturalWidth: { configurable: true, value: width },
+      naturalHeight: { configurable: true, value: height },
+    });
+    preview.dispatchEvent(new Event('load'));
+  };
+
+  const openPublicImageEditor = async () => {
+    await renderDashboard();
+    await click(container.querySelector('[data-testid="tab-articles"]'));
+    await click(container.querySelector('[data-testid="edit-article-public-article-id"]'));
+  };
+
+  test('captures a newly created portrait from the already loaded Admin preview', async () => {
+    await renderDashboard();
+    await click(container.querySelector('[data-testid="tab-articles"]'));
+    await click(Array.from(container.querySelectorAll('button')).find(button => button.textContent.trim() === 'Add Article'));
+    await act(async () => {
+      setControlValue(getEditor().querySelector('[data-testid="article-title-input"]'), 'Verified local article');
+      setControlValue(getEditor().querySelector('[data-testid="article-content-input"]'), 'Verified content.');
+    });
+    const image = 'https://example.test/new-portrait.jpg';
+    changeImage(image);
+    act(() => loadPreview(getEditor().querySelector('img[alt="Preview"]'), 640, 800));
+    await click(getEditor().querySelector('[data-testid="submit-article-button"]'));
+    const [, options] = global.fetch.mock.calls.find(([, value]) => value?.method === 'POST');
+    expect(JSON.parse(options.body).image_dimensions).toEqual({ url: image, width: 640, height: 800 });
+    expect(options.headers.Authorization).toBe('Bearer test-admin-token');
+  });
+
+  test('retains saved dimensions during an unrelated edit before preview load', async () => {
+    publicArticle.image = 'https://example.test/existing.jpg';
+    publicArticle.image_dimensions = { url: publicArticle.image, width: 600, height: 900 };
+    await openPublicImageEditor();
+    act(() => setControlValue(getEditor().querySelector('[data-testid="article-title-input"]'), 'Updated title'));
+    await click(getEditor().querySelector('[data-testid="submit-article-button"]'));
+    expect(JSON.parse(putCalls()[0][1].body).image_dimensions).toEqual(publicArticle.image_dimensions);
+  });
+
+  test.each([false, true])('ignores delayed old-image load after URL replacement; new image loads=%s', async loaded => {
+    publicArticle.image = 'https://example.test/old.jpg';
+    publicArticle.image_dimensions = { url: publicArticle.image, width: 640, height: 800 };
+    await openPublicImageEditor();
+    const oldPreview = getEditor().querySelector('img[alt="Preview"]');
+    const image = 'https://example.test/replacement.jpg';
+    // Both events occur before the render commits: the old closure must not win.
+    act(() => {
+      setControlValue(getEditor().querySelector('[data-testid="article-image-input"]'), image);
+      loadPreview(oldPreview, 640, 800);
+    });
+    expect(getEditor().querySelector('img[alt="Preview"]')).not.toBe(oldPreview);
+    if (loaded) act(() => loadPreview(getEditor().querySelector('img[alt="Preview"]'), 750, 1000));
+    await click(getEditor().querySelector('[data-testid="submit-article-button"]'));
+    const payload = JSON.parse(putCalls()[0][1].body);
+    expect(payload.image).toBe(image);
+    if (loaded) expect(payload.image_dimensions).toEqual({ url: image, width: 750, height: 1000 });
+    else expect(payload).not.toHaveProperty('image_dimensions');
+  });
+
+  test.each([0, 2.5])('does not send invalid preview dimensions: %s', async width => {
+    publicArticle.image = 'https://example.test/invalid.jpg';
+    await openPublicImageEditor();
+    act(() => loadPreview(getEditor().querySelector('img[alt="Preview"]'), width, 800));
+    await click(getEditor().querySelector('[data-testid="submit-article-button"]'));
+    expect(JSON.parse(putCalls()[0][1].body)).not.toHaveProperty('image_dimensions');
+  });
 
   test('shows the Manual Review-only notice and confirmation without losing edited fields on cancel', async () => {
     const editor = await openEditedManualReview();

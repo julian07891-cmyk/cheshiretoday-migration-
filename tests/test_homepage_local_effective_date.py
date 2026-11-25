@@ -36,6 +36,7 @@ PROJECTION = {
     "author": 1, "publishedDate": 1, "created_at": 1, "image": 1,
     "tags": 1, "featured": 1, "source": 1, "source_url": 1,
     "scope": 1, "is_local_source": 1, "location": 1, "priority_location": 1,
+    "image_dimensions": 1,
 }
 
 
@@ -253,6 +254,7 @@ def test_fallback_does_not_guarantee_selection_beyond_boundary(install):
 def test_visibility_editorial_force_live_and_response_contracts(install):
     moment = "2026-11-12T10:00:00Z"
     good = _local_story(1, moment)
+    good["image_dimensions"] = {"url": good["image"], "width": 640, "height": 800}
     archived = _local_story(2, moment, archived=True)
     hidden = _local_story(3, moment, manual_review_hidden_from_public=True)
     podcast = _local_story(4, moment, title="Podcast: Cheshire civic information")
@@ -261,6 +263,7 @@ def test_visibility_editorial_force_live_and_response_contracts(install):
     response = homepage()
     identifiers = {item["id"] for item in response}
     assert str(good["_id"]) in identifiers
+    assert next(item for item in response if item["id"] == str(good["_id"]))["image_dimensions"] == good["image_dimensions"]
     assert str(forced["_id"]) in identifiers
     assert not {str(item["_id"]) for item in (archived, hidden, podcast)} & identifiers
     assert set(selected(collection)) == {good["_id"], podcast["_id"], forced["_id"]}

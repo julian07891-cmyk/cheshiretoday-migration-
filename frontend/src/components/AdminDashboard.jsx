@@ -23,6 +23,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from './ui/dialog';
 import { Calendar } from './ui/calendar';
 import { buildArticleUrl } from '../utils/articleUrl';
+import { getArticleImageDimensions } from '../utils/articleImageDimensions';
 import { runBulkArchive } from '../services/adminBulkArchive';
 import {
   archiveSelectedArticles,
@@ -229,6 +230,7 @@ const AdminDashboard = ({ onBack }) => {
     content: '',
     category: 'Local News',
     image: '',
+    image_dimensions: null,
     author: 'Cheshire Today',
     source: '',
     source_url: '',
@@ -1377,6 +1379,7 @@ const AdminDashboard = ({ onBack }) => {
           content: draft.content || article.content || '',
           category: draft.category || article.category || 'Local News',
           image: article.image || '',
+          image_dimensions: getArticleImageDimensions(article),
           author: article.author || 'Cheshire Today',
           source: article.source === 'Manual Entry' ? '' : (article.source || ''),
           source_url: article.source_url || article.sourceUrl || '',
@@ -1512,6 +1515,7 @@ const AdminDashboard = ({ onBack }) => {
       content: '',
       category: 'Local News',
       image: '',
+      image_dimensions: null,
       author: 'Cheshire Today',
       source: '',
       source_url: '',
@@ -1538,6 +1542,7 @@ const AdminDashboard = ({ onBack }) => {
       content: article.content || '',
       category: article.category || 'Local News',
       image: article.image || '',
+      image_dimensions: getArticleImageDimensions(article),
       author: article.author || 'Cheshire Today',
       source: article.source === 'Manual Entry' ? '' : (article.source || ''),
       source_url: article.source_url || article.sourceUrl || '',
@@ -1581,6 +1586,9 @@ const AdminDashboard = ({ onBack }) => {
         ...articleForm,
         tags: articleForm.tags.split(',').map(t => t.trim()).filter(t => t)
       };
+      const dimensions = getArticleImageDimensions(articleForm);
+      if (dimensions) payload.image_dimensions = dimensions;
+      else delete payload.image_dimensions;
 
       const response = await fetch(url, {
         method,
@@ -6426,16 +6434,32 @@ const handleDeleteArticle = async (articleId) => {
               <Input
                 id="image"
                 value={articleForm.image}
-                onChange={(e) => setArticleForm({...articleForm, image: e.target.value})}
+                onChange={(e) => {
+                  const image = e.target.value;
+                  setArticleForm(current => ({ ...current, image, image_dimensions: null }));
+                }}
                 placeholder="https://example.com/image.jpg (optional)"
                 data-testid="article-image-input"
               />
               {articleForm.image && (
                 <div className="mt-2">
                   <img 
-                    src={articleForm.image} 
+                    key={articleForm.image}
+                    src={articleForm.image.trim()}
                     alt="Preview" 
                     className="h-32 w-auto object-cover rounded-lg border"
+                    onLoad={(e) => {
+                      const preview = e.currentTarget;
+                      const image = preview.getAttribute('src');
+                      const dimensions = getArticleImageDimensions({
+                        image,
+                        image_dimensions: { url: image, width: preview.naturalWidth, height: preview.naturalHeight }
+                      });
+                      if (!dimensions) return;
+                      // Compare against current form state, not this callback's render.
+                      setArticleForm(current => current.image.trim() === image
+                        ? { ...current, image_dimensions: dimensions } : current);
+                    }}
                     onError={(e) => { e.target.style.display = 'none'; }}
                   />
                 </div>

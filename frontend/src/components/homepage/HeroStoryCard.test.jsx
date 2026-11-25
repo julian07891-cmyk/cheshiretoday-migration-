@@ -172,3 +172,18 @@ test("ignores invalid supplied dimensions and keeps the existing fallback", () =
   expect(container.querySelector("img").parentElement.classList.contains("aspect-[21/10]")).toBe(true);
   expect(container.querySelector("img").getAttribute("width")).toBe("1200");
 });
+
+test.each([[640, 800], [600, 900], [1200, 675]])(
+  "keeps the supplied frame ratio across uncached loading: %s x %s", (width, height) => {
+    render({ imageWidth: width, imageHeight: height });
+    const frame = container.querySelector("img").parentElement;
+    const ratio = frame.style.getPropertyValue("--hero-image-ratio");
+    const portrait = height > width;
+    expect(ratio).toBe(portrait ? `${width} / ${height}` : "");
+    expect(container.querySelector('img').naturalWidth).toBe(0);
+    loadImage(width, height);
+    expect(frame.style.getPropertyValue("--hero-image-ratio")).toBe(ratio);
+    expect(frame.classList.contains('aspect-[21/10]')).toBe(!portrait);
+    expect(frame.classList.contains('md:aspect-[4/3]')).toBe(true);
+  }
+);

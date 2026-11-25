@@ -587,12 +587,31 @@ class JobResponse(BaseModel):
     job_id: Optional[str] = None
 
 # Manual Article Creation
+class ArticleImageDimensions(BaseModel):
+    model_config = {"extra": "forbid"}
+    url: str = Field(strict=True, min_length=1)
+    width: int = Field(strict=True, gt=0, le=9007199254740991)
+    height: int = Field(strict=True, gt=0, le=9007199254740991)
+
+
+def matching_article_image_dimensions(image_url, metadata):
+    """Keep only well-formed dimensions bound to the exact resolved image URL."""
+    if not image_url or metadata is None:
+        return None
+    try:
+        dimensions = ArticleImageDimensions.model_validate(metadata)
+    except (ValueError, TypeError):
+        return None
+    return dimensions.model_dump() if dimensions.url == image_url else None
+
+
 class ManualArticleCreate(BaseModel):
     title: str
     summary: Optional[str] = None
     content: str
     category: str
     image: Optional[str] = None
+    image_dimensions: Optional[ArticleImageDimensions] = None
     author: Optional[str] = "Cheshire Today"
     source: Optional[str] = None
     source_url: Optional[str] = None
@@ -5168,7 +5187,8 @@ async def get_articles(
                     '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                     'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                     'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                    'location': 1, 'priority_location': 1, 'force_live': 1
+                    'location': 1, 'priority_location': 1, 'force_live': 1,
+                    'image_dimensions': 1
                 }
             ).sort([('created_at', -1), ('publishedDate', -1)]).limit(limit*5).to_list(limit*5)
             if homepage_timing_enabled:
@@ -5181,7 +5201,7 @@ async def get_articles(
                 '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                 'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                 'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                'location': 1, 'priority_location': 1
+                'location': 1, 'priority_location': 1, 'image_dimensions': 1
             }
             if exact_homepage_list_request:
                 # As in Local chronology, accept only BSON dates/parseable strings.
@@ -5224,7 +5244,7 @@ async def get_articles(
                     '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                     'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                     'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                    'location': 1, 'priority_location': 1
+                    'location': 1, 'priority_location': 1, 'image_dimensions': 1
                 }
             ).sort([('created_at', -1), ('publishedDate', -1)]).limit(uk_candidate_limit).to_list(uk_candidate_limit)
             if homepage_timing_enabled:
@@ -5500,7 +5520,8 @@ async def get_articles(
                         '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                         'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                         'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1,
-                        'is_local_source': 1, 'location': 1, 'priority_location': 1
+                        'is_local_source': 1, 'location': 1, 'priority_location': 1,
+                        'image_dimensions': 1
                     }
                 ).sort([('created_at', -1), ('publishedDate', -1)]).limit(limit * 6).to_list(limit * 6)
 
@@ -5693,6 +5714,13 @@ async def get_articles(
             homepage_timing["pre_dedupe_count"] = len(articles)
 
         for article in articles:
+            dimensions = matching_article_image_dimensions(
+                article.get("image"), article.get("image_dimensions")
+            )
+            if dimensions is None:
+                article.pop("image_dimensions", None)
+            else:
+                article["image_dimensions"] = dimensions
             article['id'] = str(article['_id'])
             del article['_id']
 
@@ -9947,6 +9975,9 @@ async def create_manual_article(article: ManualArticleCreate, authorized: bool =
             "scope": article.scope or "cheshire",
             "created_at": created_at.isoformat()
         }
+        dimensions = matching_article_image_dimensions(resolved_image, article.image_dimensions)
+        if dimensions:
+            article_doc["image_dimensions"] = dimensions
         
         # Add location if detected
         if detected_location:
@@ -10042,6 +10073,13 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
             update_doc["priority_location"] = None
         
         unset_doc = {}
+        dimensions = matching_article_image_dimensions(resolved_image, article.image_dimensions)
+        if dimensions is None and existing.get("image") == resolved_image:
+            dimensions = matching_article_image_dimensions(resolved_image, existing.get("image_dimensions"))
+        if dimensions:
+            update_doc["image_dimensions"] = dimensions
+        else:
+            unset_doc["image_dimensions"] = ""
         restored_from_manual_review = False
 
         was_manual_review = (

@@ -23,7 +23,7 @@ jest.mock("../components/AffiliateWidgets", () => ({
   AffiliateWidgetSidebar: () => <div data-amazon-sidebar />,
 }));
 jest.mock("../components/homepage/HeroStoryCard", () => (props) => (
-  <article data-hero-title={props.headline}>{props.headline}</article>
+  <article data-hero-title={props.headline} data-image-width={props.imageWidth} data-image-height={props.imageHeight}>{props.headline}</article>
 ));
 jest.mock("../components/homepage/TopStoriesGrid", () => ({ stories }) => (
   <div data-top-stories>
@@ -175,6 +175,22 @@ const makeSidebarArticle = (index, module, hoursAgo, overrides = {}) => {
 
 beforeEach(() => {
   jest.spyOn(Date, "now").mockReturnValue(SIDEBAR_NOW);
+});
+
+test.each(['valid', 'missing', 'stale', 'malformed'])("hero receives only URL-matching integer image metadata: %s", async kind => {
+  const articles = makeNeutralRecentArticles().map(article => ({
+    ...article,
+    ...(kind === 'missing' ? {} : { image_dimensions: {
+      url: kind === 'stale' ? 'https://example.test/old.jpg' : article.image,
+      width: kind === 'malformed' ? '640' : 640,
+      height: 800,
+    } }),
+  }));
+  await renderHomepage(articles);
+  const hero = container.querySelector('[data-hero-title]');
+  expect(hero).not.toBeNull();
+  expect(hero.getAttribute('data-image-width')).toBe(kind === 'valid' ? '640' : null);
+  expect(hero.getAttribute('data-image-height')).toBe(kind === 'valid' ? '800' : null);
 });
 
 test.each([1440, 390])("Finance omits unrelated fallback stories at %ipx", async width => {

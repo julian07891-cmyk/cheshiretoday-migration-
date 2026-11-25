@@ -18,6 +18,7 @@ import SubscribeSection from "../components/SubscribeSection";
 import { SubscribeInlineBanner } from "../components/JobsWidget";
 import { filterEditorialPool, isLocalPillar, isAiTechPillar, isBusinessPillar, isFinancePillar, isUkPillar, getPrimaryPillar, getDisplayCategoryForPillar } from "../utils/editorialPolicy";
 import { buildArticleUrl } from "../utils/articleUrl";
+import { getArticleImageDimensions } from "../utils/articleImageDimensions";
 
 import { FEATURES } from "../config/features";
 /* ---------- helpers ---------- */
@@ -955,6 +956,7 @@ return {
   }, [newestFirst]);
 
   const hero = selectedCategory === "All" ? (home?.hero || null) : (newestFirst?.[0] || null);
+  const heroImageDimensions = getArticleImageDimensions(hero);
 
   // Always default to arrays to prevent runtime crashes (blank page)
   const topStories = Array.isArray(home?.topStories) ? home.topStories : [];
@@ -1079,6 +1081,8 @@ return (
               {hero && (
                   <HeroStoryCard
                   image={hero.image}
+                  imageWidth={heroImageDimensions?.width}
+                  imageHeight={heroImageDimensions?.height}
                   category={getDisplayCategoryForPillar(hero) || "Local News"}
                   town={hero.location || "Cheshire"}
                   headline={hero.title || "Untitled"}

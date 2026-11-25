@@ -4,7 +4,7 @@
 > - **Operational authority:** This file, governed by [Project Master](PROJECT_MASTER.md)
 > - **Primary branch:** `full-scrape-prod`
 > - **Application baseline:** `b69fc844f6a78e77ec5f1b1473da1fa61c434e78` (`Fix homepage Local candidate effective-date ordering`)
-> - **Last repository reconciliation:** 25 November 2026, isolated mobile portrait-hero correction verified locally; review/release pending. Earlier dated production statements below are unchanged historical evidence, not a fresh Live check.
+> - **Last repository reconciliation:** 25 November 2026, isolated hero dimension-metadata correction verified offline; uncommitted, independent review/release pending. Earlier dated production statements below are unchanged historical evidence, not a fresh Live check.
 > - **Production-verification status:** Live on Render deployment `dep-dbr1v8m8bjmc7395b470`, independently observed and owner-accepted on 12 November. Both public feeds recovered all ten previously omitted article IDs; expanded iPhone Safari Latest passed chronology, Hero exclusion and deduplication. Single-query performance evidence does not close concurrent-load, long-term memory, indexing or unrelated QA findings.
 > - **Historical archive:** [Privacy-safe Project State archive](ARCHIVE/PROJECT_STATE_REDACTED_2026-08-06.md)
 > - **Project master:** [Project Master](PROJECT_MASTER.md)
@@ -56,14 +56,66 @@ inherit the previous portrait mode. Loading priority, accessibility, image-error
 hiding and editorial text/layout rules remain unchanged. No article data, source
 URLs, image files, dependencies or unrelated components change.
 
-Optional known intrinsic width/height props reserve the portrait frame before
-loading; cached browser dimensions are inspected before paint. Existing callers
-and API contracts are unchanged. A first uncached image without supplied dimensions
-can still adjust frame height after loading; zero layout shift is not claimed.
+The initial local commit `2924a8ae03befe3ec465ec446821e88b6a96e19c` supports
+intrinsic width/height props and cached browser dimensions, but the homepage supplied
+none. Independent cold-load review reproduced a 277.03px headline movement as its
+358x170.47px fallback frame grew to 358x447.5px. The offline metadata correction
+below addresses that defect only where matching dimensions are available beforehand.
 The full-width portrait intentionally increases mobile hero height and moves later
 content down rather than making the photograph a small inset.
 
-Focused tests: three assertions were RED against the contained version; all 14
+**Dimension metadata correction — local, uncommitted.** The existing Admin preview
+captures natural width/height from its already-loaded image. Optional
+`image_dimensions={url,width,height}` metadata uses strictly positive safe integers
+and the exact resolved image URL. Delayed old-preview loads cannot attach a
+measurement to a different current URL; changing the image clears the form's
+measurement. Normal unrelated edits preserve valid existing metadata. The existing
+create/update handlers validate the optional object, discard mismatched metadata,
+and unset stale dimensions when resolution changes the image. No new image fetch,
+database lookup, dependency, migration, import change or backfill is introduced.
+All four existing homepage candidate projections include the optional object;
+HomePageV1 passes only well-formed URL-matching dimensions to the unchanged hero.
+Missing/invalid metadata follows the existing legacy path. Image bytes changed
+externally at an unchanged URL can invalidate prior measurements; they are not
+cryptographically verified by the server.
+
+**API read-boundary correction — local, uncommitted.** Independent review found
+that raw stored metadata could pass through the homepage response despite being
+rejected by the existing validator. Seven response-normalisation lines now reuse
+`matching_article_image_dimensions` before serialisation: valid matching values
+are retained, while malformed, missing/invalid-size and URL-mismatched objects are
+omitted without rejecting the article or writing to storage. No query, image fetch,
+ordering, pagination, editorial rule, Admin behaviour or frontend styling changes.
+Seventeen real-ASGI-route cases use synthetic Mongo fixtures; 15 invalid-response
+cases failed RED while valid/legacy controls passed, then all passed GREEN. Full
+focused verification for this correction: 87 backend and 73 frontend tests passed.
+The previously documented historical equality guard remains deselected, not edited.
+Frontend source/build evidence and recorded portrait/landscape geometry remain
+unchanged; no build or visual investigation was repeated for this backend-only fix.
+Independent review and separate commit/release approval remain required.
+
+New verification: 90 focused frontend cases and 20 offline production-body backend
+cases passed. Related homepage/manual-save controls passed 52 cases; the historical
+whole-server/frontend equality guard against `73cdf41` was deselected, not weakened,
+because later accepted changes already supersede that scope. The Local projection
+contract adds only the new metadata field and checks response preservation.
+Production build passed using installed dependencies with output outside the
+worktree. Existing React/Browserslist and Python deprecation warnings remain.
+
+A deterministic local image-response barrier verified unloaded natural dimensions
+of 0x0 before explicit release. At 390px, supplied 640x800 dimensions reserve
+358x447.5px both before/after loading; a 600x900 portrait reserves 358x537px.
+Both produce zero headline movement. A 1200x675 landscape retains its
+358x170.47px frame and zero movement. The metadata-free portrait control still
+produces 277.03px movement. Portrait 767px and portrait/landscape 768/1440px
+checks retain expected ratios with no horizontal overflow or image-load movement.
+This measures component geometry, not complete-page CLS or live Safari behaviour.
+Legacy articles, including Delamere Manor, are not claimed fixed until a separately
+approved normal Admin edit loads the correct preview and saves its measurements.
+No production article was read or changed; no commit, push or deployment occurred
+for this metadata correction. Paused scheduler work and QA-OPS-001 remain untouched.
+
+Initial responsive-image verification: three assertions were RED against the contained version; all 14
 component cases pass after the correction. Coverage includes known/cached/invalid
 dimensions, source replacement, landscape/square/unknown dimensions and safe image
 failure. The established production build passes using installed dependencies,
