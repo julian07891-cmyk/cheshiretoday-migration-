@@ -98,12 +98,18 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function extractNamedExternalLinks(text) {
+function extractEditorialLinks(text) {
   const links = [];
   let tokenPrefix = "\uE000CT_NAMED_LINK_";
   while (text.includes(tokenPrefix)) tokenPrefix += "_";
 
-  const textWithTokens = text.replace(
+  const tokenise = (link) => {
+    const token = `${tokenPrefix}${links.length}\uE001`;
+    links.push(link);
+    return token;
+  };
+
+  let textWithTokens = text.replace(
     /\[([^\]\r\n]+)\]\((https?:\/\/[^\s<>()]+)\)/gi,
     (syntax, label, href) => {
       try {
@@ -113,18 +119,60 @@ function extractNamedExternalLinks(text) {
         return syntax;
       }
 
-      const token = `${tokenPrefix}${links.length}\uE001`;
-      links.push(
+      return tokenise(
         `<a href="${escapeHtml(href)}" target="_blank" rel="nofollow noopener noreferrer" class="underline underline-offset-2 font-semibold">${escapeHtml(label)}</a>`
       );
-      return token;
+    }
+  );
+
+  // Skip raw tags and unsupported Markdown rather than activating their URLs.
+  // Tokenise before escaping/guide substitution so neither can rewrite a link.
+  textWithTokens = textWithTokens.replace(
+    /<[^>\r\n]*>|\[[^\]\r\n]+\]\([^\r\n]*?\)|(?:https?:\/\/|www\.)[^\s<>"`\u2018\u201C\u201D]+/gi,
+    (syntax, offset, input) => {
+      if (!/^(?:https?:\/\/|www\.)/i.test(syntax)) return syntax;
+      // A prose label may end in a colon, but an outer URI scheme may not.
+      const label = input.slice(0, offset).match(/(?:^|[\s([{"'\u201C\u2018\u00AB\u2013\u2014])([a-z][a-z\d -]*):$/i);
+      const followsLabel = label && !/\b(?:javascript|vbscript|data|file|ftp|https?|mailto|tel|blob|about)\s*$/i.test(label[1]);
+      // Do not link embedded schemes, email addresses or part of another URL.
+      if (offset && !/[\s([{"'\u201C\u2018\u00AB\u2013\u2014]/.test(input[offset - 1]) && !followsLabel) return syntax;
+
+      const pairs = { ")": "(", "]": "[", "}": "{" };
+      const excess = { ")": 0, "]": 0, "}": 0 };
+      for (const character of syntax) {
+        for (const closing of Object.keys(pairs)) {
+          excess[closing] += Number(character === closing) - Number(character === pairs[closing]);
+        }
+      }
+      let url = syntax;
+      while (url) {
+        const last = url[url.length - 1];
+        if (/[.,!?;:'\u2019]/.test(last)) url = url.slice(0, -1);
+        else if (excess[last] > 0) {
+          excess[last] -= 1;
+          url = url.slice(0, -1);
+        } else break;
+      }
+
+      const href = /^www\./i.test(url) ? `https://${url}` : url;
+      try {
+        const parsed = new URL(href);
+        if (!/^https?:$/.test(parsed.protocol) || !parsed.hostname || parsed.hostname === "www."
+            || parsed.username || parsed.password || /[\\\u0000-\u001F\u007F]/.test(href)) return syntax;
+      } catch (_) {
+        return syntax;
+      }
+
+      return tokenise(
+        `<a href="${escapeHtml(href)}" target="_blank" rel="nofollow noopener noreferrer" class="underline underline-offset-2 font-semibold [overflow-wrap:anywhere]">${escapeHtml(url)}</a>`
+      ) + syntax.slice(url.length);
     }
   );
 
   return {
     textWithTokens,
     restoreLinks: (html) => links.reduce(
-      (result, link, index) => result.replace(`${tokenPrefix}${index}\uE001`, link),
+      (result, link, index) => result.replace(`${tokenPrefix}${index}\uE001`, () => link),
       html
     ),
   };
@@ -134,8 +182,8 @@ export function autoLinkContent(rawText, pillarLabel) {
   const text = String(rawText || "");
   if (!text.trim()) return "";
 
-  // Support only explicit [label](http(s)://...) links; everything else remains text.
-  const { textWithTokens, restoreLinks } = extractNamedExternalLinks(text);
+  // Editorial links work even when commercial inline guides are disabled.
+  const { textWithTokens, restoreLinks } = extractEditorialLinks(text);
 
   // 1) Escape first (safety)
   let html = escapeHtml(textWithTokens);

@@ -3,9 +3,9 @@
 > - **Status:** Concise operational source of truth; Version 1 is complete and the current stage is production hardening, QA and evidence-led reliability monitoring
 > - **Operational authority:** This file, governed by [Project Master](PROJECT_MASTER.md)
 > - **Primary branch:** `full-scrape-prod`
-> - **Application baseline:** `b69fc844f6a78e77ec5f1b1473da1fa61c434e78` (`Fix homepage Local candidate effective-date ordering`)
-> - **Last repository reconciliation:** 25 November 2026, isolated hero dimension-metadata correction verified offline; uncommitted, independent review/release pending. Earlier dated production statements below are unchanged historical evidence, not a fresh Live check.
-> - **Production-verification status:** Live on Render deployment `dep-dbr1v8m8bjmc7395b470`, independently observed and owner-accepted on 12 November. Both public feeds recovered all ten previously omitted article IDs; expanded iPhone Safari Latest passed chronology, Hero exclusion and deduplication. Single-query performance evidence does not close concurrent-load, long-term memory, indexing or unrelated QA findings.
+> - **Application baseline:** `9bb8e5ee86232494266754d568fbdea53cedac9c` (`Preserve verified article image dimensions for stable hero layout`)
+> - **Last repository reconciliation:** 25 November 2026, isolated bare article-URL rendering and boundary corrections verified offline; uncommitted, independent review/release pending. Earlier dated checkpoints remain historical evidence.
+> - **Production-verification status:** Render was independently observed Live on `9bb8e5ee` / `dep-dc3ja08ae00c73cge6c0` on 25 November following the separately authorised hero-image push. This local article-link correction is not deployed. Existing memory, indexing and other QA qualifications remain open.
 > - **Historical archive:** [Privacy-safe Project State archive](ARCHIVE/PROJECT_STATE_REDACTED_2026-08-06.md)
 > - **Project master:** [Project Master](PROJECT_MASTER.md)
 > - **QA register:** [QA Master](QA/QA_MASTER.md) and [Open Findings](QA/OPEN_FINDINGS.md)
@@ -33,6 +33,50 @@ Do not append chat transcripts, historical checkpoints or temporary resume
 instructions to this file.
 
 ## 2. Current repository state
+
+### 25 November 2026 — bare article URLs (local only, review pending)
+
+An isolated worktree at the verified production reference `9bb8e5ee` extends only
+the public article renderer's existing link tokenisation. Bare HTTP/HTTPS and
+`www.` addresses now become escaped anchors; `www.` destinations use HTTPS.
+Existing named Markdown links, contextual guide limits/flags and paragraph rules
+are preserved. Editorial links work with inline guides enabled or disabled.
+Raw HTML remains escaped, unsafe/embedded schemes and credential-bearing bare URLs
+remain inactive, trailing sentence punctuation is retained outside links, and
+balanced URL parentheses/query strings are retained. Bare links use the existing
+external security/relationship attributes plus anywhere wrapping. No stored
+article, import sanitisation, backend, dependency, scheduler or SEO-owner change.
+
+Verification: 36 expected RED failures / 34 controls preceded implementation;
+70 link tests and 38 article/layout controls then passed. The isolated article
+canonical-metadata case also passed. The wider metadata suite encountered the
+already documented `QA-MAINT-002` missing `selectHomepageGuides` mock and cascading
+metadata failures (8 failures / 6 passes); it was not modified or claimed GREEN.
+Production frontend build passed with existing Node/Browserslist warnings and
+output outside the worktree. Actual renderer output plus built CSS passed six
+offline browser cases (320/390/768px, guides on/off): scroll width equalled viewport
+width, all four expected anchors were present and no nested anchors occurred.
+This is local browser-fixture evidence, not live iPhone Safari acceptance.
+
+Independent review then reproduced truncated apostrophe-containing paths/queries
+and inactive colon-adjacent URLs. The targeted local boundary correction retains
+embedded straight/typographic apostrophes, trims closing quotation/sentence marks,
+and accepts ordinary colon-ended prose labels without admitting embedded unsafe
+schemes. New regressions first produced 24 expected RED failures / 92 passes;
+all 116 link cases and 38 article/layout cases now pass (154 total). Existing
+Markdown, contextual-link, credential, HTML-escaping and feature-flag assertions
+remain intact. The new production build passes; its source map matches the exact
+renderer and its CSS is byte-identical to the prior build. Prior mobile-fixture
+markup also remains byte-identical for both flags. No fresh live-device claim.
+The independent review separately reproduced the same 8 metadata failures / 6
+passes on clean `9bb8e5ee`, confirming historical `QA-MAINT-002` attribution.
+That harness is unchanged and was not rerun for this boundary correction.
+Independent review of this corrected snapshot remains required.
+
+Previously stripped imported URLs cannot be recovered; unsupported relative
+Markdown and raw HTML remain text. Original unfinished work, protected metadata
+and paused scheduler work are preserved. Independent review is required before
+any separately authorised commit or release; no production mutation occurred.
 
 ### 25 November 2026 — responsive full-width portrait hero photographs (local only)
 

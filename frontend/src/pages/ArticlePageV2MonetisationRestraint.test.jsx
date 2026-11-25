@@ -183,6 +183,28 @@ test('three-paragraph mobile article needs no expansion', async () => {
   expect(moreHeading()).toBeTruthy();
   expect(container.textContent).not.toContain('Read more…');
 });
+test.each([390, 1440])('editorial URLs preserve article expansion and Source links at %spx', async width => {
+  const appeal = 'https://www.pettypool.org.uk/our-charity/project-learn-hive/';
+  const details = 'https://example.org/details?place=Cheshire&year=2026';
+  mockLoadPublicArticle.mockResolvedValue({
+    ...article,
+    content: [`Appeal: ${appeal}`, 'Second paragraph.', 'Third paragraph.', `Details: ${details}`].join('\n\n'),
+  });
+  await renderArticle(width);
+  expect(container.querySelectorAll(`article .prose a[href="${appeal}"]`)).toHaveLength(1);
+  if (width === 390) {
+    expect(container.querySelector(`article .prose a[href="${details}"]`)).toBeNull();
+    await press('Read more');
+  }
+  expect(container.querySelectorAll(`article .prose a[href="${appeal}"]`)).toHaveLength(1);
+  expect(container.querySelectorAll(`article .prose a[href="${details}"]`)).toHaveLength(1);
+  expect(container.querySelectorAll('article .prose p')).toHaveLength(4);
+  expect(container.querySelector('article h1').textContent).toBe(article.title);
+  const sourceLink = container.querySelector(`article a[href="${article.source_url}"]`);
+  expect(sourceLink.textContent).toBe(article.source);
+  expect(sourceLink.rel).toBe('nofollow noopener noreferrer');
+  expect(container.querySelectorAll('article a a')).toHaveLength(0);
+});
 test('navigation resets mobile completion state', async () => {
   await renderArticle(390); await press('Read more');
   expect(moreHeading()).toBeTruthy();
