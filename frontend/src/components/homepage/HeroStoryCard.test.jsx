@@ -24,6 +24,17 @@ afterEach(() => {
 const render = (overrides = {}) => act(() => root.render(
   <MemoryRouter><HeroStoryCard {...props} {...overrides} /></MemoryRouter>
 ));
+const loadImage = (width, height) => {
+  const image = container.querySelector("img");
+  const source = image.getAttribute("src");
+  // A browser resets intrinsic dimensions while a different source is pending.
+  Object.defineProperties(image, {
+    naturalWidth: { configurable: true, get: () => image.getAttribute("src") === source ? width : 0 },
+    naturalHeight: { configurable: true, get: () => image.getAttribute("src") === source ? height : 0 },
+  });
+  act(() => image.dispatchEvent(new Event("load")));
+  return image;
+};
 
 test("retains one link, one headline and unchanged editorial metadata", () => {
   render();
@@ -79,4 +90,85 @@ test("image failure hides the image and removes image-dependent spacing", () => 
   expect(container.querySelector("a").getAttribute("href")).toBe(props.url);
   expect(container.querySelectorAll("h1")).toHaveLength(1);
   expect(container.querySelector("h1").parentElement.classList.contains("lg:mb-5")).toBe(false);
+});
+
+test("uses the full-width 640x800 portrait ratio only below the tablet breakpoint", () => {
+  render();
+  const image = loadImage(640, 800);
+  expect(image.classList.contains("object-contain")).toBe(true);
+  expect(image.classList.contains("object-center")).toBe(true);
+  expect(image.classList.contains("md:object-cover")).toBe(true);
+  expect(image.classList.contains("h-full")).toBe(true);
+  expect(image.classList.contains("w-full")).toBe(true);
+  expect(image.classList.contains("group-hover:scale-[1.025]")).toBe(false);
+  expect(image.classList.contains("md:group-hover:scale-[1.025]")).toBe(true);
+  expect(image.parentElement.classList.contains("aspect-[var(--hero-image-ratio)]")).toBe(true);
+  expect(image.parentElement.style.getPropertyValue("--hero-image-ratio")).toBe("640 / 800");
+  expect(image.getAttribute("width")).toBe("640");
+  expect(image.getAttribute("height")).toBe("800");
+  expect(image.parentElement.classList.contains("group-hover:scale-[1.025]")).toBe(true);
+  expect(image.parentElement.classList.contains("md:group-hover:scale-100")).toBe(true);
+  expect(image.parentElement.classList.contains("md:aspect-[4/3]")).toBe(true);
+  expect(image.parentElement.classList.contains("bg-slate-100")).toBe(true);
+  expect(image.parentElement.classList.contains("dark:bg-gray-800")).toBe(true);
+  const shade = image.parentElement.querySelector('[aria-hidden="true"]');
+  expect(shade.classList.contains("hidden")).toBe(true);
+  expect(shade.classList.contains("md:block")).toBe(true);
+});
+
+test.each([[1200, 675], [800, 800], [0, 0]])(
+  "preserves cover rendering for landscape, square or unknown dimensions (%s x %s)", (width, height) => {
+    render();
+    const image = loadImage(width, height);
+    expect(image.classList.contains("object-contain")).toBe(false);
+    expect(image.classList.contains("object-cover")).toBe(true);
+    expect(image.classList.contains("h-full")).toBe(true);
+    expect(image.classList.contains("w-full")).toBe(true);
+    expect(image.parentElement.querySelector('[aria-hidden="true"]').classList.contains("hidden")).toBe(false);
+  }
+);
+
+test("does not carry portrait positioning over to a different image source", () => {
+  render();
+  expect(loadImage(640, 800).classList.contains("object-contain")).toBe(true);
+  render({ image: "/landscape.jpg" });
+  expect(container.querySelector("img").classList.contains("object-contain")).toBe(false);
+  expect(container.querySelector("img").parentElement.style.getPropertyValue("--hero-image-ratio")).toBe("");
+  expect(loadImage(1200, 675).classList.contains("object-contain")).toBe(false);
+});
+
+test("a failed portrait still hides safely without losing the article link or headline", () => {
+  render();
+  const image = loadImage(640, 800);
+  act(() => image.dispatchEvent(new Event("error")));
+  expect(container.querySelector("img")).toBeNull();
+  expect(container.querySelector("a").getAttribute("href")).toBe(props.url);
+  expect(container.querySelector("h1").textContent).toBe(props.headline);
+  expect(container.querySelector("h1").parentElement.classList.contains("mt-5")).toBe(false);
+});
+
+test("reserves a supplied portrait ratio before the image loads", () => {
+  render({ imageWidth: 640, imageHeight: 800 });
+  const image = container.querySelector("img");
+  expect(image.parentElement.style.getPropertyValue("--hero-image-ratio")).toBe("640 / 800");
+  expect(image.getAttribute("width")).toBe("640");
+  expect(image.getAttribute("height")).toBe("800");
+});
+
+test("reads known browser dimensions before paint without waiting for a load event", () => {
+  const width = jest.spyOn(HTMLImageElement.prototype, "naturalWidth", "get").mockReturnValue(640);
+  const height = jest.spyOn(HTMLImageElement.prototype, "naturalHeight", "get").mockReturnValue(800);
+  try {
+    render();
+    expect(container.querySelector("img").parentElement.style.getPropertyValue("--hero-image-ratio")).toBe("640 / 800");
+  } finally {
+    width.mockRestore();
+    height.mockRestore();
+  }
+});
+
+test("ignores invalid supplied dimensions and keeps the existing fallback", () => {
+  render({ imageWidth: 0, imageHeight: Infinity });
+  expect(container.querySelector("img").parentElement.classList.contains("aspect-[21/10]")).toBe(true);
+  expect(container.querySelector("img").getAttribute("width")).toBe("1200");
 });

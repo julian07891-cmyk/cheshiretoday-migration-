@@ -22,6 +22,8 @@ const formatPublishedTime = (value) => {
 
 export default function HeroStoryCard({
   image,
+  imageWidth,
+  imageHeight,
   category,
   town,
   headline,
@@ -30,6 +32,23 @@ export default function HeroStoryCard({
   url,
 }) {
   const [showImage, setShowImage] = React.useState(Boolean(image));
+  const imageRef = React.useRef(null);
+  const [loadedSize, setLoadedSize] = React.useState(null);
+  const rememberSize = React.useCallback((element) => {
+    const { naturalWidth: width, naturalHeight: height } = element;
+    if (width > 0 && height > 0) {
+      setLoadedSize((previous) => previous?.source === image && previous.width === width && previous.height === height
+        ? previous : { source: image, width, height });
+    }
+  }, [image]);
+  React.useLayoutEffect(() => {
+    // Cached/known browser dimensions can reserve the right frame before paint.
+    if (imageRef.current) rememberSize(imageRef.current);
+  }, [rememberSize]);
+  const suppliedSize = Number.isFinite(imageWidth) && imageWidth > 0 && Number.isFinite(imageHeight) && imageHeight > 0
+    ? { width: imageWidth, height: imageHeight } : null;
+  const dimensions = loadedSize?.source === image ? loadedSize : suppliedSize;
+  const isPortrait = Boolean(dimensions && dimensions.height > dimensions.width);
   const displayTime = formatPublishedTime(publishedTime);
 
   return (
@@ -39,20 +58,32 @@ export default function HeroStoryCard({
         className="group block lg:flex lg:flex-col rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-gray-900"
       >
         {showImage && (
-          <div className="relative aspect-[21/10] w-full overflow-hidden rounded-2xl bg-slate-100 md:aspect-[4/3] dark:bg-gray-800">
+          <div
+            className={`relative w-full overflow-hidden rounded-2xl bg-slate-100 md:aspect-[4/3] dark:bg-gray-800 ${isPortrait
+              ? "aspect-[var(--hero-image-ratio)] transition-transform duration-500 ease-out group-hover:scale-[1.025] md:group-hover:scale-100"
+              : "aspect-[21/10]"}`}
+            style={isPortrait ? { "--hero-image-ratio": `${dimensions.width} / ${dimensions.height}` } : undefined}
+          >
             <img
+              ref={imageRef}
               src={image}
               alt={headline}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+              className={`absolute inset-0 h-full w-full object-center transition-transform duration-500 ease-out ${
+                // Zoom the complete portrait frame on mobile, not the clipped image inside it.
+                isPortrait
+                  ? "object-contain md:object-cover md:group-hover:scale-[1.025]"
+                  : "object-cover group-hover:scale-[1.025]"
+              }`}
               loading="eager"
               fetchPriority="high"
               decoding="sync"
-              width="1200"
-              height="675"
+              width={dimensions?.width || 1200}
+              height={dimensions?.height || 675}
+              onLoad={(event) => rememberSize(event.currentTarget)}
               onError={() => setShowImage(false)}
             />
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent"
+              className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/35 to-transparent ${isPortrait ? "hidden md:block" : ""}`}
               aria-hidden="true"
             />
           </div>

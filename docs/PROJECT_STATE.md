@@ -4,7 +4,7 @@
 > - **Operational authority:** This file, governed by [Project Master](PROJECT_MASTER.md)
 > - **Primary branch:** `full-scrape-prod`
 > - **Application baseline:** `b69fc844f6a78e77ec5f1b1473da1fa61c434e78` (`Fix homepage Local candidate effective-date ordering`)
-> - **Last repository reconciliation:** 17 November 2026, approved Admin refresh and Archive AI-review persistence investigations recorded; corrections remain pending acceptance. The 12 November homepage production acceptance remains unchanged. Section 2 supersedes older dated handovers below.
+> - **Last repository reconciliation:** 25 November 2026, isolated mobile portrait-hero correction verified locally; review/release pending. Earlier dated production statements below are unchanged historical evidence, not a fresh Live check.
 > - **Production-verification status:** Live on Render deployment `dep-dbr1v8m8bjmc7395b470`, independently observed and owner-accepted on 12 November. Both public feeds recovered all ten previously omitted article IDs; expanded iPhone Safari Latest passed chronology, Hero exclusion and deduplication. Single-query performance evidence does not close concurrent-load, long-term memory, indexing or unrelated QA findings.
 > - **Historical archive:** [Privacy-safe Project State archive](ARCHIVE/PROJECT_STATE_REDACTED_2026-08-06.md)
 > - **Project master:** [Project Master](PROJECT_MASTER.md)
@@ -33,6 +33,56 @@ Do not append chat transcripts, historical checkpoints or temporary resume
 instructions to this file.
 
 ## 2. Current repository state
+
+### 25 November 2026 — responsive full-width portrait hero photographs (local only)
+
+Isolated work is based on supplied production reference `35dbcc95d87769a6abea1c515a9fa8b258623a59`
+and the matching local origin ref. Original unfinished work and the paused
+scheduler-ownership worktree are not modified. No production verification or
+deployment is claimed.
+
+The Delamere Manor hero uses a 640x800 portrait photograph. The earlier local
+top-alignment and wide-frame containment attempts are superseded before release.
+Below 768px, the portrait frame now adopts the source aspect ratio at the full
+available width. A full-size, centred proportional image fills that matching
+frame without side panels, stretching or edge cropping. Rounded corners remain.
+The existing 1.025 hover zoom scales the complete mobile portrait frame and photo
+together, rather than cropping an enlarged image inside a fixed frame. Its bottom
+shade remains hidden. At 768px and above, original 4:3 centred cover rendering,
+image-only hover zoom and shade are restored. Landscape/square/unknown images
+retain their existing 21:10 mobile and 4:3 larger-screen cover presentation.
+Dimensions are associated with the source URL so replacement images cannot
+inherit the previous portrait mode. Loading priority, accessibility, image-error
+hiding and editorial text/layout rules remain unchanged. No article data, source
+URLs, image files, dependencies or unrelated components change.
+
+Optional known intrinsic width/height props reserve the portrait frame before
+loading; cached browser dimensions are inspected before paint. Existing callers
+and API contracts are unchanged. A first uncached image without supplied dimensions
+can still adjust frame height after loading; zero layout shift is not claimed.
+The full-width portrait intentionally increases mobile hero height and moves later
+content down rather than making the photograph a small inset.
+
+Focused tests: three assertions were RED against the contained version; all 14
+component cases pass after the correction. Coverage includes known/cached/invalid
+dimensions, source replacement, landscape/square/unknown dimensions and safe image
+failure. The established production build passes using installed dependencies,
+with generated output outside the worktree. The pre-existing React development
+`fetchPriority` warning and stale Browserslist-data notice remain; no package update
+or unrelated warning correction was attempted.
+
+An isolated browser fixture renders the actual component with built production
+CSS and a local copy of the unchanged photograph, with external requests blocked.
+At 390px, the complete photograph and all four people's heads and feet are visible
+at 358x447.5px, without side panels or horizontal overflow. The settled 1.025 mobile
+hover preserves the entire image; its frame and image boxes remain identical.
+At 767px, the frame is 735x918.75px, also without horizontal overflow. Portraits
+retain original 4:3 centred cover/shade behaviour at 768/1024/1440px, including
+image-only zoom at 768px. The 1200x675 landscape control retains centred cover,
+shade and original ratios at 390/767/768/1024/1440px, with no horizontal overflow.
+This is local component/browser verification, not live iPhone Safari acceptance.
+The rule uses intrinsic dimensions, not image editing or face detection. Separate
+review and release approval remain required; no commit, push or deployment occurred.
 
 ### 17 November 2026 — Archive AI-review persistence PENDING
 
