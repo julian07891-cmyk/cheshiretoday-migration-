@@ -102,6 +102,7 @@ function toCard(a, fallbackId, overrides = {}) {
     id,
     title: a?.title || "Untitled",
     image: a?.image || "",
+    image_dimensions: getArticleImageDimensions(a),
     category: getDisplayCategoryForPillar(a) || "Local News",
     town: a?.location || "Cheshire",
     publishedDate: a?.publishedDate || "",

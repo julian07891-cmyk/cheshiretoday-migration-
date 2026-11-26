@@ -28,7 +28,7 @@ jest.mock("../components/homepage/HeroStoryCard", () => (props) => (
 jest.mock("../components/homepage/TopStoriesGrid", () => ({ stories }) => (
   <div data-top-stories>
     {stories.map((story) => (
-      <article key={story.id} data-card-id={story.id}>{story.title}</article>
+      <article key={story.id} data-card-id={story.id} data-image-dimensions={JSON.stringify(story.image_dimensions || null)}>{story.title}</article>
     ))}
   </div>
 ));
@@ -43,7 +43,7 @@ jest.mock("../components/homepage/SectionHeader", () => ({ title, meta }) => (
   <h2 data-section-title={title}>{title}{meta ? ` ${meta}` : ""}</h2>
 ));
 jest.mock("../components/CompactArticleCard", () => ({ article, variant }) => (
-  <article data-card-id={article.id} data-card-variant={variant || "default"}>{article.title}</article>
+  <article data-card-id={article.id} data-card-variant={variant || "default"} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</article>
 ));
 jest.mock("../components/homepage/TextHeadlineStrip", () => ({ articles }) => (
   <div data-headline-strip>
@@ -191,6 +191,27 @@ test.each(['valid', 'missing', 'stale', 'malformed'])("hero receives only URL-ma
   expect(hero).not.toBeNull();
   expect(hero.getAttribute('data-image-width')).toBe(kind === 'valid' ? '640' : null);
   expect(hero.getAttribute('data-image-height')).toBe(kind === 'valid' ? '800' : null);
+});
+
+test.each(['valid', 'missing', 'stale', 'malformed'])("homepage card mappings preserve only matching dimensions: %s", async kind => {
+  const articles = makeNeutralRecentArticles().map(article => ({
+    ...article,
+    image_dimensions: kind === 'missing' ? undefined : {
+      url: kind === 'stale' ? '/old.jpg' : article.image,
+      width: kind === 'malformed' ? '640' : 640, height: 800,
+    },
+  }));
+  await renderHomepage(articles);
+  const cards = container.querySelectorAll('[data-image-dimensions]');
+  expect(cards.length).toBeGreaterThan(0);
+  for (const card of cards) {
+    const dimensions = JSON.parse(card.getAttribute('data-image-dimensions'));
+    if (kind !== 'valid') expect(dimensions).toBeNull();
+    else expect(dimensions).toEqual({
+      url: articles.find(a => a.id === card.getAttribute('data-card-id')).image,
+      width: 640, height: 800,
+    });
+  }
 });
 
 test.each([1440, 390])("Finance omits unrelated fallback stories at %ipx", async width => {

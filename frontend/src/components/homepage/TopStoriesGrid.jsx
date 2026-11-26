@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Clock, BookOpen } from "lucide-react";
 import { buildArticleUrl } from "../../utils/articleUrl";
+import ArticleCardImage from "../ArticleCardImage";
 
 const safeText = (value) => (typeof value === "string" ? value : "");
 
@@ -56,19 +57,19 @@ export default function TopStoriesGrid({ stories = [] }) {
             to={href}
             className="group flex flex-wrap gap-4 py-5 first:pt-1 last:pb-1 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
           >
-            <div className="aspect-[4/3] w-28 max-w-full shrink-0 self-start overflow-hidden rounded-lg bg-slate-100 dark:bg-gray-800 lg:max-w-none lg:shrink lg:self-auto">
-              {story.image ? (
-                <img
-                  src={story.image}
-                  alt={title}
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                  loading="lazy"
-                  decoding="async"
-                  width="224"
-                  height="168"
-                />
-              ) : null}
-            </div>
+            <ArticleCardImage
+              frameClassName="aspect-[4/3] w-28 max-w-full shrink-0 self-start overflow-hidden rounded-lg bg-slate-100 dark:bg-gray-800 lg:max-w-none lg:shrink lg:self-auto"
+              renderImage={Boolean(story.image)}
+              src={story.image}
+              imageDimensions={story.image_dimensions}
+              alt={title}
+              className="h-full w-full transition-transform duration-300 ease-out"
+              coverClassName="group-hover:scale-[1.03]"
+              loading="lazy"
+              decoding="async"
+              width="224"
+              height="168"
+            />
 
             {/* Font-relative basis permits a full-width second row when text needs more space. */}
             <div className="min-w-[min(100%,10em)] flex-[1_1_10em] self-center text-[1.05rem] [overflow-wrap:anywhere] lg:min-w-0 lg:flex-none lg:text-base lg:[overflow-wrap:normal]">

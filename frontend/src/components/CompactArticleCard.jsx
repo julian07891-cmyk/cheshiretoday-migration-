@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ArticleCardImage from './ArticleCardImage';
 
 const CompactArticleCard = ({
   article,
@@ -12,6 +13,10 @@ const CompactArticleCard = ({
 }) => {
   const [imageError, setImageError] = React.useState(false);
   const [imageLoaded, setImageLoaded] = React.useState(false);
+  React.useLayoutEffect(() => {
+    setImageError(false);
+    setImageLoaded(false);
+  }, [article.image]);
   
   // Calculate reading time (average 200 words per minute)
   const calculateReadTime = (content) => {
@@ -68,12 +73,10 @@ const formatDate = (dateString) => {
         data-testid={`article-card-${article.id}`}
       >
         {article.image ? (
-          <div className={`relative overflow-hidden bg-slate-100 dark:bg-gray-700 ${mobileCompact ? 'w-[88px] h-[90px] shrink-0 rounded sm:rounded-none sm:w-auto sm:h-auto sm:aspect-[16/10]' : 'aspect-[16/10]'}`}>
-            {!imageLoaded && (
-              <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-gray-700" />
-            )}
-            <img
+            <ArticleCardImage
+              frameClassName={`relative overflow-hidden bg-slate-100 dark:bg-gray-700 ${mobileCompact ? 'w-[88px] h-[90px] shrink-0 rounded sm:rounded-none sm:w-auto sm:h-auto sm:aspect-[16/10]' : 'aspect-[16/10]'}`}
               src={imageError ? fallbackImage : getOptimizedImageUrl(article.image, 640)}
+              imageDimensions={article.image_dimensions}
               alt={article.title}
               onError={handleImageError}
               onLoad={() => setImageLoaded(true)}
@@ -82,11 +85,13 @@ const formatDate = (dateString) => {
               width="640"
               height="400"
               decoding="async"
-              className={`h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.025] ${
+              coverClassName="group-hover:scale-[1.025]"
+              className={`h-full w-full transition duration-500 ease-out ${
                 imageLoaded ? "opacity-100" : "opacity-0"
               }`}
-            />
-          </div>
+            >
+              {!imageLoaded && <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-gray-700" />}
+            </ArticleCardImage>
         ) : null}
 
         <div className={mobileCompact ? 'min-w-0 flex-1 text-[16px] [overflow-wrap:anywhere] sm:p-4 sm:text-base sm:[overflow-wrap:normal]' : 'p-4'}>
@@ -137,12 +142,10 @@ const formatDate = (dateString) => {
         data-testid={`article-card-${article.id}`}
       >
         {article.image ? (
-          <div className="relative w-28 h-20 md:w-32 md:h-24 flex-shrink-0 overflow-hidden rounded bg-gray-200 dark:bg-gray-700">
-            {!imageLoaded && (
-              <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse" />
-            )}
-            <img 
+            <ArticleCardImage
+              frameClassName="relative w-28 h-20 md:w-32 md:h-24 flex-shrink-0 overflow-hidden rounded bg-gray-200 dark:bg-gray-700"
               src={imageError ? fallbackImage : getOptimizedImageUrl(article.image, 256)} 
+              imageDimensions={article.image_dimensions}
               alt={article.title}
               onError={handleImageError}
               onLoad={() => setImageLoaded(true)}
@@ -151,9 +154,11 @@ const formatDate = (dateString) => {
               width="128"
               height="96"
               decoding="async"
-              className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-            />
-          </div>
+              coverClassName="group-hover:scale-105"
+              className={`w-full h-full transition-transform duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            >
+              {!imageLoaded && <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse" />}
+            </ArticleCardImage>
         ) : null}
         <div className="flex-1 min-w-0">
           <h3 className="font-headline text-base md:text-lg font-semibold text-gray-900 dark:text-white line-clamp-2 group-hover:text-[#1E3A8A] dark:group-hover:text-blue-400 group-hover:underline underline-offset-2 transition-colors mb-1">
@@ -211,12 +216,10 @@ const formatDate = (dateString) => {
       onClick={() => onClick(article)}
       data-testid={`article-card-${article.id}`}
     >
-      <div className="relative h-44 md:h-48 overflow-hidden rounded-t-lg bg-gray-200 dark:bg-gray-700">
-        {!imageLoaded && (
-          <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse" />
-        )}
-        <img 
+        <ArticleCardImage
+          frameClassName="relative h-44 md:h-48 overflow-hidden rounded-t-lg bg-gray-200 dark:bg-gray-700"
           src={imageError ? fallbackImage : getOptimizedImageUrl(article.image, 400)} 
+          imageDimensions={article.image_dimensions}
           alt={article.title}
           onError={handleImageError}
           onLoad={() => setImageLoaded(true)}
@@ -225,9 +228,11 @@ const formatDate = (dateString) => {
           width="400"
           height="192"
           decoding="async"
-          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-        />
-      </div>
+          coverClassName="group-hover:scale-105"
+          className={`w-full h-full transition-transform duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+        >
+          {!imageLoaded && <div className="absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse" />}
+        </ArticleCardImage>
       
       <div className="p-4">
         <h3 className="font-headline text-lg md:text-xl font-semibold text-gray-900 dark:text-white line-clamp-2 group-hover:text-[#1E3A8A] dark:group-hover:text-blue-400 group-hover:underline underline-offset-2 transition-colors mb-2">

@@ -66,7 +66,7 @@ test.each([
       expect(img.parentElement.className).toContain('shrink-0');
       expect(img.parentElement.className).toContain('sm:aspect-[16/10]');
       act(() => img.dispatchEvent(new Event('error')));
-      expect(img.getAttribute('src')).toContain('images.unsplash.com');
+      expect(host.querySelector('img').getAttribute('src')).toContain('images.unsplash.com');
     } else expect(host.querySelector('img')).toBeNull();
     expect(article.title).toBe(title);
     act(() => link.click());

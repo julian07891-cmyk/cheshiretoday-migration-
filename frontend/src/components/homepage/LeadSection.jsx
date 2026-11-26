@@ -37,6 +37,7 @@ export default function LeadSection({
     content: a?.summary || a?.content || "",
     summary: a?.summary || "",
     image: a?.image,
+    image_dimensions: a?.image_dimensions,
     category: a?.category,
     location: a?.town || a?.location || "Cheshire",
     publishedDate: a?.publishedDate,

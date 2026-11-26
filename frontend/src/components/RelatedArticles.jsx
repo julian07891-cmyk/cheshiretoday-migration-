@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { getApiUrl } from "../utils/api";
 import { Clock } from "lucide-react";
+import ArticleCardImage from "./ArticleCardImage";
 
 /**
  * RelatedArticles
@@ -99,13 +100,14 @@ const RelatedArticles = ({ articleId, onArticleClick, variant = "grid", limit = 
             }}
           >
             {article.image ? (
-              <div className="relative overflow-hidden rounded-lg flex-shrink-0">
-                <img
+                <ArticleCardImage
+                  frameClassName="relative w-20 overflow-hidden rounded-lg flex-shrink-0 bg-slate-100 dark:bg-gray-800"
                   src={article.image}
+                  imageDimensions={article.image_dimensions}
                   alt={article.title}
-                  className="h-14 w-20 object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="h-14 w-20 transition-transform duration-300"
+                  coverClassName="group-hover:scale-105"
                 />
-              </div>
             ) : null}
 
             <div className="min-w-0">
@@ -135,13 +137,14 @@ const RelatedArticles = ({ articleId, onArticleClick, variant = "grid", limit = 
             onClick={() => onArticleClick(article)}
             className="cursor-pointer group"
           >
-            <div className="relative overflow-hidden rounded-lg mb-2">
-              <img
+              <ArticleCardImage
+                frameClassName="relative overflow-hidden rounded-lg mb-2 bg-slate-100 dark:bg-gray-800"
                 src={article.image}
+                imageDimensions={article.image_dimensions}
                 alt={article.title}
-                className="w-full h-24 object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-24 transition-transform duration-300"
+                coverClassName="group-hover:scale-105"
               />
-            </div>
             <h4 className="text-sm font-medium text-gray-900 dark:text-gray-100 line-clamp-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
               {article.title}
             </h4>

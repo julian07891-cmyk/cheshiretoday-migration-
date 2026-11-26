@@ -36,7 +36,7 @@ jest.mock("../components/SubscribeSection", () => () => <div data-testid="sideba
 jest.mock("../components/JobsWidget", () => ({
   SubscribeInlineBanner: () => <div data-testid="inline-newsletter">Inline newsletter</div>,
 }));
-jest.mock("../components/CompactArticleCard", () => ({ article }) => <div data-testid="story-card">{article.title}</div>);
+jest.mock("../components/CompactArticleCard", () => ({ article }) => <div data-testid="story-card" data-image={article.image} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</div>);
 jest.mock("../components/homepage/SectionHeader", () => ({ title }) => <h2>{title}</h2>);
 jest.mock("../components/monetisation/ContextualRecommendationCard", () => ({ recommendation }) => (
   recommendation ? <div data-testid="contextual-card">Contextual recommendation</div> : null
@@ -182,6 +182,18 @@ test('three-paragraph mobile article needs no expansion', async () => {
   await renderArticle(390);
   expect(moreHeading()).toBeTruthy();
   expect(container.textContent).not.toContain('Read more…');
+});
+test.each([390, 1440])('More stories forwards dimensions in both card groups at %spx', async width => {
+  setStories(stories.map((story, i) => ({ ...story, image: `/fixture-${i}.jpg`,
+    image_dimensions: { url: `/fixture-${i}.jpg`, width: 640, height: 800 },
+  })));
+  await renderArticle(width);
+  if (width === 390) await press('Read more');
+  await press('Show more');
+  const cards = container.querySelectorAll('[data-testid="story-card"]');
+  expect(cards.length).toBeGreaterThan(4);
+  for (const card of cards) expect(JSON.parse(card.getAttribute('data-image-dimensions')))
+    .toEqual({ url: card.getAttribute('data-image'), width: 640, height: 800 });
 });
 test.each([390, 1440])('editorial URLs preserve article expansion and Source links at %spx', async width => {
   const appeal = 'https://www.pettypool.org.uk/our-charity/project-learn-hive/';

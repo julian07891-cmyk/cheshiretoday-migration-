@@ -3,9 +3,9 @@
 > - **Status:** Concise operational source of truth; Version 1 is complete and the current stage is production hardening, QA and evidence-led reliability monitoring
 > - **Operational authority:** This file, governed by [Project Master](PROJECT_MASTER.md)
 > - **Primary branch:** `full-scrape-prod`
-> - **Application baseline:** `9bb8e5ee86232494266754d568fbdea53cedac9c` (`Preserve verified article image dimensions for stable hero layout`)
-> - **Last repository reconciliation:** 25 November 2026, isolated bare article-URL rendering and boundary corrections verified offline; uncommitted, independent review/release pending. Earlier dated checkpoints remain historical evidence.
-> - **Production-verification status:** Render was independently observed Live on `9bb8e5ee` / `dep-dc3ja08ae00c73cge6c0` on 25 November following the separately authorised hero-image push. This local article-link correction is not deployed. Existing memory, indexing and other QA qualifications remain open.
+> - **Application baseline:** `3d1f2f5ff37a2ed467d56242c2783b21c359f49f` (`Make article body URLs clickable safely`)
+> - **Last repository reconciliation:** 26 November 2026, isolated portrait article-card presentation verified offline; uncommitted, independent review/release pending. Earlier dated checkpoints remain historical evidence.
+> - **Production-verification status:** Owner-supplied production baseline and fresh remote `full-scrape-prod` both identify `3d1f2f5ff37a2ed467d56242c2783b21c359f49f`. Render was not accessed for this offline card correction; no new deployment or live-device acceptance is claimed. Existing memory, indexing and other QA qualifications remain open.
 > - **Historical archive:** [Privacy-safe Project State archive](ARCHIVE/PROJECT_STATE_REDACTED_2026-08-06.md)
 > - **Project master:** [Project Master](PROJECT_MASTER.md)
 > - **QA register:** [QA Master](QA/QA_MASTER.md) and [Open Findings](QA/OPEN_FINDINGS.md)
@@ -33,6 +33,58 @@ Do not append chat transcripts, historical checkpoints or temporary resume
 instructions to this file.
 
 ## 2. Current repository state
+
+### 26 November 2026 — natural-ratio portrait photographs in article cards (local only)
+
+An isolated worktree at `3d1f2f5ff37a2ed467d56242c2783b21c359f49f`
+uses a small shared `ArticleCardImage` helper in CompactArticleCard,
+TopStoriesGrid and RelatedArticles. At the owner's request, natural-ratio,
+full-image-width presentation supersedes the earlier local fixed-frame
+containment prototype before commit. The helper now owns each existing image
+frame (not an additional wrapper). Portrait frame and image height follow the
+verified intrinsic aspect ratio at the existing responsive image width, without
+cropping, stretching or empty side panels. Portrait image hover zoom is disabled.
+Landscape cover, zoom and frame geometry remain unchanged. Rounded corners,
+text, links, native loading and accessibility contracts are retained. Homepage
+`toCard`, LeadSection and both article-page More Stories mappings retain dimension
+metadata. HeroStoryCard and its accepted responsive presentation are unchanged.
+
+Only positive safe-integer dimensions matched to the exact displayed image URL
+are trusted. The already-loaded image's intrinsic dimensions handle legacy
+records and transformed image URLs, overriding metadata when necessary. Source
+replacement invalidates the prior orientation and loading/error state; obsolete
+load/error events cannot change the new image. Existing Compact fallback and
+missing-image frames are preserved. No additional image fetch, API request,
+database work, dependency, article rewrite or scheduler change is added. Known
+portrait dimensions reserve the ratio before loading. Legacy orientation is
+unknown until load, so those frames can grow at that point; zero layout shift is
+not claimed without metadata. Portrait cards intentionally have variable heights.
+No height cap or equal-height rule crops their photographs to conceal that trade-off.
+
+Verification: the preceding fixed-frame prototype passed independent local review
+with 214 tests; it is not the currently requested presentation. The revised 10
+focused suites pass all 223 cases, including alternate portrait ratios, intrinsic
+ratio precedence, empty frames, metadata forwarding, source replacement, stale
+events, cached images, fallback, navigation and unchanged hero controls. The
+existing fallback assertion still checks the live replacement image rather than
+a detached old DOM node. The new frontend production build passes with existing
+Node/Browserslist warnings; generated output stays outside the worktree. No
+dependency or global CSS change is introduced.
+
+Offline browser comparison of actual baseline/candidate components and built CSS
+passes 168 revised cases: eight card variants, verified portrait/legacy portrait/
+landscape, at 320, 390, 430, 640, 768, 1024 and 1440px. Landscape geometry and
+fit/zoom match the baseline. Portrait widths are unchanged and frame/image boxes
+match the complete photograph's natural ratio; no horizontal overflow occurs.
+At 390px the local original 640x800 Delamere photograph shows all four people,
+including heads and feet, across all eight variants. Mobile Latest thumbnails
+are 88x110 (formerly 88x90); Top Stories 112x140 (formerly 112x84); related sidebar
+80x100 (formerly 80x56). The full-width editorial fixture is 356x445 (formerly
+356x222.5), so longer cards and unequal grid heights are an explicit trade-off,
+not unchanged-density acceptance. These are synthetic-data browser checks, not
+live iPhone Safari or production acceptance. No commit, push or deployment;
+original unfinished work and protected metadata remain preserved, and the paused
+scheduler worktree is not accessed. Independent review of this revision is next.
 
 ### 25 November 2026 — bare article URLs (local only, review pending)
 
