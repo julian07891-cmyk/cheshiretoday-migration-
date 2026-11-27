@@ -17275,6 +17275,10 @@ async def serve_guide_html(slug: str, request=None):
   <meta property="og:url" content="{esc_canonical}">
   <meta property="og:title" content="{esc_title}">
   <meta property="og:description" content="{esc_desc}">
+  <meta property="og:image" content="https://cheshiretoday.co.uk/social-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{esc_title}">
   <meta name="twitter:description" content="{esc_desc}">

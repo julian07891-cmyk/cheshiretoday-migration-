@@ -2910,3 +2910,60 @@ structural-count test still expects four insertion sites rather than five, and
 the 14 October 12:00 opportunity remains a separate investigation. No
 authoritative duplicate detection, similarity-based suppression, automatic
 Manual Review routing, archive or deletion is approved.
+
+## 27 November 2026 — Guide social-preview image metadata (offline checkpoint)
+
+The owner authorised a minimal correction for the confirmed missing Open Graph
+image metadata in the public guide crawler renderer. The release worktree
+`/private/tmp/ct-portrait-cards.TgHWpf6k/worktree` was clean with an empty index
+at detached HEAD `3c7a62ce9de410f4020c7b574099d338a6e28dc9`. A fresh read-only
+GitHub branch check confirmed `full-scrape-prod` at that same commit before edits.
+This is a local, uncommitted checkpoint, not evidence of a new Live deployment.
+
+Exactly four runtime lines were added to `serve_guide_html()` in
+`backend/server.py`: `og:image` identifies the existing
+`https://cheshiretoday.co.uk/social-share.jpg`, with width `1200`, height `630`
+and type `image/jpeg`. The accepted preceding diagnosis verified that public
+asset and identified absent image metadata in the Facebook-user-agent guide
+response. No new image, image fetch, database field, dependency, global fallback
+or rendering infrastructure was introduced.
+
+Guide titles, descriptions, canonicals, content, affiliate links, publication
+filtering, cache policy and thin-guide `noindex` remain unchanged. Browser SPA
+routing, article-specific preview images and all other production source remain
+unchanged. The four tags apply within the existing guide renderer only.
+
+Focused verification used synthetic stored documents, disabled environment-file
+loading, blocked network connections and did not invoke application startup.
+The new `tests/test_guide_social_metadata.py` first demonstrated four expected
+missing-image failures and one passing not-found control. After the correction,
+the final focused selection returned **11 passed, 5 warnings, zero failures**
+in 1.39 seconds, with zero network attempts. It covers Facebook, Facebot and
+Googlebot guide responses, exact image tags, retained escaped metadata/content
+and affiliate links, non-mutation, thin-guide noindex, not-found handling,
+article-specific images, browser guide routing, active article indexing,
+archive noindex and hidden Manual Review noindex. The five warnings concern
+existing multipart and FastAPI lifecycle deprecations, not the four new tags.
+
+An earlier combined run was stopped after five guide passes when the historical
+`test_article_social_metadata.py` fixture patched `_find_article_by_any_id`,
+while the current article renderer calls `_find_article_with_archive_provenance`.
+Its attempted localhost test-database connection was blocked. No claim of a
+passing result is made for that interrupted selection; the historical tests
+were not edited. A new focused article-image control uses the current lookup
+contract, and the final selection above completed without network attempts.
+
+Independent read-only reviewer **Godel** accepted the bounded four-line runtime
+patch and found no blocking source defect. Syntax and whitespace checks passed.
+The original checkout, unfinished work and protected metadata are preserved;
+neither paused scheduler development worktree was accessed.
+
+Release remains pending separate commit, push and deployment authorisation.
+Facebook cache state and a refreshed live preview have not been verified; local
+metadata tests do not establish Facebook rendering or Google indexing success.
+No article edits, affiliate clicks, test leads or configuration changes occurred.
+Scheduler remains **PAUSED** and QA-OPS-001 remains **HIGH OPEN**. Scheduler
+architecture development remains stopped; the unresolved 22 November batch-3
+bookkeeping qualification is preserved and historical RSS/OOM causation remains
+unproven. The next action is separate owner authorisation for the local commit
+of this bounded correction, its focused regressions and this append-only record.
