@@ -2967,3 +2967,62 @@ architecture development remains stopped; the unresolved 22 November batch-3
 bookkeeping qualification is preserved and historical RSS/OOM causation remains
 unproven. The next action is separate owner authorisation for the local commit
 of this bounded correction, its focused regressions and this append-only record.
+
+## 27 November 2026 — Dedicated self-storage guide image (offline checkpoint)
+
+The preceding guide-metadata commit `39209d7aaa6bccf26e5295e895dabb6425f9d570`
+was subsequently pushed with owner authorisation and verified Live in Render
+deployment `dep-dc4mb50jo6nc73br82bg`. The authorised Facebook re-scrape returned
+200 and displayed the generic Cheshire Today image; its missing-image warning
+cleared, while the separate `fb:app_id` warning remained. Those observations do
+not establish deployment or Facebook acceptance of the dedicated image below.
+
+This local implementation began from that same detached HEAD, a clean release
+worktree and empty staging. A fresh GitHub `full-scrape-prod` check matched HEAD.
+The owner supplied the approved original PNG as an attachment, not an inferred
+Downloads file. Its SHA-256 is
+`173531b790f56c5fc363db3441bda84c6eb37d901b2ffcb14f31e83315bef9c8`;
+the original remains unchanged. Visual inspection confirmed the approved
+self-storage design, Cheshire Today branding, headline and subtitle, with no
+merchant branding visible. No image was regenerated or creatively altered.
+
+The approved 1732x908 PNG (2,114,895 bytes) was mechanically converted using the
+existing Pillow dependency to `frontend/public/images/self-storage-guide-2026.jpg`.
+Proportional Lanczos resampling produced 1200x629; a one-pixel bottom-edge
+extension produces exactly 1200x630 without cropping or stretching the design.
+The optimised RGB JPEG is 215,944 bytes, quality 88, progressive 4:4:4. SHA-256:
+`33064c6a1e5ed64301f6506d006424c28cd931f10f5bd0815975fa9286cbf0d4`.
+
+Only `serve_guide_html()` changes at runtime: the exact
+`best-self-storage-services-uk-home-business` slug selects
+`https://cheshiretoday.co.uk/images/self-storage-guide-2026.jpg`; every other
+guide retains `https://cheshiretoday.co.uk/social-share.jpg`. The existing
+1200x630 and `image/jpeg` tags remain correct. Canonicals, `og:url`, guide titles,
+descriptions, content, affiliate links, noindex rules, article images, Admin,
+browser metadata and other SEO behaviour remain unchanged. No database fields,
+requests, dependencies, upload system or rendering framework were added.
+
+`tests/test_guide_social_metadata.py` retains its substantive assertions and
+extends coverage to 14 cases, including exact/other/near-match slugs across
+Facebook, Facebot and Googlebot, thin guides, not-found handling, article-image
+preservation and a real offline ASGI asset response with JPEG decoding. Before
+the selector change, four intended cases failed and ten controls passed. The
+final directly related selection, including existing browser-routing and article
+indexing/noindex controls, returned **19 passed, 5 warnings, zero failures** in
+1.58 seconds. Warnings are the existing multipart/FastAPI lifecycle deprecations.
+Environment-file loading and external connections were blocked; there were zero
+network attempts, no application startup and no real database or business jobs.
+
+Independent read-only reviewer **Plato** returned **PASS** with no blocker,
+verified the image and reproduced its mechanical conversion in memory. Tests
+were not independently rerun. Syntax and whitespace checks passed. No frontend
+JavaScript changed and no full frontend build was rerun; production packaging
+and a fresh live Facebook preview remain release-stage verification gates.
+
+The original checkout, unfinished-work identities and protected metadata remain
+unchanged; neither suspended scheduler worktree was accessed. This checkpoint
+is uncommitted and undeployed. Separate owner authorisation is required before
+commit, push, deployment or Facebook cache refresh. Scheduler remains **PAUSED**,
+QA-OPS-001 remains **HIGH OPEN**, scheduler architecture development remains
+stopped, the unresolved 22 November batch-3 bookkeeping qualification remains,
+and historical RSS/OOM causation remains unproven.

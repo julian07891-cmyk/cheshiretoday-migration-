@@ -17176,6 +17176,9 @@ async def serve_guide_html(slug: str, request=None):
     sections = guide.get("sections") if isinstance(guide.get("sections"), list) else []
 
     canonical = f"https://cheshiretoday.co.uk/guides/{urllib.parse.quote(clean_slug)}"
+    social_image_url = "https://cheshiretoday.co.uk/social-share.jpg"
+    if clean_slug == "best-self-storage-services-uk-home-business":
+        social_image_url = "https://cheshiretoday.co.uk/images/self-storage-guide-2026.jpg"
 
     # Build readable guide sections from existing authority_pages data.
     body_parts = []
@@ -17275,7 +17278,7 @@ async def serve_guide_html(slug: str, request=None):
   <meta property="og:url" content="{esc_canonical}">
   <meta property="og:title" content="{esc_title}">
   <meta property="og:description" content="{esc_desc}">
-  <meta property="og:image" content="https://cheshiretoday.co.uk/social-share.jpg">
+  <meta property="og:image" content="{social_image_url}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
