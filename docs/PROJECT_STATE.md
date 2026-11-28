@@ -3026,3 +3026,122 @@ commit, push, deployment or Facebook cache refresh. Scheduler remains **PAUSED**
 QA-OPS-001 remains **HIGH OPEN**, scheduler architecture development remains
 stopped, the unresolved 22 November batch-3 bookkeeping qualification remains,
 and historical RSS/OOM causation remains unproven.
+
+## 28 November 2026 — Subscriber-cleanup initiative closed (owner decision)
+
+**Binding closure:** the owner accepts the completed reconciliation of all 840
+Resend suppressions, preserves the previous September deactivation of 2,422 cold
+subscribers, and accepts the final paginated engagement assessment as **HOLD**.
+All further subscriber-cleanup queries, diagnostics and development are stopped.
+Earlier task-specific query approvals do not authorise another attempt. Additional
+cold-subscriber eligibility remains **UNKNOWN**, not zero eligible. No further
+deactivation or permanent deletion is authorised. Preserve engagement, consent,
+unsubscribe, lifecycle and suppression history; do not reactivate, delete,
+unsuppress, resend, replay or repair cursors under this closed initiative.
+
+### Last accepted subscriber census and suppression correction
+
+The accepted 28 November population census records **14,268 total subscribers:
+11,580 active and 2,688 inactive**. The final assessment independently completed
+coverage of 14,268 subscriber records, but did not certify new engagement or
+cleanup counts. These are recorded observations, not a fresh database query made
+for this documentation checkpoint. Inactive does not mean unsubscribed, and the
+historical 2,422 cold deactivations are not an additional population to add to the
+census or suppression totals.
+
+The separately authorised correction reconciled **exactly 25 previously locally
+unsuppressed active subscribers: 23 Resend bounce and two complaint records**.
+Only `provider_suppressed`, `provider_suppression_reason`,
+`provider_suppressed_at` and `provider_suppression_source` were set. Provider
+timestamps were UTC-normalised to BSON millisecond precision and source is
+`resend`. The recorded transaction returned **25 matched, 25 modified and 25
+exact transactional readbacks**, with all 25 other-field before-images preserved
+and all 815 existing reconciled control records unchanged. One commit attempt
+received majority acknowledgement at **15:43:01 GMT on 28 November 2026**.
+Recorded independent post-commit primary/majority verification confirmed all 25
+persisted results; no uncertain commit was automatically retried.
+
+Accepted post-correction totals are **840 local provider suppressions: 808 bounce
+and 32 complaint; 608 active and 232 inactive**, reconciled to the authoritative
+Resend roster. The arithmetic active, locally unsuppressed population is
+**10,972 = 11,580 - 608**. This is not a newly certified Daily Brief or Weekly
+Roundup eligible-recipient count: preferences, protection and other selection
+gates remain distinct. No lifecycle, preference, consent, unsubscribe or
+engagement fields were changed by the correction.
+
+The previously verified private before-image backup of the exact 25 records is
+retained at
+`/Users/iuliandumitrascu/.cheshiretoday-private-backups/provider-suppression-pre-reconcile-25-20261128T130918Z.bson`:
+25 records, 15,810 bytes, owner-only file mode `0600` in a `0700` directory.
+Its verified SHA-256 is
+`9ccdc140870070664fa7f08148e7f34b297ac6ef794c180fe21ec47efaced171`.
+Backup and transaction evidence are preserved; the backup payload was not opened
+or reproduced for this documentation-only closure. No recipient identities or
+recipient hashes, credentials or tokens are recorded here.
+
+### Final bounded engagement assessment — accepted HOLD
+
+The one-off read used sequential existing `_id`-indexed pages, primary/majority
+reads, disabled retries and disk spilling, two-second individual deadlines and
+the unchanged 90-second overall execution budget. Cursors were released between
+pages. All **430 completed pages** have timing and coverage records; all **19
+observed namespace/application-lock activity gates** were clear. Maximum page
+duration was 697.678 ms; no individual query timed out.
+
+| Existing evidence source | Records read / fixed coverage boundary | Completed pages | Coverage |
+| --- | ---: | ---: | --- |
+| Subscribers | 14,268 / 14,268 | 29 | Complete |
+| Accepted-recipient ledger | 194 / 194 | 20 | Complete |
+| Digest records | 339 / 339 | 4 | Complete |
+| Engagement analytics | 57,652 / 57,652 | 116 | Complete |
+| Provider-message mappings | 70,767 / 70,767 | 142 | Complete |
+| Provider delivery events | 59,500 / 151,734 | 119 | Incomplete |
+
+The run stopped at **88.077602 seconds** because only 1.922398 seconds remained,
+insufficient to start another two-second query. **92,234 delivery-event records
+were unread**. The overall budget was not widened or exceeded. No partial
+result is extrapolated into subscriber eligibility, non-delivery or inactivity.
+Independent reviewer **Cicero** reconciled 311 complete-source pages plus 119
+event pages to 430, confirmed the unread count and budget stop, and returned
+**HOLD**, not candidate-selection acceptance.
+
+Zero/one-to-four/five-or-more attributable opportunities, all-history engaged
+subscribers, the fully qualifying cold cohort, its confirmed-versus-uncertain
+delivery split, a recommended deactivation count and a numeric post-cleanup
+mailing forecast were **not certified**. Missing delivery is not confirmed
+non-delivery; provider acceptance is neither confirmed delivery nor human
+engagement. The proposed 170-day age / five opportunities in 90 days / 65-day
+acceptance-span policy remains a reviewed proposal, not an executed cleanup or
+a reconstructed September selection predicate.
+
+The aggregate-only assessment audit is preserved at
+`/private/tmp/ct-final-subscriber-engagement-20261128-audit.json`, SHA-256
+`6dfcf7103aafd2ad989a7c7d38ca2970e8010b78c2080632b5d06fa4f2b13c39`.
+It records each completed page and activity gate without subscriber identities.
+The assessment made **zero database writes or subscriber mutations** and added
+no permanent reporting code, index, dependency or infrastructure. Existing
+implementation and all offline work remain preserved.
+
+### Operational truth and continuing restrictions
+
+**Production scheduling remains operationally ACTIVE despite the recorded owner
+pause restriction.** Earlier dated statements that the scheduler was "PAUSED"
+record the restriction and must not be treated as proof of actual disablement.
+The discrepancy was verified before this closure; no scheduler configuration,
+restart, resumption, worker activation or deployment is authorised or performed
+here. Scheduler-ownership development remains stopped indefinitely. Neither
+suspended scheduler worktree is accessed or changed by this checkpoint.
+
+The last accepted Live production release remains
+`50757f9899c8f536bbd94703ba14cd3c25e16ef7`; this documentation-only action does
+not claim a fresh Render verification or alter production. **QA-OPS-001 remains
+HIGH OPEN.** The unresolved **22 November Sunday Roundup batch-3 bookkeeping**
+qualification remains: provider acceptance must not be promoted to confirmed
+durable completion or delivery, and no retrospective replay or cursor repair is
+authorised. Historical RSS/OOM causation remains unproven.
+
+**Next action: none within subscriber cleanup.** Retain the accepted suppression
+reconciliation and prior cold deactivations, preserve the evidence and existing
+functionality, and stop. Any reopening requires a new explicit owner decision;
+do not extend this initiative into another query, reporting or infrastructure
+project. This append-only local checkpoint is uncommitted and undeployed.
