@@ -211,9 +211,9 @@ JOB_POSTING_PACKAGES = {
 
 # Advertising pricing packages (amounts in GBP)
 ADVERTISING_PACKAGES = {
-    "local_starter": {"price": 49.00, "name": "Local Starter", "duration_days": 30, "rotation_weight": 1, "priority": 10},
-    "local_featured": {"price": 99.00, "name": "Local Featured", "duration_days": 30, "rotation_weight": 2, "priority": 20},
-    "local_partner": {"price": 199.00, "name": "Local Partner", "duration_days": 30, "rotation_weight": 4, "priority": 30},
+    "local_starter": {"price": 15.00, "name": "Local Starter", "duration_days": 30, "rotation_weight": 1, "priority": 10},
+    "local_featured": {"price": 29.00, "name": "Local Featured", "duration_days": 30, "rotation_weight": 2, "priority": 20},
+    "local_partner": {"price": 59.00, "name": "Local Partner", "duration_days": 30, "rotation_weight": 4, "priority": 30},
 }
 
 # MongoDB connection

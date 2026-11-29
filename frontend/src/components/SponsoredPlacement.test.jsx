@@ -110,7 +110,8 @@ test("compact article placement does not flash the house fallback while loading"
 test("the existing homepage house fallback remains the default", async () => {
   await renderPlacement({ placement: "homepage_sidebar" }, []);
 
-  expect(container.textContent).toContain("Reach Cheshire readers from £49/month");
+  expect(container.textContent).toContain("Reach Cheshire readers from £15 per 30 days");
+  expect(container.textContent).toContain("Local advertising from just 50p a day. Paid upfront. No automatic renewal.");
   expect(container.textContent).toContain("View advertising options");
 });
 

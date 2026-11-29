@@ -5212,7 +5212,7 @@ const handleDeleteArticle = async (articleId) => {
                     </div>
                   ) : sponsoredPlacements.length === 0 ? (
                     <p className="rounded border border-dashed border-gray-300 dark:border-gray-700 p-4 text-sm text-muted-foreground">
-                      No paid sponsored placements are active. Article pages will show the fallback “Advertise from £49/month” card.
+                      No sponsored placements are loaded. Advertising packages start at £15 per 30 days.
                     </p>
                   ) : (
                     <div className="space-y-2">

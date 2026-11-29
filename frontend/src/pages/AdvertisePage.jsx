@@ -7,8 +7,8 @@ const PRICING = [
   {
     id: "local_starter",
     name: "Local Starter",
-    price: "£49 / month",
-    badge: "Launch price for small local businesses",
+    price: "£15 / 30 days",
+    badge: "Affordable local visibility",
     bullets: [
       "30-day standard sponsored placement",
       "Homepage or article sponsored slot, depending on availability",
@@ -19,8 +19,8 @@ const PRICING = [
   {
     id: "local_featured",
     name: "Local Featured",
-    price: "£99 / month",
-    badge: "Most popular launch package",
+    price: "£29 / 30 days",
+    badge: "Higher-priority sponsored rotation",
     bullets: [
       "30-day higher-priority sponsored rotation",
       "Can appear in desktop and mobile sponsored placements",
@@ -31,12 +31,12 @@ const PRICING = [
   {
     id: "local_partner",
     name: "Local Partner",
-    price: "£199 / month",
+    price: "£59 / 30 days",
     badge: "Best for regular local exposure",
     bullets: [
       "30-day priority sponsored rotation",
       "Homepage, article and selected category visibility where suitable",
-      "One sponsored business spotlight per month",
+      "One sponsored business spotlight per 30-day campaign",
     ],
     subject: "Advertising enquiry — Local Partner package",
   },
@@ -100,7 +100,10 @@ const AdvertisePage = () => {
           Advertise on Cheshire Today
         </h1>
         <p className="mt-3 text-gray-700 dark:text-gray-300 max-w-3xl">
-          Launch pricing for Cheshire businesses: reach local readers across the homepage and article pages with sponsored placements from £49/month. Choose a monthly package below and we’ll recommend the best fit for your area and goals.
+          Local advertising from just 50p a day.
+        </p>
+        <p className="mt-2 text-gray-700 dark:text-gray-300 max-w-3xl">
+          £15 paid upfront per 30-day campaign. No long-term commitment. No automatic renewal. All prices shown are the final amounts payable; no VAT is currently charged.
         </p>
 
         <div className="mt-5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/20 p-4 md:p-5 max-w-4xl">
@@ -108,7 +111,7 @@ const AdvertisePage = () => {
             How advertising works
           </h2>
           <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-700 dark:text-gray-300">
-            <p><strong>30-day packages:</strong> each package runs monthly and can be renewed, changed, paused or cancelled.</p>
+            <p><strong>30-day packages:</strong> pay upfront for each campaign. Your 30 days start when the advert is approved and published. Choose a new campaign only if you want to renew.</p>
             <p><strong>Where adverts appear:</strong> your advert can appear in available homepage and article advertising slots, including desktop and mobile placements.</p>
             <p><strong>Automatic rotation:</strong> when multiple advertisers are active, adverts rotate through available slots. Higher packages receive stronger rotation priority.</p>
             <p><strong>Manual review:</strong> all adverts are reviewed by Cheshire Today before going live to protect readers and advertisers.</p>
@@ -124,7 +127,7 @@ const AdvertisePage = () => {
                 Cheshire Today advertising is built for local businesses that want simple, visible promotion without intrusive popups or confusing ad networks.
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">From £49/month</span>
+            <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">From £15 per 30 days</span>
           </div>
 
           <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 text-sm text-gray-700 dark:text-gray-300">
@@ -137,12 +140,12 @@ const AdvertisePage = () => {
               <p className="mt-1">Link readers to your website, booking page, offer page or Facebook page.</p>
             </div>
             <div className="rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-3">
-              <strong className="text-gray-900 dark:text-white">Performance reporting</strong>
-              <p className="mt-1">Campaign views, clicks and CTR can be reviewed from the advertiser dashboard.</p>
+              <strong className="text-gray-900 dark:text-white">Campaign reporting</strong>
+              <p className="mt-1">Standard reporting of recorded campaign impressions, clicks and CTR is available from Cheshire Today.</p>
             </div>
             <div className="rounded-lg bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-3">
               <strong className="text-gray-900 dark:text-white">Simple setup</strong>
-              <p className="mt-1">Send a headline, message, link and logo or image. We review before publishing.</p>
+              <p className="mt-1">Supply your headline, message, link and logo or image. We review your creative before publishing.</p>
             </div>
           </div>
         </div>
@@ -171,6 +174,7 @@ const AdvertisePage = () => {
           <div className="mt-5 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-4 text-sm text-gray-700 dark:text-gray-300">
             <p><strong>Review before payment:</strong> after you submit your advert details, we show you a summary before you continue to secure payment.</p>
             <p className="mt-2"><strong>Manual approval:</strong> payment does not make an advert live automatically. Cheshire Today reviews each advert before publication.</p>
+            <p className="mt-2">Placements are shared through rotation. No impressions, leads, sales or exclusivity are guaranteed. Advertising does not influence independent editorial coverage.</p>
           </div>
         </div>
 
@@ -180,7 +184,7 @@ const AdvertisePage = () => {
               <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Sponsored profile option</p>
               <h2 className="mt-1 text-xl font-bold text-gray-900 dark:text-white">Sponsored Business Spotlight</h2>
               <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 max-w-3xl">
-                Give your business more context than a banner advert. A Business Spotlight can introduce who you are, what you offer, where you operate and why Cheshire readers should contact you.
+                A Business Spotlight introduces who you are, what you offer and where you operate, using advertiser-supplied information and an image. One consolidated revision is included before publication.
               </p>
             </div>
             <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">Included with Local Partner</span>
@@ -192,7 +196,7 @@ const AdvertisePage = () => {
               <p className="mt-1">Useful for new services, offers, openings, events, recruitment pushes or local awareness campaigns.</p>
             </div>
             <div className="rounded-lg bg-white/70 dark:bg-gray-900/40 border border-emerald-100 dark:border-emerald-900/50 p-3">
-              <strong className="text-gray-900 dark:text-white">More trust than a banner</strong>
+              <strong className="text-gray-900 dark:text-white">More context for readers</strong>
               <p className="mt-1">Readers get a short sponsored profile alongside your website, booking page or Facebook link.</p>
             </div>
             <div className="rounded-lg bg-white/70 dark:bg-gray-900/40 border border-emerald-100 dark:border-emerald-900/50 p-3">
@@ -282,7 +286,7 @@ const AdvertisePage = () => {
   Enquire about {tier.name}
 </button>
               <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                Launch pricing. Packages can be paused, changed or cancelled monthly.
+                One payment covers one 30-day campaign. No automatic renewal or long-term commitment.
               </p>
             </div>
           ))}

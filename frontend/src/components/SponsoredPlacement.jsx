@@ -4,8 +4,8 @@ import { trackEvent } from "../utils/trackEvent";
 
 const fallbackCopy = {
   eyebrow: "Local advertising",
-  title: "Reach Cheshire readers from £49/month",
-  description: "Promote your business with launch-price sponsored placements across Cheshire Today.",
+  title: "Reach Cheshire readers from £15 per 30 days",
+  description: "Local advertising from just 50p a day. Paid upfront. No automatic renewal.",
   cta: "View advertising options",
 };
 

@@ -3145,3 +3145,106 @@ reconciliation and prior cold deactivations, preserve the evidence and existing
 functionality, and stop. Any reopening requires a new explicit owner decision;
 do not extend this initiative into another query, reporting or infrastructure
 project. This append-only local checkpoint is uncommitted and undeployed.
+
+## 29 November 2026 — Affordable local advertising pricing (offline implementation)
+
+The owner approved final customer-payable prices of **Local Starter £15,
+Local Featured £29 and Local Partner £59 per 30-day campaign**. The business is
+not currently VAT registered and no VAT is currently charged. The £9.99 proposal
+is cancelled. There is no discount, automatic renewal, subscription, long-term
+commitment or 12-month price guarantee. The initial commercial target is ten
+paying local businesses, subject to inventory; exposure and results are not
+guaranteed. This is an offline implementation, not a release or outreach approval.
+
+Work is isolated at
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Release-Worktrees/advertising-7e9f7ca`,
+detached HEAD `7e9f7ca04710ae182b86350d8180dbc3b0e1f0ce`, exact parent
+`50757f9899c8f536bbd94703ba14cd3c25e16ef7`. A fresh read-only GitHub branch check
+still identified that parent as `full-scrape-prod`. HEAD adds documentation only;
+production application functionality was retained before this bounded patch.
+No new Render Live verification is claimed.
+
+The accepted preceding authenticated readiness check found one archived internal
+test lead, no external customer enquiries in the complete current Admin list,
+four active house-guide placement rows and six expired rows, with no live paid
+customer campaign observed. The Stripe live account returned two historical £49
+internal-test Checkout sessions, both expired and unpaid, zero open sessions,
+zero Stripe Payment Links and zero Stripe quotes; returned lists were complete.
+Application pay-later tokens are separate and were not proven expired, but no
+external lead obligation was identified. Off-platform agreements and deleted
+historical records are not certified absent. No account/customer mutation was made.
+
+Runtime scope is exactly four files: three advertising amounts in
+`backend/server.py`; public pricing/terms in `AdvertisePage.jsx`; existing
+starting-price fallback copy in `SponsoredPlacement.jsx`; and advertising price
+guidance in `AdminDashboard.jsx`. The public proposition is “Local advertising
+from just 50p a day”, supported by “£15 paid upfront per 30-day campaign. No
+long-term commitment. No automatic renewal.” Prices consistently use 30-day
+terminology. Copy explains manual approval, publication-based campaign start,
+advertiser-supplied creative, recorded impressions/clicks/CTR reporting, no
+guaranteed results/exclusivity and editorial independence. Local Partner retains
+its Spotlight benefit with advertiser-supplied information and one consolidated
+revision. Unsupported popularity, advertiser-dashboard and comparative-trust
+claims were removed. Existing page styles, handlers and navigation are unchanged.
+
+Package IDs, 30-day duration, weights **1/2/4**, priorities **10/20/30**, placement
+eligibility/rotation, house guides, one-off GBP Checkout, paid verification and
+manual approval are preserved. Whole-backend AST comparison confirms every
+statement outside the advertising-package constants is unchanged. No receipt
+rewrite was necessary for the observed cutover: there was no payable old-price
+session. The existing mutable-lead receipt limitation remains relevant to a
+future transition with overlapping differently priced sessions. No quote,
+payment, test session, placement, schema, dependency or Stripe setting changed.
+
+Focused offline verification: **9 backend tests passed, 16 warnings**, and
+**56 frontend tests passed across three suites**, zero failures. The new backend
+module `tests/test_advertising_pricing.py` reuses the existing source-extraction
+pattern to execute actual production constants/models/checkout and payment-status
+bodies with fake Stripe/Mongo operations and blocked external connections. It
+does not import/start the application. Coverage verifies 1500/2900/5900 pence,
+prevention of untrusted client-price overrides, pending approval,
+invalid packages, unpaid/paid pay-later behaviour, provider-paid verification and
+missing-transaction rejection. The warnings are existing multipart/UTC-datetime
+deprecations exercised by unchanged production bodies.
+
+Frontend selection: new `AdvertisePage.test.jsx`, updated
+`SponsoredPlacement.test.jsx`, and existing
+`ArticlePageV2MonetisationRestraint.test.jsx`. It covers all three selected prices,
+review-before-request behaviour, enquiry/checkout payload consistency, approval
+copy, scrolling restoration, genuine sponsors, house-guide preservation and
+article fallback suppression. No real payment, advert click or lead was created.
+
+The production frontend build compiled successfully with existing Node fs.F_OK
+and stale Browserslist-data notices. Existing installed dependencies were reused;
+generated output is outside the worktree at
+`/private/tmp/ct-advertising-pricing-20261129/build`. Its source maps match all
+three changed frontend runtime sources exactly. Safari reviewed that actual build
+on localhost with a restrictive response policy blocking APIs and external
+requests. At 320px and 390px, package cards stack and price text wraps readably;
+at 1440px the three-column presentation remains intact. The 390px enquiry form
+shows the selected £15 price and approval/start terms. No clipping was observed
+in those screenshots; this is not a numeric overflow audit, physical-iPhone
+acceptance, full accessibility certification or live Stripe redirect/email test.
+
+Independent read-only reviewer **Godel** returned **PASS**, finding no blocker or
+scope creep in the implementation/tests and confirming backend-only-price and
+frontend-copy boundaries. The reviewer did not rerun tests or perform the browser
+checks. Python syntax and diff whitespace checks passed.
+
+Manual renewal remains expiry followed by a fresh order/payment, verification,
+approval and new placement. Editing an existing placement still resets dates;
+do not use it to append time or shorten an unexpired paid campaign. Automatic
+continuity and reserved inventory are not promised. No renewal redesign is added.
+
+All preceding documentation bytes are preserved. The original checkout remains
+at `b25bc92b` with unrelated unfinished work retained. Neither suspended scheduler
+worktree was accessed or changed; no missing temporary checkout was repaired.
+No commit, push, deployment, production database operation, live charge, outreach,
+subscriber cleanup or scheduler action occurred. Production remains unchanged.
+Production scheduling remains operationally active despite the owner pause
+restriction; scheduler development remains stopped. **QA-OPS-001 remains HIGH
+OPEN**, the unresolved **22 November Sunday batch-3 bookkeeping qualification**
+is preserved, and historical RSS/OOM causation remains unproven.
+
+Next action: separate owner authorisation for a bounded local commit after review
+of this implementation checkpoint. No release or commercial outreach is authorised.
