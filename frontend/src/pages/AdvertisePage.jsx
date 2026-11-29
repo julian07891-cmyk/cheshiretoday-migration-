@@ -1,7 +1,14 @@
 import React from "react";
+import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import { getApiUrl } from "../utils/api";
 import { trackEvent } from "../utils/trackEvent";
+
+const PAGE_URL = "https://cheshiretoday.co.uk/advertise";
+const PAGE_TITLE = "Advertise on Cheshire Today";
+const PAGE_DESCRIPTION = "Local advertising from just 50p a day. £15 paid upfront per 30-day campaign. No long-term commitment. No automatic renewal.";
+const PAGE_IMAGE = "https://cheshiretoday.co.uk/images/cheshire-today-advertising.jpg";
+const PAGE_IMAGE_ALT = "Cheshire Today local advertising from 50p a day";
 
 const PRICING = [
   {
@@ -94,6 +101,27 @@ const AdvertisePage = () => {
 
   return (
     <div className="bg-gray-50 dark:bg-gray-900 min-h-screen">
+      <Helmet defer={false}>
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESCRIPTION} />
+        <link rel="canonical" href={PAGE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={PAGE_URL} />
+        <meta property="og:title" content={PAGE_TITLE} />
+        <meta property="og:description" content={PAGE_DESCRIPTION} />
+        <meta property="og:image" content={PAGE_IMAGE} />
+        <meta property="og:image:secure_url" content={PAGE_IMAGE} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content={PAGE_IMAGE_ALT} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content={PAGE_URL} />
+        <meta name="twitter:title" content={PAGE_TITLE} />
+        <meta name="twitter:description" content={PAGE_DESCRIPTION} />
+        <meta name="twitter:image" content={PAGE_IMAGE} />
+        <meta name="twitter:image:alt" content={PAGE_IMAGE_ALT} />
+      </Helmet>
       <div className="container mx-auto px-4 py-6 md:py-10 max-w-5xl">
         <button onClick={() => navigate("/")} className="text-sm text-emerald-600 hover:underline mb-4">← Back to Home</button>
         <h1 className="text-2xl md:text-4xl font-extrabold text-gray-900 dark:text-white">

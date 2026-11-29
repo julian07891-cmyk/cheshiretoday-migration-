@@ -18810,6 +18810,49 @@ def _spa_index_or_500():
     raise HTTPException(status_code=500, detail="frontend_build missing (React build not present)")
 
 
+def _advertise_spa_index_or_500():
+    """Keep the existing SPA intact, with route-owned first-response metadata."""
+    from fastapi.responses import HTMLResponse
+    import html as _html
+
+    if not _INDEX_HTML.is_file():
+        return _spa_index_or_500()
+
+    title = "Advertise on Cheshire Today"
+    description = (
+        "Local advertising from just 50p a day. £15 paid upfront per 30-day campaign. "
+        "No long-term commitment. No automatic renewal."
+    )
+    url = "https://cheshiretoday.co.uk/advertise"
+    image = "https://cheshiretoday.co.uk/images/cheshire-today-advertising.jpg"
+    image_alt = "Cheshire Today local advertising from 50p a day"
+    fields = {
+        "description": description,
+        "og:type": "website", "og:url": url, "og:title": title,
+        "og:description": description, "og:image": image,
+        "og:image:secure_url": image, "og:image:width": "1200",
+        "og:image:height": "630", "og:image:type": "image/jpeg",
+        "og:image:alt": image_alt,
+        "twitter:card": "summary_large_image", "twitter:url": url,
+        "twitter:title": title, "twitter:description": description,
+        "twitter:image": image, "twitter:image:alt": image_alt,
+    }
+    head, body = _INDEX_HTML.read_text(encoding="utf-8").split("</head>", 1)
+    head = re.sub(r"<title\b[^>]*>.*?</title>", "", head, flags=re.I | re.S)
+    head = re.sub(r'<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*>', "", head, flags=re.I)
+    tags = [f'<title>{_html.escape(title)}</title>',
+            f'<link rel="canonical" href="{url}" data-rh="true">']
+    for name, value in fields.items():
+        pattern = r'<meta\b(?=[^>]*\b(?:name|property)=["\']' + re.escape(name) + r'["\'])[^>]*>'
+        head = re.sub(pattern, "", head, flags=re.I)
+        attribute = "property" if name.startswith("og:") else "name"
+        tags.append(f'<meta {attribute}="{name}" content="{_html.escape(value)}" data-rh="true">')
+    return HTMLResponse(
+        content=head + "\n".join(tags) + "</head>" + body,
+        headers={"Cache-Control": "public, max-age=0, must-revalidate"},
+    )
+
+
 def _admin_spa_index_or_500():
     response = _spa_index_or_500()
     response.headers["X-Robots-Tag"] = "noindex, nofollow, noarchive"
@@ -18947,6 +18990,8 @@ async def serve_react_spa(full_path: str, request: Request):
     candidate = (_FRONTEND_DIR / full_path)
     if candidate.is_file():
         return _spa_file_response(candidate)
+    if full_path in ("advertise", "advertise/"):
+        return _advertise_spa_index_or_500()
     if _is_crawler_request(request):
         if full_path == "newsletter":
             return _newsletter_landing_crawler_response()
@@ -18971,6 +19016,8 @@ async def head_react_spa(full_path: str):
     candidate = (_FRONTEND_DIR / full_path)
     if candidate.is_file():
         return _spa_file_response(candidate)
+    if full_path in ("advertise", "advertise/"):
+        return _advertise_spa_index_or_500()
     if _is_supported_public_spa_path(full_path):
         if full_path.strip("/") == "admin":
             return _admin_spa_index_or_500()

@@ -3248,3 +3248,108 @@ is preserved, and historical RSS/OOM causation remains unproven.
 
 Next action: separate owner authorisation for a bounded local commit after review
 of this implementation checkpoint. No release or commercial outreach is authorised.
+
+## 29 November 2026 — Advertising campaign social preview (offline implementation)
+
+The owner approved the displayed campaign JPEG and the exact route-specific
+metadata correction before implementation. Work began from clean detached HEAD
+`923f42d6f8a14d6aca17a603af8778a6b0f5288e` in the durable advertising release
+worktree. A fresh read-only GitHub check confirmed `full-scrape-prod` at that
+same SHA. This is not a new Render Live verification or release. Earlier
+metadata decisions `6bfe896`/`1e5c2da`, the newsletter landing implementation
+`d845ddd`, and guide fixes `39209d7`/`50757f9` were reviewed to preserve managed
+page ownership and avoid global homepage fallbacks or duplicated metadata.
+
+Exactly six files comprise this local change: `backend/server.py`,
+`frontend/src/pages/AdvertisePage.jsx`, its existing focused test file,
+`tests/test_advertise_social_metadata.py`,
+`frontend/public/images/cheshire-today-advertising.jpg`, and this append-only
+checkpoint. No shared index template, global metadata owner, dependency,
+database field, advertising feature or rendering framework changes.
+
+The approved 1200x630 RGB JPEG is copied unchanged, not redesigned or recompressed:
+335,205 bytes, SHA-256
+`5b2772918ff808971faa221963d62b95eac4267249dfd034b285674fd46f580d`.
+The owner-approved logo-reference replacement is retained exactly. Its original
+attached campaign PNG remains preserved separately with verified SHA-256
+`97bf71672f5bae3ada4699068caa2684575dd150c41322f627162b216525bc1b`.
+
+Only exact `/advertise` and `/advertise/` GET/HEAD responses use a bounded helper
+inside the existing SPA-serving path. It retains the built application's body
+and scripts and replaces only the designated head tags, identically for ordinary
+browsers and recognised crawlers. Canonical and `og:url` become
+`https://cheshiretoday.co.uk/advertise`, excluding attribution queries/fragments.
+Title/OG title are `Advertise on Cheshire Today`. Description/OG description reuse
+existing approved page copy: "Local advertising from just 50p a day. £15 paid
+upfront per 30-day campaign. No long-term commitment. No automatic renewal."
+The dedicated image is `/images/cheshire-today-advertising.jpg`, with absolute
+HTTPS social URLs, width 1200, height 630 and `image/jpeg`; corresponding Twitter
+fields and descriptive image alternatives agree. Existing cache semantics,
+robots directives, site/app metadata and structured data remain unchanged.
+
+AdvertisePage now owns the same metadata through the existing page-local
+`Helmet defer={false}` convention. The existing homepage reconciliation owner
+and `data-rh` shell-tag ownership are unchanged. This covers SPA navigation as
+well as direct first-response metadata. Payment/enquiry subroutes and near-match
+paths do not inherit the campaign override. No redirect, new crawler renderer,
+API/database lookup, image fetch or global fallback is introduced.
+
+Before runtime edits, eight raw-response cases failed on the inherited homepage
+canonical; two frontend metadata cases failed on the inherited homepage title,
+while all nine existing advertising controls passed. Final focused verification
+returned **50 backend passes, 21 warnings, zero failures/skips**, plus **15
+frontend passes across AdvertisePage and NewsletterPage**. Backend coverage uses
+actual offline ASGI responses, exact image decoding/hash, route isolation,
+GET/HEAD parity, existing guide/article/newsletter preview controls and existing
+advertising checkout/payment safeguards. Environment-file loading and external
+socket connections were blocked; application startup was not invoked. All
+payment/provider/database operations were synthetic. No real charge, advert
+click, enquiry, send or scheduled business callback was executed.
+
+The production frontend build compiled successfully into
+`/private/tmp/ct-advertise-social-20261129/build`, outside the worktree. Eight
+additional offline checks against that actual minified build passed browser/
+Facebook/Facebot/Googlebot and clean/attributed-path parity, unique metadata,
+unchanged body/scripts, HEAD headers and the exact packaged JPEG. Its source map
+matches the current AdvertisePage source exactly, and CSS is byte-identical to
+the accepted pricing build. An initial provenance helper used an overly strict
+source-map path suffix; correcting that inspection selector passed without a
+source/build change. Known Node fs.F_OK/Browserslist notices remain. Backend
+warnings comprise existing multipart/FastAPI/UTC-datetime deprecations and one
+known gzip closed-file cleanup warning; none was hidden or repaired in this scope.
+
+Independent read-only reviewer **Wegener** returned **PASS** for the bounded
+source/test correction, with no blocking implementation defect. The reviewer
+did not rerun tests or inspect production. A reported test qualification was
+corrected: the navigation scenario now forces a fresh MemoryRouter mount so its
+initial UTM/fbclid route really applies. The affected 11 AdvertisePage cases were
+rerun and passed; the reviewer accepted that setup correction. Production source
+and build did not change. The original four NewsletterPage passes remain valid;
+these repeated runs are not added together to inflate totals.
+
+Limitations remain explicit: navigation uses the actual AdvertisePage and
+PublicMetadataDefaults with a minimal home metadata fixture, not a complete
+live-site browser journey through every page owner. Hydration from the rewritten
+server head was not independently exercised in a real browser. The bounded head
+replacement relies on the current quoted attributes and literal `</head>`;
+actual public-template and minified-build checks establish this snapshot, not
+arbitrary future HTML transformations. No Facebook re-scrape, live public asset
+check, actual-iPhone acceptance, indexing request or production claim is made.
+
+Whole-backend AST comparison confirms every statement outside the new helper and
+the two exact route handoffs is unchanged. Removing only the new Helmet import,
+constants and block reproduces AdvertisePage's prior source byte-for-byte.
+Prices £15/£29/£59, duration, rotation 1/2/4, placements, house guides, manual
+approval, checkout/payment verification, enquiries, article metadata, authority
+guide images, homepage metadata, robots/noindex and unrelated functionality are
+preserved. Original unfinished work remains untouched and neither suspended
+scheduler worktree was accessed. All earlier documentation bytes are preserved;
+staging remains empty. No commit, push, deployment, production data/configuration
+change or operational activation occurred. QA-OPS-001 remains **HIGH OPEN**;
+scheduler development stays stopped, the last recorded production scheduler state
+is active despite the owner pause restriction, the unresolved 22 November batch-3
+bookkeeping qualification remains, and historical RSS/OOM causation is unproven.
+
+Next action: separately authorise the bounded local commit after reviewing this
+implementation checkpoint. Push, deployment and live Facebook acceptance require
+their own subsequent approval; no commercial publishing is authorised here.

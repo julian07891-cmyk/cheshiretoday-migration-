@@ -1,6 +1,8 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import { MemoryRouter } from "react-router-dom";
+import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
+import PublicMetadataDefaults from "../components/PublicMetadataDefaults";
 import AdvertisePage from "./AdvertisePage";
 
 jest.mock("../utils/api", () => ({ getApiUrl: () => "https://offline.example" }));
@@ -13,21 +15,86 @@ const packages = [
 ];
 let container;
 let root;
+let originalHead;
+
+const PAGE_URL = "https://cheshiretoday.co.uk/advertise";
+const PAGE_IMAGE = "https://cheshiretoday.co.uk/images/cheshire-today-advertising.jpg";
+const PAGE_TITLE = "Advertise on Cheshire Today";
+const PAGE_DESCRIPTION = "Local advertising from just 50p a day. £15 paid upfront per 30-day campaign. No long-term commitment. No automatic renewal.";
+
+function expectAdvertisingMetadata() {
+  expect(document.title).toBe(PAGE_TITLE);
+  const canonical = document.head.querySelectorAll('link[rel="canonical"]');
+  expect(canonical).toHaveLength(1);
+  expect(canonical[0].getAttribute("href")).toBe(PAGE_URL);
+  const fields = {
+    description: PAGE_DESCRIPTION,
+    "og:type": "website", "og:url": PAGE_URL, "og:title": PAGE_TITLE,
+    "og:description": PAGE_DESCRIPTION, "og:image": PAGE_IMAGE,
+    "og:image:secure_url": PAGE_IMAGE, "og:image:width": "1200",
+    "og:image:height": "630", "og:image:type": "image/jpeg",
+    "og:image:alt": "Cheshire Today local advertising from 50p a day",
+    "twitter:card": "summary_large_image", "twitter:url": PAGE_URL,
+    "twitter:title": PAGE_TITLE, "twitter:description": PAGE_DESCRIPTION,
+    "twitter:image": PAGE_IMAGE,
+    "twitter:image:alt": "Cheshire Today local advertising from 50p a day",
+  };
+  Object.entries(fields).forEach(([name, value]) => {
+    const tags = document.head.querySelectorAll(`meta[name="${name}"], meta[property="${name}"]`);
+    expect(tags).toHaveLength(1);
+    expect(tags[0].getAttribute("content")).toBe(value);
+  });
+}
 
 beforeEach(() => {
   global.IS_REACT_ACT_ENVIRONMENT = true;
+  originalHead = document.head.innerHTML;
+  const shell = require("fs").readFileSync(require("path").join(__dirname, "../../public/index.html"), "utf8");
+  document.head.innerHTML = new DOMParser().parseFromString(shell, "text/html").head.innerHTML;
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) });
   jest.spyOn(window, "scrollTo").mockImplementation(() => {});
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
-  act(() => root.render(<MemoryRouter><AdvertisePage /></MemoryRouter>));
+  act(() => root.render(<HelmetProvider><MemoryRouter initialEntries={["/advertise"]}><PublicMetadataDefaults /><AdvertisePage /></MemoryRouter></HelmetProvider>));
 });
 
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+  document.head.innerHTML = originalHead;
   jest.restoreAllMocks();
+});
+
+test("owns one complete advertising metadata set instead of inherited homepage tags", () => {
+  expectAdvertisingMetadata();
+  expect(document.head.querySelector('meta[property="fb:app_id"]').content).toBe("1265742728765482");
+  expect(document.head.querySelectorAll('meta[name="robots"]')).toHaveLength(0);
+  expect(global.fetch).not.toHaveBeenCalled();
+});
+
+test("metadata survives client navigation and clears when leaving the advertising route", () => {
+  act(() => root.render(
+    <HelmetProvider><MemoryRouter key="metadata-navigation" initialEntries={["/advertise?utm_source=facebook&fbclid=fixture"]}>
+      <PublicMetadataDefaults />
+      <Routes>
+        <Route path="/advertise" element={<AdvertisePage />} />
+        <Route path="/" element={<><Helmet defer={false}><title>Latest News | Cheshire Today</title></Helmet><Link to="/advertise?utm_source=facebook">Advertise</Link></>} />
+      </Routes>
+    </MemoryRouter></HelmetProvider>
+  ));
+  expectAdvertisingMetadata();
+  act(() => button("← Back to Home").click());
+  expect(document.head.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+  expect(document.head.querySelector('link[rel="canonical"]').href).toBe("https://cheshiretoday.co.uk/");
+  expect(document.head.querySelectorAll('meta[property="og:image"]')).toHaveLength(1);
+  expect(document.head.querySelector('meta[property="og:image"]').content).toBe("https://cheshiretoday.co.uk/social-share.jpg");
+  expect(document.head.innerHTML).not.toContain(PAGE_IMAGE);
+  act(() => container.querySelector('a[href^="/advertise"]').click());
+  expectAdvertisingMetadata();
+  expect(document.head.innerHTML).not.toContain("fbclid");
+  expect(document.head.innerHTML).not.toContain("utm_source");
+  expect(global.fetch).not.toHaveBeenCalled();
 });
 
 function button(text) {
