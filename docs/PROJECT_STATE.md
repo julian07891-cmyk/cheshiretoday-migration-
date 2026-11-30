@@ -4532,3 +4532,233 @@ Single next action: complete the remaining identical-content homepage/mobile and
 desktop Safari control views when safe browser access is confirmed, without
 changing implementation or repeating accepted tests/build. Commit and release
 still require separate owner approval.
+
+## 30 November 2026 — newsletter sizing release Live; Safari acceptance PASS
+
+The owner separately authorised the three-file local commit, Safari-only visual
+acceptance and bounded production release. Exact commit
+`003e2efd60e7308caec4bdbddce46e19b773b096` has sole parent
+`9b0a99e4af3c21e716e9f3f81299532c4626e1dc`, message "Fix newsletter signup
+form overflow on narrow screens". Only JobsWidget.jsx, JobsWidget.test.jsx and
+PROJECT_STATE.md were committed. All three accepted working, staged and committed
+hashes matched; staging and the release worktree were clean before release.
+The existing 14 focused passes, successful frontend build and independent Hegel
+review were reused, not rerun. The final desktop light-theme sidebar check had
+passed and been saved; the owner explicitly deferred physical-iPhone acceptance.
+The earlier visual/authentication HOLD records remain historical, not silently
+rewritten as passes.
+
+The first release preflight stopped without pushing when the fresh activity
+endpoint returned 401/expired token. After the owner restored Admin authentication,
+fresh GitHub checks again matched the expected parent. Render freshly showed
+that exact parent Live on `dep-dc6p82e0tbcc73fkq03g`, branch full-scrape-prod,
+Auto-Deploy On Commit, one configured instance and no conflicting deployment.
+Build/start settings remained ./render_build.sh and the existing single Uvicorn
+command; no setting was changed.
+
+At 17:54:05.156900 UTC, the authenticated active-operation report returned HTTP
+200, known/ok, coverage active_operations_v1, process 64 and the expected service
+instance. All eight counters were zero: article generation, import, maintenance,
+Daily Brief, Weekly Roundup, manual newsletter, Admin AI and provider evidence.
+Scope remained process_local/all_instances_covered=false. This is point-in-time
+evidence for the reported process, not a distributed lock, pending-work guarantee
+or proof that later work cannot start. Public scheduler evidence showed eight
+jobs, scheduler_running=true and the next article job at 18:00 UTC. No operation
+was stopped, resumed, replayed or manually invoked.
+
+An immediate final remote-parent check passed. Exactly one normal fast-forward
+push advanced full-scrape-prod from 9b0a99e to the approved full 003e2ef SHA;
+independent GitHub readback matched. Existing Auto-Deploy created
+`dep-dc6rh2gae00c73bkbsmg`, triggered 30 November at 17:55:22 GMT. Render detail
+subsequently confirmed Deploy succeeded / Live for the exact approved commit,
+duration 2m32s. A final deployment-list check retained that revision Live with no
+other building/queued deployment observed. No force-push, duplicate manual deploy,
+restart, rollback or production configuration change occurred.
+
+Actual live Mac Safari acceptance passed for the homepage and expanded Delamere
+article newsletter forms. Responsive Design Mode displayed nominal 375x900 and
+1440x900 settings; DOM measurements reported actual mobile inner width 380px and
+desktop 1439px. Do not relabel these as exact 375px geometry or physical-iPhone
+evidence. Mobile homepage form/input widths were 288/181.703125px; article widths
+were 262/155.703125px. Both Subscribe buttons remained 98.296875x38px and their
+right edges equalled the containing form's. Inputs had computed min-width 0px.
+Consent matched the existing complete wording. Homepage signup remained after
+Latest/Show more, and article signup remained after the body/source and before
+More stories. No subscription, input entry or preferences submission occurred.
+
+The live desktop inline homepage form retained its 420px minimum/actual width,
+313.703125px input and unchanged button geometry. The default article sidebar
+form was contained and readable at 316px with a 209.703125px input, unchanged
+existing SubscribeSection presentation. No paid sponsor was fabricated to force
+the alternate conditional desktop inline path. Light homepage/sidebar and dark
+mobile article views were captured. The inspected editorial cards, Top Stories,
+house guides and advertising CTA/sidebar positions remained visually intact;
+source for those consumers is unchanged. Current published content had advanced,
+so identical-article pixel equivalence to the earlier frozen local fixture is
+not claimed. Paid-campaign delivery, checkout and enquiry flows were not exercised.
+
+Measured homepage mobile inner/scroll widths were 380/380; article mobile
+inner/client/scroll widths were 380/380/380; both desktop controls were
+1439/1439/1439. No visible horizontal overflow or new layout defect was observed
+in these selected views. This is bounded Safari acceptance, not a whole-site or
+universal-device guarantee. Accepted card/image trade-offs remain closed and
+unchanged. Physical-iPhone acceptance remains OUTSTANDING / UNKNOWN by owner
+decision; responsive Mac Safari is not physical-device acceptance.
+
+Six actual live PNG captures and four short measurement/status records are saved
+in the existing durable newsletter-sizing-20261130 visual-review folder with
+prefix live-003e2ef-. The release evidence manifest records their hashes. Existing
+screenshots, acceptance records and rejected/qualified historical evidence remain
+untouched. Final public health returned HTTP 200/healthy. The post-release public
+scheduler endpoint returned HTTP 200, scheduler_running=true, eight jobs and next
+article generation 1 December 06:00 UTC. That schedule does not establish the
+outcome or completion of the 18:00 job; no such investigation was undertaken.
+
+Production is now the verified Live 003e2ef revision. Scheduling remains
+operationally ACTIVE, not operationally paused. QA-OPS-001 remains HIGH OPEN;
+preserve the unresolved 22 November batch-3 qualification and unproven historical
+RSS/OOM causation. Original unfinished work and both suspended scheduler worktrees
+were not accessed or modified. No subscriber, article, cursor, payment or other
+production data change was performed. No local tests/builds or new implementation
+were added after approval.
+
+This is a local, uncommitted and unpushed append-only release record. Its entire
+preceding 301133-byte prefix, SHA-256
+`1dce2abd740f81647c77f925629d47e65cd47ddd86aff33a176edad4553f3a82`, remains
+byte-identical. Runtime and test hashes remain accepted. No further operational
+action is authorised. Physical-iPhone visual acceptance may be completed later
+under the owner's separate direction; it is not a reason to repeat accepted
+Safari checks or reopen implementation.
+
+## 30 November 2026 — contextual internal-linking pilot: two saved, Need Golf HOLD
+
+The owner authorised only the approved article-body additions to Wilmslow Tavern,
+David Lloyd Nantwich and Need Golf through existing Admin editing, with private
+before-images and per-article saved/live verification. No AI rewriting, code
+change, test, build, commit, push or deployment was authorised or performed.
+Crewe cattery and Britain's Favourite Market were not edited.
+
+Private pre-edit snapshots of the three public article-detail records are saved
+in the owner-only internal-linking-pilot-20261130-private folder under the existing
+Codex visualizations workspace. Directory mode is 0700; JSON files are 0600.
+before-images.json SHA-256 is
+`ed40317f17176bed43e459b4d4d8e3484fb70c59ab7ee3585a3571a86ee1856d`.
+These are public-API before-images, not claimed full production database backups.
+After-images and execution-audit.json preserve exact readbacks and qualifications.
+
+Wilmslow Tavern (`6afbedb820178d48585626c7`) was saved at 18:59:50 UTC with
+exactly the approved Wilmslow-hub sentence appended once. David Lloyd
+(`6afd3f4120178d485856300d`) was saved at 19:01:45 UTC with exactly the approved
+dated Need Golf reference appended once. Fresh public readbacks matched each
+entire original body plus two newlines and its approved sentence. Titles,
+summaries, authors, sources/source URLs, image URLs, reporting dates, categories,
+featured/force-live and existing archive fields were unchanged. Actual Safari
+displayed both new anchors; clicking each opened the correct destination and
+heading before proceeding. Reporting dates remain 17 and 18 November respectively.
+
+Do not claim every metadata byte was unchanged: normal Admin saving refreshed
+edit timestamps and captured image dimensions for both records. For Wilmslow it
+also changed null location/priority_location to wilmslow and added the Wilmslow
+tag. Its hub then listed the article. These incidental existing-workflow effects
+are recorded rather than misrepresented as content-only database writes.
+
+Need Golf (`6ae9cd9ca1c3522d784a1000`) already had archived=true and
+archive_reason=auto_cap in the before-image despite remaining publicly readable.
+The existing Articles search excludes archived records. The Archive search
+located the exact 3 November expansion story, but its row offers AI draft/risk
+review and Restore, not ordinary manual Edit. Source confirms archive editing is
+only exposed for needs_manual_review records. No AI, restoration, status change
+or alternative API write was used. Need Golf's approved addition remains NOT DONE.
+This is a genuine existing-UI limitation; the pilot is PARTIAL/HOLD, not three
+successful edits. Separate owner direction is required for an alternative route
+that preserves archive/publication status. Do not restore merely to gain editing.
+
+The requested additional historical courier-keyword review was not started:
+the owner specified it after the three edits, and the third is blocked. Preserve
+the earlier confirmed delivery-area/courier-link observation without claiming a
+new historical review or implementing a correction. No independent agent was
+used in this partial execution. Preserve 40/40/20, editorial accuracy and source
+attribution. QA-OPS-001 remains HIGH OPEN. The previously verified scheduler is
+operationally ACTIVE; no fresh scheduler check/change occurred. Suspended worktrees
+and original unfinished implementation were not accessed or changed.
+
+The complete preceding 307620-byte documentation prefix, SHA-256
+`49b75f97d40fca0f2d59b4d3666af380a0d07084d1743c08104571080aeebdb3`, is
+preserved. Production code remains at the owner-accepted 003e2efd release; no new
+Render verification or deployment is claimed. Await bounded owner direction for
+the archived Need Golf edit; do not broaden publication or implementation scope.
+
+## 30 November 2026 — bounded automatic affiliate-guide relevance correction, local verification
+
+The owner permanently cancelled the Need Golf edit and accepted the internal-link
+pilot as COMPLETE with two successful updates. This supersedes the preceding
+partial/HOLD next action: no Admin endpoint use or further Need Golf edit is
+authorised. No article was edited during this implementation task.
+
+Pre-change release HEAD remained detached at
+`003e2efd60e7308caec4bdbddce46e19b773b096`; fresh remote full-scrape-prod matched.
+Public health returned HTTP 200/healthy. This was not a fresh Render Live or
+scheduler-state inspection. Staging was empty; the only existing worktree change
+was this documentation. Its complete 311481-byte prefix, SHA-256
+`fbf476fff6f90f95c41d23a5d17d4a2c03a0b3dc523ccc91ef0fa0954bd7e6b4`, is preserved.
+
+Only four runtime lines changed in frontend/src/pages/ArticlePageV2.jsx: the
+duplicated general-registry and Business-priority courier/hosting expressions.
+Standalone delivery, parcel and hosting no longer trigger automatic guide links.
+Explicit parcel service/services and parcel delivery remain supported, including
+hyphenated forms. Web hosting and hosting provider/providers retain space and
+hyphen variants. Courier, shipping, fulfilment/fulfillment and multi-carrier remain
+unchanged. Both existing guide destinations are unchanged. No new classifier,
+category gate, relevance engine, dependency, component or infrastructure was added.
+
+frontend/src/pages/ArticlePageV2ContentLinks.test.jsx received 51 directly related
+cases covering both general and Business-priority paths, the five approved false
+positives, specific commercial phrases, dated published Speedy Freight excerpts,
+destination deduplication, existing three/four-link caps and authored links with
+commercial flags on/off. Its complete original 12336-byte prefix is byte-identical,
+SHA-256 `634732adebb54c3a3055f9e3349da9a45352dd8117120bfba8d867f06704e8ea`.
+No existing assertion or fixture was weakened. New test SHA-256 remained
+`d359f6a83fad62086964a9df4eca2852f7f05b1767565c2bb82120ebd79b447d` from RED to GREEN.
+
+Before the runtime correction, the focused new selection returned 13 failures,
+38 passes and 116 intentionally skipped existing cases, exit 1: ten false-positive
+cases, two Speedy Freight anchor-label cases and one authored-link-plus-unwanted-
+hosting case. This was defect reproduction, not setup failure. Command:
+`env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/pages/ArticlePageV2ContentLinks.test.jsx --testNamePattern='automatic guide relevance|automatic guide caps|authored guide links survive'`.
+
+After the four-line correction, the consolidated relevant command was:
+`env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/pages/ArticlePageV2ContentLinks.test.jsx src/pages/ArticlePageV2MonetisationRestraint.test.jsx src/config/contextualRecommendations.test.js`.
+Result: 224 passed, three suites, zero failures/skips, 1.643 seconds. These are
+exactly the selected link-rendering, article/monetisation and contextual-card
+controls, not a whole-project acceptance claim. No production callback or
+subscription was invoked.
+
+Production build command:
+`env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-affiliate-guide-relevance-20261130/build npm --prefix frontend run build`.
+It exited 0 and compiled successfully. Existing fs.F_OK deprecation and stale
+Browserslist notices remain; no dependency update was run. Outputs include
+main.72c9f8ed.js and main.a6415f43.css outside the repository; no generated source
+was committed or copied into production. Runtime source SHA-256 is
+`f2d2e19ed6fae48ed29b8cd680dc676ef5737e65538856497730b8fcc82c5650`.
+
+Authored editorial links, escaping, paragraph rendering, limits/deduplication,
+commercial recommendation cards, affiliate tracking, archive/API behaviour,
+layout, advertising and SEO code remain outside the runtime diff. No stored
+article rewriting or production data change occurred. This remains a narrow
+keyword correction, not universal semantic relevance or fresh live-browser
+acceptance; other existing keyword alternatives are not newly certified.
+Preserve 40/40/20 and QA-OPS-001 HIGH OPEN. The last verified scheduler state is
+operationally ACTIVE; no scheduler operation occurred. Original unfinished work
+and suspended scheduler worktrees were not accessed or modified. No commit,
+push, deployment or operational activation is authorised by this checkpoint.
+
+Independent read-only reviewer **Pasteur** returned bounded source/test **PASS**,
+with no blocking findings: exactly four runtime substitutions, consistent duplicate
+patterns, original accepted test prefix preserved, 51 appended cases and unchanged
+unrelated safeguards. The reviewer verified the supplied source/test identities;
+the 224-pass and successful build results are primary execution evidence, not an
+independent rerun. The reviewer did not inspect the subsequent documentation
+append. Primary verification confirms the complete pre-task documentation prefix
+remains byte-identical. Local implementation verdict: PASS within this bounded
+scope; fresh live acceptance is not claimed. The three-file candidate remains
+uncommitted and unpushed, awaiting separate owner approval for any release step.

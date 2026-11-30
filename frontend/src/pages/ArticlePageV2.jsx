@@ -218,12 +218,12 @@ export function autoLinkContent(rawText, pillarLabel) {
   add(/\b(accounting\s+software|bookkeeping|xero|quickbooks)\b/i, "/guides/best-accounting-software-uk");
   add(/\b(mailchimp|email\s+marketing|newsletter\s+tools?|email\s+automation|marketing\s+automation|audience\s+segmentation|campaign\s+automation)\b/i, "/guides/best-email-marketing-tools-small-business-uk");
   add(/\b(domain\s+name|domain\s+registration|domain\s+registrar|registrar)\b/i, "/guides/best-domain-registrars-small-business-uk");
-  add(/\b(web\s+hosting|hosting\s+provider|hosting)\b/i, "/guides/best-web-hosting-small-business-uk");
+  add(/\b(web[\s-]+hosting|hosting[\s-]+providers?)\b/i, "/guides/best-web-hosting-small-business-uk");
   add(/\b(website\s+builder|website\s+builders)\b/i, "/guides/best-website-builders-small-business-uk");
   add(/\b(virtual\s+office|business\s+address|registered\s+office|mail\s+handling|mail\s+forwarding)\b/i, "/guides/best-virtual-office-services-small-business-uk");
   add(/\b(self-storage|self\s+storage|storage\s+unit|storage\s+units|storage\s+facility|storage\s+facilities|safestore)\b/i, "/guides/best-self-storage-services-uk-home-business");
   add(/\b(will\s+writing|make\s+a\s+will|probate|inheritance|estate\s+planning|power\s+of\s+attorney)\b/i, "/guides/best-online-will-writing-services-uk");
-  add(/\b(courier|parcel|shipping|delivery|fulfilment|fulfillment|multi-carrier)\b/i, "/guides/best-parcel-courier-services-small-business-uk");
+  add(/\b(courier|parcel[\s-]+(?:delivery|services?)|shipping|fulfilment|fulfillment|multi-carrier)\b/i, "/guides/best-parcel-courier-services-small-business-uk");
   add(/\b(iso\s+9001|iso\s+14001|iso\s+27001|iso\s+certification|iso\s+training|audit\s+readiness)\b/i, "/guides/best-iso-training-certification-courses-uk-businesses");
 
   // 4) Apply with limits (avoid spam)
@@ -249,12 +249,12 @@ export function autoLinkContent(rawText, pillarLabel) {
     replaceOnce(/\b(accounting\s+software|bookkeeping|xero|quickbooks)\b/i, "/guides/best-accounting-software-uk");
     replaceOnce(/\b(mailchimp|email\s+marketing|newsletter\s+tools?|email\s+automation|marketing\s+automation|audience\s+segmentation|campaign\s+automation)\b/i, "/guides/best-email-marketing-tools-small-business-uk");
     replaceOnce(/\b(domain\s+name|domain\s+registration|domain\s+registrar|registrar)\b/i, "/guides/best-domain-registrars-small-business-uk");
-    replaceOnce(/\b(web\s+hosting|hosting\s+provider|hosting)\b/i, "/guides/best-web-hosting-small-business-uk");
+    replaceOnce(/\b(web[\s-]+hosting|hosting[\s-]+providers?)\b/i, "/guides/best-web-hosting-small-business-uk");
     replaceOnce(/\b(website\s+builder|website\s+builders)\b/i, "/guides/best-website-builders-small-business-uk");
     replaceOnce(/\b(virtual\s+office|business\s+address|registered\s+office|mail\s+handling|mail\s+forwarding)\b/i, "/guides/best-virtual-office-services-small-business-uk");
     replaceOnce(/\b(self-storage|self\s+storage|storage\s+unit|storage\s+units|storage\s+facility|storage\s+facilities|safestore)\b/i, "/guides/best-self-storage-services-uk-home-business");
     replaceOnce(/\b(will\s+writing|make\s+a\s+will|probate|inheritance|estate\s+planning|power\s+of\s+attorney)\b/i, "/guides/best-online-will-writing-services-uk");
-    replaceOnce(/\b(courier|parcel|shipping|delivery|fulfilment|fulfillment|multi-carrier)\b/i, "/guides/best-parcel-courier-services-small-business-uk");
+    replaceOnce(/\b(courier|parcel[\s-]+(?:delivery|services?)|shipping|fulfilment|fulfillment|multi-carrier)\b/i, "/guides/best-parcel-courier-services-small-business-uk");
     replaceOnce(/\b(iso\s+9001|iso\s+14001|iso\s+27001|iso\s+certification|iso\s+training|audit\s+readiness)\b/i, "/guides/best-iso-training-certification-courses-uk-businesses");
   } else if (pillar.includes("local")) {
     replaceOnce(/\b(council\s+tax)\b/i, "/guides/council-tax-bands-cheshire");

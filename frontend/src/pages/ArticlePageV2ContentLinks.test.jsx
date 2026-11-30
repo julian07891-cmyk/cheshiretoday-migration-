@@ -235,3 +235,110 @@ describe.each([true, false])("bare editorial URLs with inline guides %s", (guide
     expect(body.textContent).toBe(href);
   });
 });
+
+describe.each(["Local News", "Business"])("automatic guide relevance in %s", (pillar) => {
+  const courierGuide = "/guides/best-parcel-courier-services-small-business-uk";
+  const hostingGuide = "/guides/best-web-hosting-small-business-uk";
+  const originalGuideFlag = FEATURES.ARTICLE_INLINE_GUIDES_ENABLED;
+  const renderBody = (text) => {
+    const body = document.createElement("div");
+    body.innerHTML = autoLinkContent(text, pillar);
+    return body;
+  };
+
+  beforeEach(() => { FEATURES.ARTICLE_INLINE_GUIDES_ENABLED = true; });
+  afterEach(() => { FEATURES.ARTICLE_INLINE_GUIDES_ENABLED = originalGuideFlag; });
+
+  test.each([
+    "A delivery area is proposed for commercial vehicles.",
+    "The university reviewed its course delivery model.",
+    "Residents received an emergency food parcel.",
+    "The charity is hosting quiz nights.",
+    "The role covers delivery of the technology migration.",
+  ])("does not monetise ambiguous prose: %s", (text) => {
+    const body = renderBody(text);
+    expect(body.querySelectorAll("a")).toHaveLength(0);
+    expect(body.textContent).toBe(text);
+  });
+
+  test.each([
+    ["courier", courierGuide],
+    ["parcel service", courierGuide],
+    ["parcel services", courierGuide],
+    ["parcel-service", courierGuide],
+    ["parcel delivery", courierGuide],
+    ["parcel-delivery", courierGuide],
+    ["shipping", courierGuide],
+    ["fulfilment", courierGuide],
+    ["fulfillment", courierGuide],
+    ["multi-carrier", courierGuide],
+    ["web hosting", hostingGuide],
+    ["web-hosting", hostingGuide],
+    ["hosting provider", hostingGuide],
+    ["hosting providers", hostingGuide],
+    ["hosting-provider", hostingGuide],
+    ["hosting-providers", hostingGuide],
+  ])("retains the existing guide destination for %s", (phrase, href) => {
+    const text = `Compare ${phrase} options for a small business.`;
+    const body = renderBody(text);
+    expect(body.querySelectorAll("a")).toHaveLength(1);
+    expect(body.querySelector("a").getAttribute("href")).toBe(href);
+    expect(body.querySelector("a a")).toBeNull();
+    expect(body.textContent).toBe(text);
+  });
+
+  test("keeps the published Speedy Freight logistics control linked", () => {
+    // Published 13 November 2026; excerpts retain an earlier ambiguous mention.
+    // https://cheshiretoday.co.uk/article/6af6a7bb68f05c2770f96782/knutsford-based-speedy-freight-wins-national-customer-service-award
+    const text = "fixed delivery model.\n\nSpeedy Freight provides same-day courier and wider logistics services to businesses.";
+    const body = renderBody(text);
+    expect(body.querySelectorAll(`a[href="${courierGuide}"]`)).toHaveLength(1);
+    expect(body.querySelector("a").textContent).toBe("courier");
+    expect(body.querySelectorAll("p")).toHaveLength(2);
+    expect(body.textContent).toBe(text.replace("\n\n", ""));
+  });
+
+  test("deduplicates specific courier and hosting phrases by destination", () => {
+    const body = renderBody("Parcel services, courier and parcel delivery. Web hosting and hosting providers.");
+    expect(body.querySelectorAll(`a[href="${courierGuide}"]`)).toHaveLength(1);
+    expect(body.querySelectorAll(`a[href="${hostingGuide}"]`)).toHaveLength(1);
+    expect(body.querySelectorAll("a")).toHaveLength(2);
+  });
+});
+
+test.each([["AI & Tech", 3], ["Local News", 4], ["Business", 4]])(
+  "automatic guide caps and deduplication remain unchanged for %s",
+  (pillar, maximum) => {
+    const originalGuideFlag = FEATURES.ARTICLE_INLINE_GUIDES_ENABLED;
+    FEATURES.ARTICLE_INLINE_GUIDES_ENABLED = true;
+    try {
+      const body = document.createElement("div");
+      body.innerHTML = autoLinkContent(
+        "Council tax, bookkeeping, email marketing, domain registration, web hosting, website builders, virtual office, self storage, will writing, courier and ISO certification.",
+        pillar
+      );
+      const destinations = [...body.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+      expect(destinations).toHaveLength(maximum);
+      expect(new Set(destinations).size).toBe(maximum);
+    } finally {
+      FEATURES.ARTICLE_INLINE_GUIDES_ENABLED = originalGuideFlag;
+    }
+  }
+);
+
+test.each([true, false])("authored guide links survive relevance filtering with commercial flag %s", (enabled) => {
+  const originalGuideFlag = FEATURES.ARTICLE_INLINE_GUIDES_ENABLED;
+  FEATURES.ARTICLE_INLINE_GUIDES_ENABLED = enabled;
+  try {
+    const href = "https://cheshiretoday.co.uk/guides/best-parcel-courier-services-small-business-uk";
+    const body = document.createElement("div");
+    body.innerHTML = autoLinkContent(`[delivery area](${href}) Hosting quiz nights.`, "Local News");
+    expect(body.querySelectorAll("a")).toHaveLength(1);
+    expect(body.querySelector("a").getAttribute("href")).toBe(href);
+    expect(body.querySelector("a").textContent).toBe("delivery area");
+    expect(body.querySelector("a").rel).toBe("nofollow noopener noreferrer");
+    expect(body.querySelector("a a")).toBeNull();
+  } finally {
+    FEATURES.ARTICLE_INLINE_GUIDES_ENABLED = originalGuideFlag;
+  }
+});
