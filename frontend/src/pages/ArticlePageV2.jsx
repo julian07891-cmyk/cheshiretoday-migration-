@@ -1434,9 +1434,9 @@ export default function ArticlePageV2({ categories }) {
                     compact
                   />
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                     {moreStoriesFirstCards.map((a, idx) => (
-                      <div key={a?.id || a?._id || idx}>
+                      <div key={a?.id || a?._id || idx} className={idx < 3 ? 'lg:col-span-2' : idx === moreStoriesFirstCards.length - 1 && idx % 2 === 1 ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3'}>
                         <CompactArticleCard
                           onClick={() => navigate(a?.url || buildArticleUrl(a))}
                           article={{
@@ -1452,6 +1452,8 @@ export default function ArticlePageV2({ categories }) {
                             url: a?.url || buildArticleUrl(a),
                           }}
                           variant="editorial"
+                          desktopCompact={idx >= 3}
+                          desktopPaired={idx >= 3 && !(idx === moreStoriesFirstCards.length - 1 && idx % 2 === 1)}
                         />
                       </div>
                     ))}
@@ -1468,9 +1470,9 @@ export default function ArticlePageV2({ categories }) {
                     />
                   )}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 mt-3">
                     {moreStoriesRemainingCards.map((a, idx) => (
-                      <div key={a?.id || a?._id || `remaining-${idx}`}>
+                      <div key={a?.id || a?._id || `remaining-${idx}`} className={idx === moreStoriesRemainingCards.length - 1 && idx % 2 === 0 ? 'xl:col-span-2' : undefined}>
                         <CompactArticleCard
                           onClick={() => navigate(a?.url || buildArticleUrl(a))}
                           article={{
@@ -1486,6 +1488,8 @@ export default function ArticlePageV2({ categories }) {
                             url: a?.url || buildArticleUrl(a),
                           }}
                           variant="editorial"
+                          desktopCompact
+                          desktopPaired={!(idx === moreStoriesRemainingCards.length - 1 && idx % 2 === 0)}
                         />
                       </div>
                     ))}

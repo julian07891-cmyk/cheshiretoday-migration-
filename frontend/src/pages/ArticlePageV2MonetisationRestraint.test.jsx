@@ -36,7 +36,7 @@ jest.mock("../components/SubscribeSection", () => () => <div data-testid="sideba
 jest.mock("../components/JobsWidget", () => ({
   SubscribeInlineBanner: () => <div data-testid="inline-newsletter">Inline newsletter</div>,
 }));
-jest.mock("../components/CompactArticleCard", () => ({ article }) => <div data-testid="story-card" data-image={article.image} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</div>);
+jest.mock("../components/CompactArticleCard", () => ({ article, desktopCompact, desktopPaired }) => <div data-testid="story-card" data-desktop-compact={Boolean(desktopCompact)} data-desktop-paired={Boolean(desktopPaired)} data-image={article.image} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</div>);
 jest.mock("../components/homepage/SectionHeader", () => ({ title }) => <h2>{title}</h2>);
 jest.mock("../components/monetisation/ContextualRecommendationCard", () => ({ recommendation }) => (
   recommendation ? <div data-testid="contextual-card">Contextual recommendation</div> : null
@@ -257,6 +257,39 @@ test("desktop without sponsor uses one sidebar newsletter and no house fallback"
   expect(container.querySelector('[data-testid="sponsor-article_sidebar"]')).toBeNull();
   expect(container.querySelector('[data-testid="sidebar-newsletter"]')).toBeTruthy();
   expect(container.querySelector('[data-testid="inline-newsletter"]')).toBeNull();
+});
+
+test('More stories keeps three desktop features and compact remainders in the unchanged collapsed and expanded order', async () => {
+  await renderArticle(1280);
+  const cards = () => Array.from(container.querySelectorAll('article [data-testid="story-card"]'));
+  const check = count => {
+    expect(cards().map(card => card.textContent)).toEqual(stories.slice(0, count).map(story => story.title));
+    cards().forEach((card, index) => expect(card.dataset.desktopCompact).toBe(String(index >= 3)));
+    cards().slice(0, 3).forEach(card => expect(card.parentElement.className).toBe('lg:col-span-2'));
+    cards().slice(3, 5).forEach(card => expect(card.parentElement.className).toBe('lg:col-span-6 xl:col-span-3'));
+    expect(cards()[5].parentElement.className).toBe('lg:col-span-6');
+    cards().forEach((card, index) => expect(card.dataset.desktopPaired).toBe(String(index >= 3 && index !== 5)));
+  };
+  check(6);
+  await press('Show more');
+  check(12);
+  expect(cards()[6].parentElement.parentElement.className).toContain('sm:grid-cols-2');
+  expect(cards()[6].parentElement.parentElement.className).toContain('lg:grid-cols-1 xl:grid-cols-2');
+  expect(cards()[6].parentElement.parentElement.className).not.toContain('lg:grid-cols-3');
+  await press('Show less');
+  check(6);
+});
+
+test.each([4, 5, 6])('article More stories pairs secondary cards for %i image records', async count => {
+  setStories(stories.slice(0, count));
+  await renderArticle(1024);
+  const cards = Array.from(container.querySelectorAll('article [data-testid="story-card"]'));
+  expect(cards).toHaveLength(count);
+  cards.slice(3).forEach((card, index) => {
+    const unpairedLast = (count - 3) % 2 === 1 && index === count - 4;
+    expect(card.parentElement.className).toBe(unpairedLast ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3');
+    expect(card.dataset.desktopPaired).toBe(String(!unpairedLast));
+  });
 });
 
 test("mobile contextual recommendation suppresses sponsor and keeps one newsletter after full content", async () => {

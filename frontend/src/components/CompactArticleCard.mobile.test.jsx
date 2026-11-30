@@ -35,9 +35,13 @@ test.each([
     expect(textWrapper.className).toContain('flex-1');
     expect(textWrapper.className).toContain('min-w-0');
     expect(textWrapper.className).toContain('sm:p-4');
+    expect(textWrapper.classList.contains('flex-col')).toBe(true);
+    expect(textWrapper.classList.contains('self-stretch')).toBe(true);
+    expect(textWrapper.className).toContain('sm:block');
     expect(host.querySelector('h3').classList.contains('line-clamp-3')).toBe(true);
     expect(host.querySelector('h3').classList.contains('line-clamp-none')).toBe(false);
     const metadata = textWrapper.lastElementChild;
+    expect(metadata.classList.contains('mt-auto')).toBe(true);
     expect(metadata.className).not.toContain('clear-both');
     expect(metadata.textContent).toContain('30 Oct');
     expect(metadata.textContent).toContain('1 min read');
@@ -51,6 +55,8 @@ test.each([
     expect(host.textContent).toContain('Chester');
     expect(host.textContent).toContain('Business');
     const labels = textWrapper.firstElementChild;
+    expect(labels.classList.contains('leading-tight')).toBe(true);
+    expect(labels.classList.contains('mb-1')).toBe(true);
     expect(labels.className).toContain('[overflow-wrap:normal]');
     expect(labels.className).toContain('[word-break:normal]');
     expect(labels.className).toContain('flex-wrap');

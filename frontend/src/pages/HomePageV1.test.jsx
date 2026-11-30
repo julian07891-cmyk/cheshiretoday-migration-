@@ -42,8 +42,8 @@ jest.mock("../components/homepage/LeadSection", () => ({ title, items }) => (
 jest.mock("../components/homepage/SectionHeader", () => ({ title, meta }) => (
   <h2 data-section-title={title}>{title}{meta ? ` ${meta}` : ""}</h2>
 ));
-jest.mock("../components/CompactArticleCard", () => ({ article, variant }) => (
-  <article data-card-id={article.id} data-card-variant={variant || "default"} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</article>
+jest.mock("../components/CompactArticleCard", () => ({ article, variant, desktopCompact, desktopPaired }) => (
+  <article data-card-id={article.id} data-card-variant={variant || "default"} data-desktop-compact={Boolean(desktopCompact)} data-desktop-paired={Boolean(desktopPaired)} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</article>
 ));
 jest.mock("../components/homepage/TextHeadlineStrip", () => ({ articles }) => (
   <div data-headline-strip>
@@ -499,6 +499,52 @@ test("Latest uses the editorial card variant before and after the guide strip", 
 
   expect(compactCards.length).toBeGreaterThan(0);
   expect(compactCards.every((card) => card.getAttribute("data-card-variant") === "editorial")).toBe(true);
+});
+
+test('desktop hybrid keeps the first three features and compacts later cards without moving guides or stories', async () => {
+  await renderHomepage(Array.from({ length: 50 }, (_, index) => makeArticle(index, index < 18 ? {} : {
+    category: 'Business', title: `Cheshire manufacturing investment and jobs ${index}`,
+  })));
+  for (const title of ['Latest', 'Business & Finance', 'More stories']) {
+    const section = sectionByTitle(title);
+    expect(section).toBeTruthy();
+    const cards = Array.from(section.querySelectorAll('[data-card-variant]'));
+    expect(cards.length).toBeGreaterThan(6);
+    cards.forEach((card, index) => {
+      expect(card.dataset.desktopCompact).toBe(String(index >= 3));
+      if (index < 3) expect(card.parentElement.className).toBe('lg:col-span-2');
+      if (index >= 3 && index < 5) expect(card.parentElement.className).toBe('lg:col-span-6 xl:col-span-3');
+      if (index === 5) expect(card.parentElement.className).toBe('lg:col-span-6');
+      expect(card.dataset.desktopPaired).toBe(String(index >= 3 && index !== 5));
+    });
+  }
+  const latest = sectionByTitle('Latest');
+  expect(sectionCards('Latest').map(card => card.dataset.cardId)).toEqual(
+    Array.from({ length: 12 }, (_, index) => `article-${index + 1}`)
+  );
+  const before = latest.querySelector('[data-guide-strip]').parentElement.previousElementSibling;
+  expect(before.querySelectorAll('[data-card-id]')).toHaveLength(6);
+  const after = latest.querySelector('[data-guide-strip]').parentElement.nextElementSibling;
+  expect(after.className).toContain('sm:grid-cols-2');
+  expect(after.className).toContain('lg:grid-cols-1 xl:grid-cols-2');
+  expect(after.className).not.toContain('lg:grid-cols-3');
+  expect(after.querySelectorAll('[data-card-id]')).toHaveLength(6);
+  await clickButton(latest, 'Show more');
+  expect(sectionCards('Latest').slice(0, 12).map(card => card.dataset.cardId)).toEqual(
+    Array.from({ length: 12 }, (_, index) => `article-${index + 1}`)
+  );
+});
+
+test.each([4, 5, 6])('desktop Latest pairs secondary cards without gaps for %i image cards', async count => {
+  await renderHomepage(Array.from({ length: count + 1 }, (_, index) => makeArticle(index)));
+  const cards = sectionCards('Latest');
+  expect(cards).toHaveLength(count);
+  cards.slice(0, 3).forEach(card => expect(card.parentElement.className).toBe('lg:col-span-2'));
+  cards.slice(3).forEach((card, index) => {
+    const unpairedLast = (count - 3) % 2 === 1 && index === count - 4;
+    expect(card.parentElement.className).toBe(unpairedLast ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3');
+    expect(card.dataset.desktopPaired).toBe(String(!unpairedLast));
+  });
 });
 
 test('mobile lists have no headline-mode controls and preserve Show more and commercial placements', async () => {

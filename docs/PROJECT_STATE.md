@@ -3353,3 +3353,746 @@ bookkeeping qualification remains, and historical RSS/OOM causation is unproven.
 Next action: separately authorise the bounded local commit after reviewing this
 implementation checkpoint. Push, deployment and live Facebook acceptance require
 their own subsequent approval; no commercial publishing is authorised here.
+
+## 29 November 2026 — Advertising social-preview production acceptance
+
+Following separate owner approval, the six-file correction was committed locally
+as `fbef7485b629000d859554bdf974e0ff31ed893d`, exact parent
+`923f42d6f8a14d6aca17a603af8778a6b0f5288e`. All six accepted file hashes,
+clean release worktree and empty staging were reverified before release. GitHub
+still matched the parent; Render showed it Live, Auto-Deploy On Commit and one
+configured instance, with no competing deployment observed. At 20:12:47 GMT,
+the authenticated process-local activity report was known/ok, all eight counters
+were zero, runtime instance matched the single-instance shell and worker count
+was one. Health was healthy and the next scheduled operation was 30 November
+06:00 GMT. These are point-in-time checks, not a distributed execution lock.
+
+One normal fast-forward push advanced `full-scrape-prod` from `923f42d` to the
+exact approved `fbef7485b629000d859554bdf974e0ff31ed893d`; remote HEAD was
+independently rechecked. Existing Auto-Deploy created
+`dep-dc68f1a9lscs73870hv0` at 20:13:57 GMT. Render confirmed Deploy succeeded/Live
+for that exact commit after 2m39s; logs recorded application startup at 20:16:33
+and service Live at 20:16:36. No manual or duplicate deployment was triggered.
+
+Bounded live HTTP acceptance confirmed `/advertise` returns 200 with identical
+ordinary-browser and simulated Facebook-user-agent HTML, one self-canonical and
+matching `og:url`, the approved title/description and dedicated image metadata.
+The public JPEG returns 200, `image/jpeg`, 1200x630 and 335,205 bytes; SHA-256
+remains `5b2772918ff808971faa221963d62b95eac4267249dfd034b285674fd46f580d`.
+Before/after sampled metadata matched exactly for the homepage, the Glebe Farm
+cafe article (`69adb9abe6bdac81ac9b81f9`), the self-storage guide and the
+virtual-office fallback guide. Their observed indexing directives and guide
+affiliate-anchor fingerprints were unchanged. This is representative acceptance,
+not a claim to inspect every page. Public health remained healthy.
+
+Safari displayed the live advertising page, its £15/£29/£59 per-30-day prices,
+existing enquiry controls, payment/manual-approval terms and campaign reporting.
+No enquiry, payment or advertising click was submitted. Checkout, enquiry and
+placement preservation relies on the reviewed unchanged source and earlier
+accepted offline controls, not a new end-to-end payment or campaign transaction.
+
+The authenticated Facebook Sharing Debugger initially retained its 12 May scrape,
+homepage identity and inferred-image warning. Exactly one authorised Scrape Again
+refresh returned 200, changed canonical/`og:url` to
+`https://cheshiretoday.co.uk/advertise`, and displayed the approved complete
+campaign image and advertising title/description in the native link preview.
+The prior warning was no longer displayed. Facebook's actual scrape is distinct
+from the simulated-user-agent HTTP checks above. The preview's reported identity
+is the advertising page, not the homepage; no preview/ad click or publication
+was used to manufacture acceptance.
+
+Production scheduling remains operationally **ACTIVE**, with all eight jobs and
+next article generation at 30 November 06:00 GMT. Startup logs also confirmed
+the existing enabled configuration. The owner's pause restriction is not proof
+of actual disablement; no scheduler setting, worker, ownership architecture or
+explicit resumption was changed here. QA-OPS-001 remains **HIGH OPEN**. Preserve
+the unresolved 22 November batch-3 bookkeeping qualification and unproven
+historical RSS/OOM causation. Suspended scheduler worktrees were not accessed.
+
+No tests/build were repeated, no implementation changed after acceptance, and no
+additional commit, production data edit or commercial publishing occurred. This
+append-only release record is local and uncommitted; the Live release remains
+the exact approved `fbef748`. Any documentation commit or campaign publication
+requires separate owner approval. No further operational action is authorised.
+
+## 29 November 2026 — Bounded desktop hybrid editorial layout, local acceptance
+
+Owner authorised an offline desktop-only hybrid correction, not a redesign or
+release. The release worktree remains detached at
+`fbef7485b629000d859554bdf974e0ff31ed893d`; fresh remote verification matched
+`full-scrape-prod`, and authenticated Render inspection confirmed that exact
+revision Live on `dep-dc68f1a9lscs73870hv0`. Initial staging was empty. The
+existing local production-acceptance append above was retained in full. Accepted
+natural-proportion image decisions from `2924a8ae`, `9bb8e5ee` and `3c7a62ce`
+were reused; no cropping, side panels or image-height caps were reintroduced.
+
+Runtime scope is only `CompactArticleCard.jsx`, `HomePageV1.jsx` and
+`ArticlePageV2.jsx`. An opt-in `desktopCompact` presentation applies exclusively
+at the existing `lg` breakpoint (1024px). Each affected section retains its first
+three prominent cards with identical geometry; subsequent stories use paired
+image-beside-text cards with 112px-wide natural-proportion portrait photographs;
+landscape images retain their existing cover behaviour. An unpaired final card
+spans the row. Homepage Latest, Business & Finance and More
+Stories, plus article-page More Stories, opt in. Existing first-six guide
+insertion, ordering, selection, Hero exclusion, deduplication and category logic
+are unchanged. Hero, Top Stories, article hero, related sidebar, shared image
+helper, branding, typography, advertising call sites, SEO/social metadata and
+backend are untouched. Existing links, image-error handling and portrait
+no-zoom behaviour are retained. Advertising and guides retain their insertion
+positions in the content order; their absolute vertical coordinates naturally
+move as editorial sections become shorter.
+
+Focused coverage comprises the new `CompactArticleCard.desktop.test.jsx` and
+updates to `HomePageV1.test.jsx` and
+`ArticlePageV2MonetisationRestraint.test.jsx`. It verifies opt-in/breakpoint
+behaviour, natural portraits, replacement/error/legacy images, section order,
+expansion, guide placement and four/five/six-card pairing. Final verification:
+**205 passed, seven suites, zero failures**, using the three files above plus
+`CompactArticleCard.mobile.test.jsx`, `PortraitArticleCards.test.jsx`,
+`ArticleCardImage.test.jsx` and `homepage/HeroStoryCard.test.jsx` with
+`CI=true npm --prefix frontend test -- --watchAll=false --runInBand
+--runTestsByPath` and those exact seven paths under `src/`. The production build
+passed with `REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk` and
+`BUILD_PATH=/private/tmp/ct-desktop-hybrid-20261129/build`; final bundles are
+`main.fc540be9.js` and `main.db6394a7.css`. Source-map checks matched all three
+runtime sources. Existing React fetchPriority, Node fs.F_OK and Browserslist
+notices remain; no dependency or framework was added. Earlier test-setup errors
+and one command containing a nonexistent test path were corrected before this
+final clean selection; they are not counted as successful acceptance runs.
+
+Actual Safari before/after comparisons used the same fixed public article data
+and original public photographs in the complete baseline/candidate builds at
+1024, 1280 and 1440 CSS pixels. Inert local GET fixtures prevented production
+analytics, advertising events or business submissions. Baseline source maps
+matched HEAD. Screenshots were captured inline in the review. Fully loaded
+section heights (before -> after, pixels, rounded) were:
+
+| Width | Latest | Business & Finance | Homepage More Stories | Article More Stories |
+| --- | --- | --- | --- | --- |
+| 1024 | 1908 -> 1809 | 1586 -> 1491 | 1585 -> 1486 | 904 -> 801 |
+| 1280 | 1992 -> 1692 | 1688 -> 1417 | 1688 -> 1365 | 975 -> 781 |
+| 1440 | 2020 -> 1674 | 1717 -> 1423 | 1716 -> 1370 | 975 -> 781 |
+
+Every comparison retained identical story order/counts and first-three card
+geometry. Delamere Manor displays the full four-person photograph at 112x140px;
+Wilmslow and Sandbach portrait examples display at 112x149.33px. Natural aspect
+ratios, top-aligned text and complete image edges were verified without panels
+or distortion. No homepage overflow was observed. At a 1024px viewport the article
+root has a `scrollWidth` of 1033px in BOTH baseline and candidate: this pre-existing
+9px overflow is not fixed here, and no page-wide zero-overflow claim is made.
+Changed cards remain within their column. Existing three-line headline clamping
+remains, including narrower text at 1024px; first-row natural portraits may
+still create uneven feature-card baselines by deliberate accepted design.
+
+No fresh mobile-browser or iPhone visual acceptance is claimed. A mobile UI
+comparison was blocked by the earlier desktop-only review restriction and was
+not retried. Below-1024px compiled CSS is byte-equivalent to the baseline after
+excluding desktop media rules/comments; focused mobile and breakpoint controls
+pass. This is source/CSS/test preservation evidence, not actual-phone acceptance.
+
+Independent read-only reviewer Anscombe returned **PASS for the bounded local
+implementation**, with no remaining source-review blocker. The review caught a
+five-card pairing defect and a permissive Business test setup; both were fixed
+before the final test/build/browser snapshot. The reviewer required the 1024px
+overflow and absent fresh mobile visual acceptance qualifications above. No
+independent reviewer edited files or reran tests. This verdict does not authorise
+release. Comparison data and measurements remain under
+`/private/tmp/ct-desktop-hybrid-20261129/` as temporary review evidence.
+
+All pre-task documentation bytes are preserved. Staging remains empty; original
+unfinished work is untouched and suspended scheduler worktrees were not accessed.
+No commit, push, deployment, production data/configuration change or commercial
+publication occurred. QA-OPS-001 remains **HIGH OPEN**. Scheduler development and
+subscriber cleanup remain closed; the last recorded production scheduler state
+is operationally active despite the owner pause restriction. Preserve the
+unresolved 22 November batch-3 qualification and unproven historical RSS/OOM cause.
+
+Single next action: owner visual approval of the actual desktop before/after
+comparisons. Any local commit or release requires separate authorisation.
+
+## 29 November 2026 — Desktop hybrid visual HOLD and bounded refinement
+
+Fresh actual Safari review superseded the preceding local visual assumption:
+the owner held the hybrid release after inspecting the saved comparisons.
+Independent reviewer Singer confirmed a 1024px headline-readability regression;
+the owner additionally identified undersized landscape thumbnails, excessive
+internal gaps and low category/headline alignment in the 1280px Business view.
+Those findings were not dismissed as accepted full-photo trade-offs. The earlier
+implementation/test record remains historical evidence, not release approval.
+
+The owner then authorised a bounded offline refinement. Pre-change detached HEAD
+and fresh remote `full-scrape-prod` both remained
+`fbef7485b629000d859554bdf974e0ff31ed893d`; staging was empty. The documentation
+snapshot was `b378627f7edeb25933a9919f12ade76ee863a45ba053f27145695df796270523`
+(233,580 bytes). All existing unfinished changes were retained; suspended
+scheduler worktrees were not accessed. No fresh Render operation was needed or
+performed; the preceding verified production release remains the checkpoint.
+
+Runtime scope is four files: `CompactArticleCard.jsx`, `ArticleCardImage.jsx`,
+`HomePageV1.jsx` and `ArticlePageV2.jsx`. Only opt-in desktop compact cards change.
+Two optional orientation-specific frame-class props reuse the shared image
+helper's existing verified/native orientation; their defaults preserve every
+other consumer. Portrait photographs remain 112px wide at their natural ratio.
+Nonportrait thumbnails grow responsively to a maximum 160px and 40% of available
+inner-card width. Desktop frame aspect and image height are automatic, preserving
+the complete landscape/square source proportions rather than stretching or
+forcing an arbitrary-height frame. Desktop compact hover scale is reset to one,
+so the enlarged images do not clip their edges on hover. Existing mobile hover,
+source replacement, error and fallback behaviour remain intact.
+
+The low category position was traced to a 24px line-height inherited from the
+homepage text wrapper. Desktop compact categories now use 12.5px line-height;
+their following gap drops from 8px to 4px. Card padding and image/text gap reduce
+from 16px to 12px; the headline-to-footer margin reduces from 16px to 8px and
+horizontal footer spacing reduces from 12px to 8px. Text and image boxes
+share the same top edge. Font families, font sizes, colour themes and the existing
+headline clamp remain unchanged. Compact rows are single-column at 1024–1279px
+and paired from 1280px. Remaining-grid orphan spans activate only at `xl`, so a
+single-column layout cannot accidentally create an implicit second column.
+
+Delamere's full-row span is deliberate, not an image defect: three feature cards
+are followed by three compact cards within the existing six-card block boundary.
+The third compact card is unpaired and spans the row to avoid an empty cell.
+Business has no guide insertion at that boundary; the block split, not a guide,
+is the relevant constraint for its Delamere card. This clarifies the earlier
+generalised guide-boundary explanation without rewriting historical records.
+This order and block boundary remain unchanged. The first three feature
+cards, Hero, Top Stories, related sidebar, article photographs, advertising call
+sites, category/Latest selection, Hero exclusion, deduplication, metadata,
+commercial behaviour and backend are preserved. The shared helper's empty
+default hooks do not change other image consumers.
+
+Final focused verification: **207 passed, seven suites, zero failures** (2.649s).
+Selection remains `CompactArticleCard.desktop.test.jsx`, `HomePageV1.test.jsx`,
+`ArticlePageV2MonetisationRestraint.test.jsx`, `CompactArticleCard.mobile.test.jsx`,
+`PortraitArticleCards.test.jsx`, `ArticleCardImage.test.jsx` and
+`homepage/HeroStoryCard.test.jsx`, run with `CI=true npm --prefix frontend test
+-- --watchAll=false --runInBand --runTestsByPath` and their exact `src/` paths.
+Two additional native-height nonportrait cases cover landscape and square data;
+existing substantive assertions and safety controls remain. The production build
+passed with the existing backend URL and output outside the worktree at
+`/private/tmp/ct-desktop-hybrid-20261129/refined-build`; bundles are
+`main.4830af20.js` and `main.5ed21174.css`. Source maps match all four runtime
+files. Below-1024px compiled CSS is byte-equivalent to the held candidate after
+excluding desktop media rules/comments. Existing React fetchPriority, Node
+fs.F_OK and stale Browserslist notices remain; no dependency was added.
+
+Actual Safari inspection used the same fixed published articles and original
+photographs as the held candidate, with local inert API fixtures preventing
+production submissions or analytics events. It covered 1024, 1280 and 1440px,
+plus the 1279px boundary and light-theme Business/article More Stories. At 1280px,
+the marked landscape image grew from 112x70px to approximately 145x81px; its
+card reduced from approximately 169px to 137px. Loaded compact image/text top
+edges match. Delamere, Wilmslow and Sandbach portraits remain complete. Story
+order and first-three feature-card geometry match the held candidate at all
+three requested widths. No homepage overflow was observed. Article root
+`scrollWidth` remains 1033px at a 1024px viewport, the same pre-existing 9px
+overflow; this is not a whole-page zero-overflow claim.
+
+Independent read-only reviewer Planck returned **PASS for the bounded local
+source and visual refinement**, including the owner's specifically marked
+thumbnail, alignment, spacing, balance and Delamere questions. The reviewer
+inspected all four 1440px section captures and the supplied 1024/1280 and light
+views; no marked visual blocker remained. The primary agent executed the tests
+and build; the reviewer did not rerun them or modify files. Owner visual approval
+is still outstanding and release remains **HOLD**.
+
+Durable evidence is preserved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/desktop-hybrid-20261129/`:
+16 new original JPEGs (including a fresh held Business control), 12 new paired
+comparison PNGs, `refinement.html` and `refinement-manifest.json`. Earlier captures,
+the original gallery and its manifest remain unchanged. Comparison PNGs only
+arrange/proportionally resize actual captured pixels. Some captures retain an
+earlier measurement banner; their viewport selector and manifest identify the
+capture width, and stale banner figures are not acceptance measurements.
+
+Qualifications: 1024px single-column sections are taller overall, trading density
+for readable headlines. Unequal portrait/landscape card bottoms and some row
+space remain intentional consequences of complete photographs. Legacy images
+without verified dimensions can change orientation/width after native loading;
+zero layout shift is not claimed. Square geometry has focused test coverage but
+no actual square-photograph Safari acceptance is claimed. No fresh mobile/iPhone
+visual acceptance or complete article-hero visual certification is added.
+
+All previous documentation bytes are preserved. No commit, push, deployment,
+article/data/configuration change or operational activation occurred. Staging
+remains empty; original unfinished-work hashes are unchanged. QA-OPS-001 remains
+**HIGH OPEN**. Scheduler development and subscriber cleanup were not reopened;
+preserve the recorded operationally active production scheduling versus owner
+pause restriction, unresolved 22 November batch-3 qualification and unproven
+historical RSS/OOM causation. Single next action: owner visual approval of the
+saved refinement comparisons. No release is authorised by this checkpoint.
+
+## 29 November 2026 — Smaller paired desktop portrait thumbnails, local only
+
+The owner marked the Wilmslow/energy-bills row and authorised a proportional
+portrait reduction after the proposed 112px -> 84px adjustment. Detached HEAD
+remains `fbef7485b629000d859554bdf974e0ff31ed893d`; staging was empty and all
+eight prior file hashes matched the recorded refinement checkpoint. The existing
+documentation prefix was 241,318 bytes with SHA-256
+`dcc4f0df3ef9a222a19938d63d34935a137811ab78fb23fa8441c37e188a69a9`.
+
+The incremental runtime change touches only CompactArticleCard, HomePageV1 and
+ArticlePageV2. A `desktopPaired` flag follows the existing wrapper pairing rule
+at all eight call sites. Only paired compact portraits gain `xl:w-[84px]`;
+their complete source aspect ratio and no-zoom presentation remain unchanged.
+Full-width/unpaired portraits, including Delamere, retain 112px. Landscapes,
+the first three feature cards, mobile and 1024–1279px presentation, Hero,
+Top Stories, related sidebar, article photographs, ordering, advertising and
+metadata remain unchanged. No article-specific URL/identity rule is introduced;
+the shared image helper requires no further change.
+
+Focused verification passed **208 tests across seven suites**, zero failures
+(2.779s), using the same exact seven-path command recorded above. One new paired
+portrait case and additional pairing assertions preserve full-row/landscape
+controls; no existing substantive assertion was removed. The production build
+passed at `/private/tmp/ct-desktop-hybrid-20261129/paired-portrait-build`, with
+`main.069e4cc7.js` and `main.658a63ff.css`. Source maps match the three incremental
+runtime files. Compiled CSS below 1280px is byte-equivalent to the preceding
+refinement after excluding `xl` media rules/comments. Existing warnings remain.
+
+Actual Safari measurements at both 1280 and 1440px show the Wilmslow photograph
+at 84x112px rather than 112x149.33px. Its card is 138px tall beside the unchanged
+137.28125px energy-bills card: a bottom-edge difference of about 0.72px. Delamere
+remains 112x140px and its full-row card remains 166px tall. Complete photographs
+and readable headlines were observed. No homepage overflow was measured in
+either view. This is not a universal equal-height guarantee: other photographs,
+headlines and metadata can still produce different footer baselines.
+
+Independent read-only reviewer Dewey returned **PASS** for source and the saved
+1280/1440px visual comparisons. Four/five/six-card pairing and remaining odd-card
+logic were reviewed; odd remaining behavior is source-verified without a new
+dedicated test case. The primary agent ran tests/build; the reviewer did not.
+Earlier operational, legacy-loading, article-overflow and mobile-visual
+qualifications remain unchanged.
+
+Two new full-window JPEGs, two before/after PNGs, an actual marked-row crop,
+`portrait-size.html` and `paired-portrait-manifest.json` are saved in the existing
+durable visual-review folder. Earlier source captures and galleries are retained
+unchanged. These are actual captured Safari pixels, not conceptual mock-ups.
+All earlier documentation bytes are preserved. No commit, push, deployment,
+production data/configuration change or scheduler/subscriber work occurred.
+QA-OPS-001 remains **HIGH OPEN**. Release remains **HOLD** pending owner visual
+approval of this adjustment; no further operational action is authorised.
+
+## 30 November 2026 — Desktop photograph/text top-and-bottom alignment, local only
+
+The owner clarified that both edges of each secondary card photograph must
+align with the entire adjacent text block, including category, headline and
+date/read-time metadata. The owner then authorised proportional variable image
+widths and full-width rows where pairing would make headlines too narrow. This
+supersedes the previous top-only alignment target, not its historical record.
+Release remains **HOLD** pending final owner visual approval.
+
+Pre-change detached HEAD and freshly read remote `full-scrape-prod` both matched
+`fbef7485b629000d859554bdf974e0ff31ed893d`. All eight entries in the saved
+paired-portrait manifest matched; staging was empty. The complete prior
+documentation prefix is 244,740 bytes, SHA-256
+`dd4e09f4a485db273da78992d4f1da2b03883c41615348df62e319534fec4716`.
+Production was not changed. No new Render verification is claimed here.
+
+Incremental runtime changes are limited to CompactArticleCard and the existing
+compact-card wrappers in HomePageV1 and ArticlePageV2. A card-local
+ResizeObserver measures the natural text block. A desktop-only custom width is
+that height multiplied by the exact verified/native source ratio; photograph
+height remains automatic. Text is not stretched or padded to fake alignment.
+Native/cached loading, exact-source invalidation and existing image-error
+handling remain. No separate image fetch, dependency or fixed image height is
+introduced. The shared ArticleCardImage helper retains its preceding bytes.
+
+At 1280px and above, a photo requiring more than 40% of a paired card's inner
+width causes that pair to become individual full-width rows. Scoped sibling
+selectors preserve order and avoid a vacant half-row; first-three feature cards
+and the existing odd final full-row rule remain. The wide choice is latched
+through its own reflow and reconsidered on viewport/source changes, avoiding a
+pair/wide toggle driven by its own width. Below 1280px existing single-column
+desktop placement remains. Below 1024px the custom sizing has no CSS effect.
+
+Independent reviewer Hubble identified an unrestricted-width panorama edge
+case in the first candidate. It was corrected before completion: if even a
+full row cannot accommodate the proportional photo beside at least 200px of
+readable text plus the existing gap/padding, the complete photograph uses its
+natural full-width presentation above the text. No photo is capped, clipped or
+stretched to manufacture alignment. Side-by-side top/bottom alignment is not
+claimed for that explicit extreme-panorama fallback. None of the 90 measured
+published compact-card instances needed it; its regression is synthetic.
+
+Final verification passed **214 tests across seven suites, zero failures**
+(2.635s), using:
+
+```text
+CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath
+  src/components/CompactArticleCard.desktop.test.jsx
+  src/pages/HomePageV1.test.jsx
+  src/pages/ArticlePageV2MonetisationRestraint.test.jsx
+  src/components/CompactArticleCard.mobile.test.jsx
+  src/components/PortraitArticleCards.test.jsx
+  src/components/ArticleCardImage.test.jsx
+  src/components/homepage/HeroStoryCard.test.jsx
+```
+
+The new cases cover proportional text-height fitting for portrait, landscape
+and square data, latched widening, desktop-to-mobile reset, stale source
+invalidation and the extreme-panorama fallback. Existing ordering, orphan,
+navigation, mobile, image and Hero controls remain. Wrapper expectations now
+check the intentional adaptive span selectors rather than requiring the old
+static class string. An initial test mock incorrectly froze matchMedia.matches;
+it was corrected to a live getter. That failed attempt was not a production
+failure or a relaxed assertion. No unrelated accepted suite was rerun.
+
+The final production build passed with
+`BUILD_PATH=/private/tmp/ct-desktop-hybrid-20261129/edge-safe-build` and
+`REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk npm --prefix frontend run build`.
+Final bundles are `main.7f6e43b4.js` and `main.de014f28.css`; source maps match
+all four runtime files in the complete local patch. Compiled CSS below 1024px
+is byte-equivalent to the preceding paired-portrait candidate after excluding
+desktop media rules/comments. Existing fetchPriority, Node fs.F_OK and stale
+Browserslist notices remain. The earlier 213-pass build and screenshots are
+preserved separately as preliminary evidence, not labelled as the final build.
+
+Actual Safari verification used the same preserved published articles and
+original photographs at 1024, 1280 and 1440px. Final measurements cover 27 loaded
+homepage compact cards and three loaded article More Stories cards at each
+width: **90 instances**. Image/text top differences are zero; bottom differences
+are at most 0.015625 CSS px. Complete Delamere, Wilmslow and Sandbach photographs
+remain proportional. Marked energy-bills, Vendeze and Shavington images align
+with their adjacent full text blocks. Measured homepage story ordering matches
+the fresh before records at all three widths; the article order matches the
+available fresh 1440px control. First-three feature geometry is unchanged.
+
+Important visual trade-offs require owner acceptance: most landscape pairs in
+this sample become full-width rows, so section density is not the same as the
+previous paired layout. A short text block also means a smaller complete
+portrait: Delamere is approximately 70x88px at 1280 and 51x64px at 1440. No
+universal equal-card-height or equal-headline-baseline claim is made. Homepage
+horizontal overflow was not observed. Article-root scrollWidth remains 1033px
+at a 1024px viewport, the pre-existing 9px overflow; changed cards are contained.
+No fresh iPhone/mobile, real square-photograph or extreme-panorama Safari
+acceptance is claimed. Legacy images without verified dimensions still require
+native loading before fitting; zero cold-load layout shift is not guaranteed.
+
+Hubble performed independent read-only source, final source-map, measurement
+and screenshot review, returning **PASS after closure of the panorama P2**.
+The reviewer did not edit files, run tests, control Safari or access production.
+Suggestions for additional wrapping-sensitive/viewport-round-trip coverage are
+recommendations, not demonstrated blockers. This is bounded local desktop
+acceptance, not production release authority or commercial-flow certification.
+
+Durable evidence remains in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/desktop-hybrid-20261129/`.
+There are 12 preliminary candidate JPEGs, six final-build JPEGs, four fresh
+before controls and separately labelled comparison galleries/manifests. The
+final owner gallery is `edges-final.html`; `edges-final-manifest.json` records
+original hashes, final source identities and six final measurement records.
+Comparisons only arrange/proportionally resize actual Safari screenshot pixels,
+not conceptual mock-ups. Earlier screenshots, builds and manifests remain.
+The isolated preview uses inert API fixtures and blocks production submissions
+and analytics; paid-campaign rendering is not newly certified by those fixtures.
+
+All prior documentation bytes and the original dirty-repository unfinished-work
+hashes remain unchanged. The local delta remains the same eight paths, including
+the pre-existing shared-helper change and desktop test file. Staging is empty.
+Hero, Top Stories, article photographs, related sidebar, typography, mobile
+layout, feed selection/order, metadata, advertising placements and commercial
+logic are not changed by this incremental correction. No commit, push,
+deployment, content/data/configuration change or operational activation occurred.
+Scheduler and subscriber projects were not accessed or reopened. Preserve the
+recorded operationally active production scheduling versus the owner pause
+restriction, QA-OPS-001 **HIGH OPEN**, unresolved 22 November batch-3
+qualification and unproven historical RSS/OOM causation.
+
+Single next action: owner visual approval of the final saved desktop comparisons.
+No release or additional operational action is authorised by this checkpoint.
+
+## 30 November 2026 — Owner rejects full-width design; paired-card balance restored
+
+**Binding owner decision:** the adaptive full-width desktop design is rejected,
+regardless of its earlier numerical alignment or bounded technical PASS. Retain
+the previously reviewed paired-card candidate and demonstrate a small visual
+compromise within individual cards. Do not reintroduce measured-width observers,
+automatic full-width promotion or further layout architecture to force matching
+edges. Release remains **HOLD** for owner visual approval.
+
+Pre-change detached HEAD and fresh remote `full-scrape-prod` both remained
+`fbef7485b629000d859554bdf974e0ff31ed893d`. All eight rejected-candidate file
+hashes matched `edges-final-manifest.json`; staging was empty. Those exact files,
+their manifest and the tracked binary-capable diff are preserved privately in
+the existing durable review folder under
+`rejected-full-width-snapshot-20261130/`. No reset, checkout, deletion, commit or
+history rewrite was used. The preceding documentation prefix is 252,928 bytes,
+SHA-256 `a1c39fef0912058a1ad5e71e39b832a05be3782987b658cbaf27141ee547761b`.
+
+The exact preferred candidate is `main.069e4cc7.js` / `main.658a63ff.css`.
+Its preserved source map reproduces the recorded CompactArticleCard,
+HomePageV1 and ArticlePageV2 hashes in `paired-portrait-manifest.json`. These
+three sources and all three affected tests were first restored to their exact
+paired identities. HomePageV1, ArticlePageV2, their two tests and ArticleCardImage
+remain byte-identical to that candidate after the bounded refinement. The
+rejected observer, dynamic sizing, adaptive span selectors and stacked fallback
+are absent from the active candidate, but their evidence and implementation
+remain in the rejected snapshot.
+
+Only two runtime components differ incrementally from the preferred candidate:
+
+* CompactArticleCard uses stretched flex-column text and an automatic footer
+  margin beside natural-height photos, leaving category/headline at the top.
+  Desktop horizontal padding changes 12px to 10px, gap 12px to 8px, and the
+  landscape width cap 40% to 42%, retaining the 160px maximum and automatic
+  image height. Portrait widths stay 84px paired and 112px unpaired. Existing
+  static pairing, odd final full-row handling and the 1024–1279px single-column
+  rule are unchanged. No new full-width rows are introduced for alignment.
+* Mobile CompactArticleCard text becomes a stretched column with tighter
+  category leading/spacing and footer positioning; the feature-card styling
+  resets at `sm`. Mobile TopStoriesGrid replaces centred text with the same
+  simple top/footer treatment, resetting its former desktop presentation at
+  `lg`. Existing narrow-screen wrapping, links, full titles and image handling
+  remain. Neither component adds JavaScript layout state or image requests.
+
+This is intentionally **not universal exact bottom alignment**. Actual 1440px
+Business measurements show the marked landscape width growing 150px to about
+159px while headline width stays approximately 212px rather than 213px. The
+energy-bills photo still ends about 22px above its footer; Vendeze about 5px and
+Shavington about 2px. At 1280px their remaining differences are approximately
+25px, 9px and 6px. Portrait footers meet photo bottoms without changing the
+complete source photograph. This is the shown natural-ratio/readability
+compromise, not owner acceptance of a new forced-height policy. Existing mobile
+landscape cover frames are unchanged; do not claim all mobile landscapes are
+uncropped. Important portrait photographs remain complete.
+
+Focused verification: **211 passed, eight suites, zero failures** (2.591s), using
+the previous seven-path focused command plus
+`src/components/homepage/TopStoriesGrid.reflow.test.jsx`. The selection consists
+of the paired candidate's 208 cases, one new CSS-balance test and the two
+existing Top Stories reflow cases, now with alignment assertions. The rejected
+observer-specific tests are preserved with the rejected implementation rather
+than asserted against a removed design. Static pairing assertions were restored,
+not relaxed. The final build passed at
+`/private/tmp/ct-desktop-hybrid-20261129/paired-balance-build`, producing
+`main.19911a04.js` and `main.b3e71bd8.css`. Source maps match all five relevant
+runtime files. Existing fetchPriority, fs.F_OK and Browserslist notices remain.
+
+Actual Mac Safari views cover Business at 1024, 1280 and 1440px, both desktop
+themes at 1440px, desktop Latest, homepage More Stories and article More Stories,
+plus separately labelled 390px Safari Top Stories. Physical iPhone Mirroring
+was also used with the same isolated builds and public article fixtures via
+local Wi-Fi. Actual before/after phone Top Stories and Latest captures show
+tighter text grouping; the Delamere capture clearly shows all four people
+head-to-foot. Homepage More Stories includes the complete Sandbach portrait.
+The phone article More Stories capture covers its leading feature card, not
+its lower vertical cards. The native Read more interaction was exercised only
+to inspect that reading flow; no form, subscription, enquiry, advert or payment
+was submitted. Production actions and analytics were blocked by the existing
+preview. The temporary LAN listener was stopped after inspection.
+
+Twenty original JPEGs and seven actual-pixel comparison PNGs are saved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/desktop-hybrid-20261129/`.
+The owner gallery is `paired-balance.html`, with identities in
+`paired-balance-manifest.json`. Comparisons arrange/proportionally resize actual
+captures, not mock-ups; scroll offsets can differ. The seven phone originals
+are explicitly separated from desktop Safari's 390px view.
+
+Independent read-only reviewer Bacon returned **bounded PASS** for the source
+and saved desktop/physical-phone comparisons, with no new visual blocker. The
+reviewer did not edit, run tests, control the browser or access production.
+Visual owner approval remains outstanding. Exact square-photo visual behaviour
+is **UNKNOWN**: none of the 35 preserved article-image files is square. Only two
+owner-marked originals are exposed in this session. Targeted retrieval of the
+relevant earlier chat records confirmed those same two local-image references;
+the two other images reported from the mobile chat were not exposed. Their
+absence is not proof they were never supplied. Fresh phone captures supplement,
+but do not claim to replace inspection of unavailable marked originals.
+
+No Hero, article hero, header, navigation, typography, ordering/deduplication,
+category selection, advertisement position, commercial logic, SEO or social
+metadata source was changed by this incremental correction. The previous 9px
+article-root overflow qualification at 1024px is not resolved or newly certified
+by this task. The original repository remains at `b25bc92`; its five known
+unfinished-work hashes are unchanged. Suspended scheduler worktrees were not
+accessed. All previous documentation bytes remain intact; staging is empty.
+The complete local delta now spans eleven directly related paths, including
+the earlier hybrid patch, two mobile/Top Stories tests and this append.
+
+No commit, push, deployment, production data/configuration change or operational
+activation occurred. QA-OPS-001 remains **HIGH OPEN**. Preserve the distinction
+between operationally active production scheduling and the owner's pause
+restriction, the unresolved 22 November batch-3 qualification and unproven
+historical RSS/OOM causation. Scheduler development and subscriber cleanup remain
+closed. Next action: owner visual approval or rejection of the saved paired-card
+compromise; no release is authorised.
+
+## 30 November 2026 — landscape-only compact-card alignment visual trial (HOLD)
+
+Owner accepted the existing candidate verification but explicitly identified
+remaining image/metadata misalignment. This authorisation permits controlled
+landscape-thumbnail cropping as a reversible visual trial, not a permanent
+design acceptance or production release. Preserve the preferred paired-card
+arrangement exactly; protect portrait photographs from destructive cropping.
+
+Checkpoint: release worktree remains detached at
+`fbef7485b629000d859554bdf974e0ff31ed893d`. All eleven pre-trial reviewed file
+identities matched the paired-balance manifest. Exact copies were preserved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/desktop-hybrid-20261129/preferred-paired-before-crop-trial-20261130/`.
+The previous rejected full-width snapshot and all earlier review evidence remain
+untouched. No destructive reset or production operation occurred.
+
+The bounded incremental runtime change affects only `ArticleCardImage.jsx`,
+`CompactArticleCard.jsx` and `homepage/TopStoriesGrid.jsx`. Optional, empty-default
+landscape styling hooks apply only when verified exact-URL dimensions or the
+already-loaded native dimensions establish width greater than height. Known
+landscape frames stretch to the adjacent text/metadata height and use the
+existing cover behaviour; their images are positioned inside their own frames.
+Compact-card hooks are limited to authorised mobile/desktop compact breakpoints.
+Top Stories applies the trial below its desktop breakpoint and restores its
+existing desktop image behaviour. No execution-time measurement, observers,
+height caps, side panels, new dependency or alternate layout was introduced.
+Portraits keep the prior native-ratio/contain handling. Squares and unknown
+orientation receive no new crop hooks. Existing URL-change/stale-load protection
+is unchanged; a different photograph served at the same URL remains subject to
+the existing metadata/native-load qualification.
+
+Parent homepage/article sources and their tests are byte-identical to the
+preferred paired baseline. Card arrangements, first three feature cards,
+editorial order, typography, Hero/article hero, Related Articles sidebar,
+advertising positions and commercial/SEO/social behaviour are not changed by
+this increment. Article More Stories mobile remains its existing vertical
+presentation; only its desktop compact path receives these hooks.
+
+Five focused cases were added to `ArticleCardImage.test.jsx` for strict
+landscape gating and native-load/URL-replacement isolation. Existing assertions
+were preserved. The previous 211-test selection was not rerun. After the change:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/ArticleCardImage.test.jsx src/components/CompactArticleCard.desktop.test.jsx src/components/CompactArticleCard.mobile.test.jsx src/components/homepage/TopStoriesGrid.reflow.test.jsx
+22 passed; four suites; zero failures.
+```
+
+After adding the Top Stories relative containing block, only its directly
+affected reflow module was rerun: two existing tests passed, not two additional
+unique cases. Final production build passed with
+`BUILD_PATH=/private/tmp/ct-desktop-hybrid-20261129/landscape-crop-trial-build`
+and `REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk`. Final assets are
+`main.01e98109.js` / `main.0f4d9406.css`; their source map exactly matches the
+three changed runtime files and both unchanged parent pages. Existing fs.F_OK
+and stale Browserslist notices remain qualifications, not newly introduced
+failures.
+
+Actual Mac Safari comparisons use the same preserved published articles at
+1280px, 1440px and a 390px mobile CSS viewport. Energy bills and Post Office
+desktop thumbnails now align at the text top and footer bottom: measured
+1280px lower gaps reduced from approximately 24.9px to zero, corroborated by
+actual captured images rather than treated as visual approval alone. Delamere's
+112x140 desktop portrait is unchanged and shows all four people head-to-foot.
+Mobile-width Top Stories/Latest captures cover Sandbach, Post Office and
+Poundland; Business captures include energy bills, Wilmslow and complete
+Delamere. No horizontal overflow was observed in these selected homepage views
+or the 1440px article More Stories view. The older 1024px article-root overflow
+qualification is not newly resolved by this trial.
+
+Independent read-only reviewer Lovelace confirmed the bounded source isolation
+and observed alignment improvement, with no definite destructive-crop blocker
+in the supplied captures. Important owner-visible trade-offs remain: mobile
+Post Office loses more red signage at the right edge; Sandbach and energy-bills
+subjects are more tightly framed; the article charity photo is tighter around
+the rightmost person. A mismatched Latest scroll capture was retained and a
+new matched-framing capture saved separately, not overwritten. Owner judgment
+of those landscape crops remains mandatory. No physical-iPhone acceptance is
+claimed: Mirroring was locked, and the owner explicitly instructed continuation
+without it because not near the Mac. The 390px images are Mac Safari evidence
+only. Exact square-photo visual evidence remains unavailable.
+
+Actual screenshots, comparisons and integrity manifest are saved in the same
+durable visual-review folder as `crop-trial-*.jpg`,
+`crop-trial-comparison-*.png`, `crop-trial-manifest.json` and `crop-trial.html`.
+Comparison images arrange/crop/proportionally resize actual captured pixels,
+not conceptual mock-ups. Full original captures remain available. The complete
+unfinished hybrid delta now spans twelve paths; this increment changes three
+runtime files, one directly relevant test and this append only. Empty staging,
+original unfinished-work identities and the original documentation prefix are
+preserved; suspended scheduler worktrees were not accessed.
+
+Release remains **HOLD** for owner visual approval. No commit, push, deployment,
+production data change or operational activation is authorised. QA-OPS-001 stays
+**HIGH OPEN**. Preserve the operationally-active scheduler/owner-pause distinction,
+unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
+causation. Scheduler development and subscriber cleanup remain closed. Next
+action: owner accept or reject this saved landscape-only visual compromise.
+
+## 30 November 2026 — owner approves exact paired-card candidate for local commit consideration
+
+Owner visual approval is confirmed for the exact current paired-card candidate,
+including controlled landscape-thumbnail cropping and complete portrait
+preservation. This supersedes the preceding owner-visual-approval HOLD only;
+it does not authorise a commit, push, deployment or operational change. No
+further design or implementation changes are approved. Physical-iPhone live
+acceptance is explicitly retained as a separate post-deployment gate, not
+represented as completed by Mac Safari's mobile-width previews.
+
+The release worktree remains detached at
+`fbef7485b629000d859554bdf974e0ff31ed893d`. Before this append, all twelve
+candidate file hashes exactly matched `crop-trial-manifest.json`, staging was
+empty, and all twenty-two recorded original/comparison artifact hashes plus six
+final visual artifact hashes matched their preserved manifests. The existing
+documentation was 267106 bytes with SHA-256
+`0921785ff807d2f920867875c6757483009d0eade8ac38a30f4139ea7da14bf9`;
+every byte of that prefix is preserved. Only this append advances its identity.
+All eleven implementation/test file identities remain unchanged.
+
+Final bounded commit-consideration scope is twelve paths:
+
+```text
+docs/PROJECT_STATE.md
+frontend/src/components/ArticleCardImage.jsx
+frontend/src/components/ArticleCardImage.test.jsx
+frontend/src/components/CompactArticleCard.jsx
+frontend/src/components/CompactArticleCard.desktop.test.jsx
+frontend/src/components/CompactArticleCard.mobile.test.jsx
+frontend/src/components/homepage/TopStoriesGrid.jsx
+frontend/src/components/homepage/TopStoriesGrid.reflow.test.jsx
+frontend/src/pages/ArticlePageV2.jsx
+frontend/src/pages/ArticlePageV2MonetisationRestraint.test.jsx
+frontend/src/pages/HomePageV1.jsx
+frontend/src/pages/HomePageV1.test.jsx
+```
+
+The complete delta contains five runtime frontend files, six directly relevant
+test files (including the new desktop test), and append-only project history.
+There is no backend, dependency, article-data, advertising, SEO/social-metadata,
+Hero component or suspended scheduler-worktree change. Preferred paired-card
+arrangements and editorial order are retained as accepted. The earlier rejected
+full-width design and previous candidates/screenshots remain preserved, not
+silently removed from the historical record.
+
+Verification is reused, not repeated: the prior paired-baseline 211-test
+selection, the later 22 focused crop-trial checks, the two-test containing-block
+retest and successful final production build retain their exact recorded scope.
+Do not add overlapping test selections together or imply that the original
+211-test suite was rerun against the final crop increment. Final build assets
+remain `main.01e98109.js` / `main.0f4d9406.css`, with source-map identities
+matching all five runtime sources. Existing notices and limitations remain as
+recorded above.
+
+Actual final Safari evidence is preserved as
+`final-visual-crop-1440-business.jpg`, `final-visual-crop-1280-business.jpg`,
+`final-visual-crop-390-top-stories.jpg`, `final-visual-crop-390-latest.jpg` and
+`final-visual-crop-390-business.jpg`, with the readable actual-pixel contact
+sheet `final-visual-crop-safari-mobile-contact-sheet.png` and its integrity
+record `final-visual-crop-safari-evidence.json` in the existing durable review
+folder. No physical-iPhone result is inferred. The owner accepts the landscape
+framing trade-off, including tighter Post Office signage and subject framing;
+portrait completeness is retained. The prior independent read-only findings
+are preserved; no new independent review or test execution is claimed here.
+
+Local commit-consideration readiness: **PASS**, limited to this exact approved
+snapshot and preserved evidence. Staging remains empty; no commit is created.
+The older 1024px article-root overflow qualification, unavailable exact-square
+visual example and same-URL replacement qualification remain recorded. A future
+production release requires separately authorised fresh Git/Render operational
+preflight, followed by separately authorised deployment and physical-iPhone live
+acceptance. No production readiness or release authorisation is implied.
+
+QA-OPS-001 remains **HIGH OPEN**. Production is unchanged by this task. Preserve
+the distinction between operationally active production scheduling and the
+owner's pause restriction, the unresolved 22 November batch-3 qualification and
+unproven historical RSS/OOM causation. Scheduler development and subscriber
+cleanup remain closed. Single next action: obtain explicit authorisation for
+one bounded local commit containing only the twelve listed paths.

@@ -59,6 +59,8 @@ export default function TopStoriesGrid({ stories = [] }) {
           >
             <ArticleCardImage
               frameClassName="aspect-[4/3] w-28 max-w-full shrink-0 self-start overflow-hidden rounded-lg bg-slate-100 dark:bg-gray-800 lg:max-w-none lg:shrink lg:self-auto"
+              landscapeFrameClassName="relative self-stretch lg:self-auto"
+              landscapeImageClassName="absolute inset-0 lg:static"
               renderImage={Boolean(story.image)}
               src={story.image}
               imageDimensions={story.image_dimensions}
@@ -72,8 +74,8 @@ export default function TopStoriesGrid({ stories = [] }) {
             />
 
             {/* Font-relative basis permits a full-width second row when text needs more space. */}
-            <div className="min-w-[min(100%,10em)] flex-[1_1_10em] self-center text-[1.05rem] [overflow-wrap:anywhere] lg:min-w-0 lg:flex-none lg:text-base lg:[overflow-wrap:normal]">
-              <div className="mb-2 flex flex-wrap items-center gap-x-2 text-[10px] font-semibold uppercase tracking-[0.11em]">
+            <div className="min-w-[min(100%,10em)] flex-[1_1_10em] self-stretch flex flex-col text-[1.05rem] [overflow-wrap:anywhere] lg:min-w-0 lg:flex-none lg:block lg:self-center lg:text-base lg:[overflow-wrap:normal]">
+              <div className="mb-1 leading-tight flex flex-wrap items-center gap-x-2 text-[10px] font-semibold uppercase tracking-[0.11em] lg:mb-2 lg:[line-height:inherit]">
                 <span className="text-emerald-700 dark:text-emerald-400">
                   {category}
                 </span>
@@ -96,7 +98,7 @@ export default function TopStoriesGrid({ stories = [] }) {
                 {title}
               </h3>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-gray-400">
+              <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-gray-400 lg:mt-3 lg:pt-0">
                 {published ? (
                   <span className="flex min-w-0 max-w-full items-center gap-1 lg:min-w-[auto] lg:max-w-none">
                     <Clock className="h-3 w-3 shrink-0 lg:shrink" aria-hidden="true" />

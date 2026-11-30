@@ -40,3 +40,47 @@ test('retains the caller empty-frame contract without adding a missing Top Stori
     expect(host.querySelector('img').className).toContain('h-24');
   } finally { act(() => root.unmount()); }
 });
+
+test.each([[1200, 675, true], [640, 800, false], [800, 800, false], [undefined, undefined, false]])(
+  'landscape-only crop trial stays off portraits, squares and unknown images: %s x %s', (width, height, cropped) => {
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement('div');
+    const root = createRoot(host);
+    try {
+      act(() => root.render(<ArticleCardImage src="/trial.jpg" alt="Local photograph"
+        imageDimensions={width ? { url: '/trial.jpg', width, height } : undefined}
+        landscapeFrameClassName="trial-landscape-frame" landscapeImageClassName="trial-landscape-image" />));
+      const img = host.querySelector('img');
+      expect(img.parentElement.className.includes('trial-landscape-frame')).toBe(cropped);
+      expect(img.className.includes('trial-landscape-image')).toBe(cropped);
+      if (height > width) {
+        expect(img.className).toContain('object-contain');
+        expect(img.style.height).toBe('auto');
+      }
+    } finally { act(() => root.unmount()); }
+  }
+);
+
+test('landscape crop trial follows native loading and cannot survive a replacement source or stale callback', () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  const render = src => act(() => root.render(<ArticleCardImage src={src}
+    landscapeFrameClassName="trial-landscape-frame" landscapeImageClassName="trial-landscape-image" />));
+  try {
+    render('/old.jpg');
+    const oldImage = host.querySelector('img');
+    expect(oldImage.className).not.toContain('trial-landscape-image');
+    Object.defineProperties(oldImage, { naturalWidth: { value: 1200 }, naturalHeight: { value: 675 } });
+    act(() => oldImage.dispatchEvent(new Event('load')));
+    expect(host.querySelector('img').className).toContain('trial-landscape-image');
+    render('/portrait.jpg');
+    act(() => oldImage.dispatchEvent(new Event('load')));
+    const img = host.querySelector('img');
+    expect(img.className).not.toContain('trial-landscape-image');
+    Object.defineProperties(img, { naturalWidth: { value: 640 }, naturalHeight: { value: 800 } });
+    act(() => img.dispatchEvent(new Event('load')));
+    expect(img.className).toContain('object-contain');
+    expect(img.className).not.toContain('trial-landscape-image');
+  } finally { act(() => root.unmount()); }
+});

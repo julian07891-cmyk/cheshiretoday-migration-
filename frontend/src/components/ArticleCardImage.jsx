@@ -4,7 +4,8 @@ import { getArticleImageDimensions } from '../utils/articleImageDimensions';
 // Keep landscape frames intact; portraits use the same width at their own ratio.
 export default function ArticleCardImage({
   src, imageDimensions, frameClassName = '', children, renderImage = true,
-  className = '', coverClassName = '', onLoad, onError, ...props
+  className = '', coverClassName = '', portraitFrameClassName = '', nonPortraitFrameClassName = '',
+  landscapeFrameClassName = '', landscapeImageClassName = '', onLoad, onError, ...props
 }) {
   const imageRef = React.useRef(null);
   const currentSource = React.useRef(src);
@@ -27,6 +28,7 @@ export default function ArticleCardImage({
   const verified = getArticleImageDimensions({ image: src, image_dimensions: imageDimensions });
   const dimensions = loadedSize?.src === src ? loadedSize : verified;
   const portrait = Boolean(dimensions && dimensions.height > dimensions.width);
+  const landscape = Boolean(dimensions && dimensions.width > dimensions.height);
 
   const portraitStyle = portrait ? {
     aspectRatio: `${dimensions.width} / ${dimensions.height}`,
@@ -34,7 +36,9 @@ export default function ArticleCardImage({
     alignSelf: 'start',
   } : undefined;
 
-  return <div className={frameClassName} style={portraitStyle}>
+  const orientationClassName = portrait ? portraitFrameClassName : nonPortraitFrameClassName;
+
+  return <div className={`${frameClassName}${orientationClassName ? ` ${orientationClassName}` : ''}${landscape && landscapeFrameClassName ? ` ${landscapeFrameClassName}` : ''}`} style={portraitStyle}>
     {children}
     {renderImage ? <img
       {...props}
@@ -44,7 +48,7 @@ export default function ArticleCardImage({
       width={portrait ? dimensions.width : props.width}
       height={portrait ? dimensions.height : props.height}
       style={portrait ? { width: '100%', height: 'auto', aspectRatio: portraitStyle.aspectRatio } : undefined}
-      className={`${className} ${portrait ? 'object-contain object-center' : `object-cover ${coverClassName}`}`}
+      className={`${className} ${portrait ? 'object-contain object-center' : `object-cover ${coverClassName}`}${landscape && landscapeImageClassName ? ` ${landscapeImageClassName}` : ''}`}
       onLoad={event => { if (rememberSize(event.currentTarget)) onLoad?.(event); }}
       onError={event => {
         if (!isCurrent(event.currentTarget)) return;

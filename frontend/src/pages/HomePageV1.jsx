@@ -1137,14 +1137,16 @@ return (
                   compact
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                   {latestSplit.firstCards.map((a, idx) => (
-                    <div key={a?.id || a?._id || idx}>
+                    <div key={a?.id || a?._id || idx} className={idx < 3 ? 'lg:col-span-2' : idx === latestSplit.firstCards.length - 1 && idx % 2 === 1 ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3'}>
                       <CompactArticleCard
                         onClick={() => navigate(a.url || buildArticleUrl(a))}
                         article={a}
                         variant="editorial"
                         mobileCompact
+                        desktopCompact={idx >= 3}
+                        desktopPaired={idx >= 3 && !(idx === latestSplit.firstCards.length - 1 && idx % 2 === 1)}
                       />
                     </div>
                   ))}
@@ -1163,14 +1165,16 @@ return (
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 mt-3">
                   {latestSplit.remainingCards.map((a, idx) => (
-                    <div key={a?.id || a?._id || idx}>
+                    <div key={a?.id || a?._id || idx} className={idx === latestSplit.remainingCards.length - 1 && idx % 2 === 0 ? 'xl:col-span-2' : undefined}>
                       <CompactArticleCard
                         onClick={() => navigate(a.url || buildArticleUrl(a))}
                         article={a}
                         variant="editorial"
                         mobileCompact
+                        desktopCompact
+                        desktopPaired={!(idx === latestSplit.remainingCards.length - 1 && idx % 2 === 0)}
                       />
                     </div>
                   ))}
@@ -1205,14 +1209,16 @@ return (
                   compact
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                   {aiBizSplit.firstCards.map((a, i) => (
-                    <div key={a?.id || a?._id || i}>
+                    <div key={a?.id || a?._id || i} className={i < 3 ? 'lg:col-span-2' : i === aiBizSplit.firstCards.length - 1 && i % 2 === 1 ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3'}>
                       <CompactArticleCard
                         onClick={() => navigate(a.url || buildArticleUrl(a))}
                         article={a}
                         variant="editorial"
                         mobileCompact
+                        desktopCompact={i >= 3}
+                        desktopPaired={i >= 3 && !(i === aiBizSplit.firstCards.length - 1 && i % 2 === 1)}
                       />
                     </div>
                   ))}
@@ -1224,14 +1230,16 @@ return (
                   />
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 mt-3">
                   {aiBizSplit.remainingCards.map((a, i) => (
-                    <div key={a?.id || a?._id || i}>
+                    <div key={a?.id || a?._id || i} className={i === aiBizSplit.remainingCards.length - 1 && i % 2 === 0 ? 'xl:col-span-2' : undefined}>
                       <CompactArticleCard
                         onClick={() => navigate(a.url || buildArticleUrl(a))}
                         article={a}
                         variant="editorial"
                         mobileCompact
+                        desktopCompact
+                        desktopPaired={!(i === aiBizSplit.remainingCards.length - 1 && i % 2 === 0)}
                       />
                     </div>
                   ))}
@@ -1259,14 +1267,16 @@ return (
                   compact
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                   {moreStoriesSplit.firstCards.map((a, i) => (
-                    <div key={a?.id || a?._id || i}>
+                    <div key={a?.id || a?._id || i} className={i < 3 ? 'lg:col-span-2' : i === moreStoriesSplit.firstCards.length - 1 && i % 2 === 1 ? 'lg:col-span-6' : 'lg:col-span-6 xl:col-span-3'}>
                       <CompactArticleCard
                         onClick={() => navigate(a.url || buildArticleUrl(a))}
                         article={a}
                         variant="editorial"
                         mobileCompact
+                        desktopCompact={i >= 3}
+                        desktopPaired={i >= 3 && !(i === moreStoriesSplit.firstCards.length - 1 && i % 2 === 1)}
                       />
                     </div>
                   ))}
@@ -1278,14 +1288,16 @@ return (
                   />
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 mt-3">
                   {moreStoriesSplit.remainingCards.map((a, i) => (
-                    <div key={a?.id || a?._id || i}>
+                    <div key={a?.id || a?._id || i} className={i === moreStoriesSplit.remainingCards.length - 1 && i % 2 === 0 ? 'xl:col-span-2' : undefined}>
                       <CompactArticleCard
                         onClick={() => navigate(a.url || buildArticleUrl(a))}
                         article={a}
                         variant="editorial"
                         mobileCompact
+                        desktopCompact
+                        desktopPaired={!(i === moreStoriesSplit.remainingCards.length - 1 && i % 2 === 0)}
                       />
                     </div>
                   ))}

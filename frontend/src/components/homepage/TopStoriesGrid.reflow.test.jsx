@@ -23,6 +23,15 @@ test.each(['', '/fixture.jpg'])('Top Stories keeps its four ordered links with i
       expect(link.querySelector('h3').textContent).toBe(stories[i].title);
       expect(link.querySelector('h3').className).not.toContain('line-clamp');
       expect(link.querySelector('h3').parentElement.className).toContain('min-w-[min(100%,10em)]');
+      const text = link.querySelector('h3').parentElement;
+      expect(text.classList.contains('self-center')).toBe(false);
+      expect(text.classList.contains('self-stretch')).toBe(true);
+      expect(text.classList.contains('flex-col')).toBe(true);
+      expect(text.className).toContain('lg:block');
+      expect(text.className).toContain('lg:self-center');
+      expect(text.firstElementChild.classList.contains('leading-tight')).toBe(true);
+      expect(text.lastElementChild.classList.contains('mt-auto')).toBe(true);
+      expect(text.lastElementChild.className).toContain('lg:mt-3');
       expect(link.textContent).toContain('Chester');
       expect(link.textContent).toContain('min read');
       expect(link.className).toContain('dark:focus-visible:ring-offset-gray-900');

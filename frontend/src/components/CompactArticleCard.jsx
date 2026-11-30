@@ -10,6 +10,8 @@ const CompactArticleCard = ({
   priority = false,
   variant = "default",
   mobileCompact = false,
+  desktopCompact = false,
+  desktopPaired = false,
 }) => {
   const [imageError, setImageError] = React.useState(false);
   const [imageLoaded, setImageLoaded] = React.useState(false);
@@ -69,12 +71,16 @@ const formatDate = (dateString) => {
     return (
       <Wrapper
         {...(mobileCompact ? { to: article.url, 'aria-label': article.title } : { onClick: () => onClick(article) })}
-        className={`group cursor-pointer overflow-hidden rounded-xl border border-slate-200/70 bg-white transition-colors hover:border-slate-300 dark:border-gray-700 dark:bg-gray-800/70 dark:hover:border-gray-600 ${mobileCompact ? 'flex gap-3 p-3 sm:block sm:p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-300' : ''}`}
+        className={`group cursor-pointer overflow-hidden rounded-xl border border-slate-200/70 bg-white transition-colors hover:border-slate-300 dark:border-gray-700 dark:bg-gray-800/70 dark:hover:border-gray-600 ${mobileCompact ? 'flex gap-3 p-3 sm:block sm:p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-300' : ''} ${desktopCompact ? 'lg:flex lg:items-start lg:gap-2 lg:px-2.5 lg:py-3' : ''}`}
         data-testid={`article-card-${article.id}`}
       >
         {article.image ? (
             <ArticleCardImage
-              frameClassName={`relative overflow-hidden bg-slate-100 dark:bg-gray-700 ${mobileCompact ? 'w-[88px] h-[90px] shrink-0 rounded sm:rounded-none sm:w-auto sm:h-auto sm:aspect-[16/10]' : 'aspect-[16/10]'}`}
+              frameClassName={`relative overflow-hidden bg-slate-100 dark:bg-gray-700 ${mobileCompact ? 'w-[88px] h-[90px] shrink-0 rounded sm:rounded-none sm:w-auto sm:h-auto sm:aspect-[16/10]' : 'aspect-[16/10]'} ${desktopCompact ? 'lg:h-auto lg:shrink-0 lg:rounded lg:aspect-auto' : ''}`}
+              portraitFrameClassName={desktopCompact ? `lg:w-28 ${desktopPaired ? 'xl:w-[84px]' : ''}` : ''}
+              nonPortraitFrameClassName={desktopCompact ? 'lg:w-40 lg:max-w-[42%]' : ''}
+              landscapeFrameClassName={`${mobileCompact ? 'max-sm:!h-auto max-sm:aspect-[44/45] max-sm:self-stretch' : ''} ${desktopCompact ? 'lg:self-stretch' : ''}`}
+              landscapeImageClassName={`${mobileCompact ? 'max-sm:absolute max-sm:inset-0 max-sm:!h-full' : ''} ${desktopCompact ? 'lg:absolute lg:inset-0 lg:!h-full' : ''}`}
               src={imageError ? fallbackImage : getOptimizedImageUrl(article.image, 640)}
               imageDimensions={article.image_dimensions}
               alt={article.title}
@@ -85,8 +91,8 @@ const formatDate = (dateString) => {
               width="640"
               height="400"
               decoding="async"
-              coverClassName="group-hover:scale-[1.025]"
-              className={`h-full w-full transition duration-500 ease-out ${
+              coverClassName={`group-hover:scale-[1.025] ${desktopCompact ? 'lg:group-hover:scale-100' : ''}`}
+              className={`h-full w-full transition duration-500 ease-out ${desktopCompact ? 'lg:h-auto' : ''} ${
                 imageLoaded ? "opacity-100" : "opacity-0"
               }`}
             >
@@ -94,9 +100,9 @@ const formatDate = (dateString) => {
             </ArticleCardImage>
         ) : null}
 
-        <div className={mobileCompact ? 'min-w-0 flex-1 text-[16px] [overflow-wrap:anywhere] sm:p-4 sm:text-base sm:[overflow-wrap:normal]' : 'p-4'}>
+        <div className={`${mobileCompact ? 'min-w-0 flex-1 flex flex-col self-stretch text-[16px] [overflow-wrap:anywhere] sm:block sm:self-auto sm:p-4 sm:text-base sm:[overflow-wrap:normal]' : 'p-4'} ${desktopCompact ? 'lg:min-w-0 lg:flex-1 lg:self-stretch lg:flex lg:flex-col lg:mt-0 lg:p-0 lg:[overflow-wrap:anywhere]' : ''}`}>
           {(category || location) ? (
-            <div className={`mb-2 flex flex-wrap items-center gap-x-2 text-[10px] font-semibold uppercase tracking-[0.12em] ${mobileCompact ? '[overflow-wrap:normal] [word-break:normal]' : ''}`}>
+            <div className={`${mobileCompact ? 'mb-1 leading-tight sm:mb-2 sm:[line-height:inherit]' : 'mb-2'} flex flex-wrap items-center gap-x-2 text-[10px] font-semibold uppercase tracking-[0.12em] ${mobileCompact ? '[overflow-wrap:normal] [word-break:normal]' : ''} ${desktopCompact ? 'lg:mb-1 lg:leading-tight' : ''}`}>
               {category ? (
                 <span className="text-emerald-700 dark:text-emerald-400">
                   {category}
@@ -119,7 +125,7 @@ const formatDate = (dateString) => {
             {article.title}
           </h3>
 
-          <div className={`${mobileCompact ? 'pt-2 sm:pt-0 sm:mt-4' : 'mt-4'} flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-gray-400`}>
+          <div className={`${mobileCompact ? 'mt-auto pt-2 sm:pt-0 sm:mt-4' : 'mt-4'} flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-gray-400 ${desktopCompact ? 'lg:mt-auto lg:pt-2 lg:gap-x-2' : ''}`}>
             <span className={mobileCompact ? 'flex min-w-0 max-w-full items-center gap-1 sm:min-w-[auto] sm:max-w-none' : 'flex items-center gap-1'}>
               <Clock className={`h-3.5 w-3.5 ${mobileCompact ? 'shrink-0 sm:shrink' : ''}`} aria-hidden="true" />
               {formatDate(article.publishedDate)}
