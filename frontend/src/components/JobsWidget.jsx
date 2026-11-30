@@ -138,7 +138,7 @@ export const SubscribeInlineBanner = ({ signupPlacement = 'article', compactMobi
                     placeholder="Enter your email"
                     required
                     disabled={loading}
-                    className="flex-1 rounded-md border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-700 disabled:opacity-50"
+                    className="flex-1 min-w-0 rounded-md border border-blue-200 dark:border-blue-800 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-700 disabled:opacity-50"
                   />
                   <button
                     type="submit"

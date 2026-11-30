@@ -4309,3 +4309,226 @@ qualification and unproven historical RSS/OOM causation. Original unfinished
 work, suspended scheduler worktrees and closed subscriber cleanup remain outside
 scope and were not accessed. Single next action: separately authorise the bounded
 six-file local commit; no further implementation or redesign is proposed.
+
+## 30 November 2026 — conditional-minimum release Live; qualified Safari acceptance
+
+Under separate owner authorisations, the exact accepted six-file candidate was
+committed as `9b0a99e4af3c21e716e9f3f81299532c4626e1dc`, sole parent
+`92942bd6cfc213c31c7f8f00314a6fbb769a224a`, message “Preserve landscape
+photographs in shallow editorial thumbnails”. Before release, all six committed
+and working hashes matched
+`owner-approved-natural-minimum-commit-manifest-20261130.json`; staging and the
+release worktree were clean. The twelve original unfinished-file hashes,
+original HEAD `b25bc92`, Git metadata and protected environment-file metadata
+remained unchanged. No suspended scheduler worktree was accessed.
+
+Fresh GitHub reads confirmed the expected `92942bd` production parent. Render
+showed that exact parent Live on `dep-dc6ldv5bedkc73fu8qpg`, branch
+`full-scrape-prod`, Auto-Deploy **On Commit**, Standard compute and one configured
+instance, with no conflicting deployment. The authenticated existing activity
+report at 15:18:41 UTC was known/ok, process-local, with all eight counters zero:
+article generation/import/maintenance, Daily Brief, Weekly Roundup, manual
+newsletter, Admin AI and provider evidence. The reported single process was
+PID 59; the existing start command has no extra worker option. This is a
+point-in-time process-local check, not a global lock or a guarantee that work
+cannot start later. The next scheduled article operation was 18:00 UTC.
+
+One normal fast-forward push advanced `full-scrape-prod` from `92942bd` to the
+exact approved `9b0a99e`. GitHub readback confirmed the full SHA. Render's existing
+Auto-Deploy created `dep-dc6p82e0tbcc73fkq03g`, triggered at 15:19:37 UTC. Its
+detail view subsequently confirmed **Deploy succeeded / Live**, exact source
+`9b0a99e4af3c21e716e9f3f81299532c4626e1dc`, duration **2m21s**. A final deployment
+list check showed this revision Live with no other queued/building deployment.
+No force push, duplicate manual deployment, restart or configuration change
+occurred. The accepted 32 tests and successful production build were not rerun.
+
+Actual live Mac Safari visual evidence is saved in the existing durable
+`CheshireToday-Visual-Reviews/desktop-hybrid-20261129` folder as fourteen JPEGs
+with prefix `live-9b0a99e-`; `live-9b0a99e-release-evidence.json` records their
+hashes and the acceptance scope. These are live-site captures, not the earlier
+local fixtures. Responsive Design Mode used nominal 1440x900 desktop and
+390x900 mobile views; Safari reported 389px inner width in the nominal mobile
+view. The additional compact desktop check measured 1025px inner width.
+
+Observed desktop acceptance: the preferred paired secondary layout, energy-bills
+alignment, full Delamere portrait, homepage More Stories, article More Stories
+and existing advertising CTA/house-guide positions remain visually intact.
+Nantwich shows both men's complete heads in the currently paired wide view and
+in the compact narrow desktop row. The latter measured a 160x87.6875 frame,
+source 2560x1390, with the conditional natural-ratio reserve present; no root
+overflow was reported at that 1025px check. Norse remains correctly composed in
+the live article More Stories paired card. Content has advanced since the local
+fixture capture, so current article positions are not asserted to match the
+older frozen ordering. No content or ordering was changed for verification.
+
+Observed mobile-width Safari acceptance: Top Stories, Latest and homepage More
+Stories remain readable and aligned. Post Office, Sandbach and Poundland Latest
+frames still measure 88x100.5. Delamere shows all four people head-to-foot in its
+compact card and article hero. Energy-bills alignment is retained. Article
+expansion and the visible article More Stories cards render without a new
+thumbnail-specific layout failure. Homepage measured innerWidth/scrollWidth
+389/389. **Qualification:** the expanded article measured 389/390, a one-pixel
+root-width overshoot in this responsive view. No visible thumbnail overflow or
+causal attribution to this correction was established; do not claim universal
+zero overflow or silently treat this measurement as a physical-iPhone result.
+No additional investigation or correction was undertaken.
+
+The accepted horizontal-cropping limitation remains visible in narrow mobile
+Nantwich/Norse thumbnails, including exclusion of Nantwich's leftmost man.
+This is not claimed fixed. No redesign, focal-point exception, image/content
+change, extra dependency or follow-up implementation was attempted. Actual
+photograph preservation in shallow frames and unchanged taller-frame cropping
+remain the bounded accepted trade-off.
+
+**Physical-iPhone acceptance: UNKNOWN / HOLD.** Mirroring was locked at both
+availability checks. The owner was asked to unlock locally; no credentials were
+requested and no physical-phone result was inferred from Safari. Observed Safari
+visual checks are a qualified PASS within the above scope; complete device
+acceptance remains outstanding. No advertising/enquiry/payment action, advert
+click, newsletter send, database mutation or cursor operation was performed.
+
+At 15:32:28 UTC, `/health` returned HTTP 200/healthy. The public scheduler report
+returned HTTP 200, `scheduler_running=true`, eight jobs, next article generation
+18:00 UTC and next Daily Brief 1 December 07:30 UTC. Scheduling is operationally
+**ACTIVE** despite the recorded owner pause restriction; no scheduler setting
+was changed. QA-OPS-001 remains **HIGH OPEN**. Preserve the unresolved
+22 November batch-3 qualification and unproven historical RSS/OOM causation.
+Original unfinished work and both suspended scheduler worktrees remain preserved.
+This release record is an append-only, uncommitted and unpushed documentation
+update; its entire preceding 286147-byte prefix, SHA-256
+`0b6ebaecf5a78494c835574480530be2491ace022d0bd13e305579f68d385834`, is retained.
+Single remaining acceptance action: owner/physical-iPhone visual verification
+when Mirroring is available, retaining the accepted cropping trade-offs. No
+further layout development or operational change is authorised by this record.
+
+## 30 November 2026 — owner accepts qualified Live verification; image-layout work closed
+
+The owner accepts the qualified live Safari verification of production commit
+`9b0a99e4af3c21e716e9f3f81299532c4626e1dc` on deployment
+`dep-dc6p82e0tbcc73fkq03g`. Further image-layout development is **CLOSED**.
+Preserve the accepted paired layout, conditional natural-height minimum,
+complete-portrait protection, previously accepted taller crops and documented
+horizontal-cropping limitation. Do not pursue another redesign, individual
+photograph exception or image-management system to remove the accepted trade-off.
+
+Physical-iPhone acceptance remains **OUTSTANDING / UNKNOWN**. Responsive Mac
+Safari is not physical-device or iOS Safari acceptance. Preserve the complete
+preceding release checkpoint, all qualifications, saved visual evidence and
+integrity manifests. The one-pixel responsive article root-width overshoot is
+recorded, but must not be investigated unless an actual visible defect is
+established. No further image-related work may begin without first reviewing the
+complete relevant implementation history and demonstrating a genuine new defect;
+any implementation still requires separate owner authorisation.
+
+This task appends only this decision. The full previous 292313-byte documentation
+prefix, SHA-256 `0971b0aa9dab8e40fa397bb3b2460c3ff400c1001379a24ae5b98dd4ce061684`,
+remains byte-identical. No code, test, build, production access, commit, push,
+deployment or operational change is authorised or performed. Existing accepted
+implementation, regression/build evidence and screenshots remain unchanged.
+The documentation acceptance/closure record remains local and uncommitted.
+
+Return project priority to the established commercial growth strategy using
+existing functionality: affordable local advertising at the approved final
+customer prices of GBP 15 / 29 / 59 per 30-day campaign, affiliate-first
+monetisation, useful authority guides, measured organic Facebook/editorial
+distribution, newsletter audience growth, and SEO/organic discovery within
+already authorised activity. Preserve the 40% Cheshire local, 40% business/finance
+and 20% AI/technology editorial mix, factual local relevance, British English,
+editorial independence and the clean reader experience. This is prioritisation,
+not authorisation for new outreach, publication, newsletter sends, settings
+changes or another technical investigation.
+
+Scheduler remains operationally **ACTIVE**. QA-OPS-001 remains **HIGH OPEN**.
+Preserve the unresolved 22 November batch-3 qualification and unproven historical
+RSS/OOM causation. Suspended scheduler architecture and subscriber-cleanup work
+remain closed and untouched. Next work must be a separately authorised bounded
+commercial growth action, not further image-layout development.
+
+## 30 November 2026 — bounded inline newsletter input sizing, local correction
+
+Owner authorised the confirmed narrow-screen SubscribeInlineBanner overflow,
+not a newsletter redesign or acquisition-tracking change. Release HEAD remains
+detached at `9b0a99e4af3c21e716e9f3f81299532c4626e1dc`; a fresh read of remote
+`full-scrape-prod` matched that exact SHA. Initial staging was empty and the only
+pre-existing change was this documentation. Its entire 295133-byte prefix,
+SHA-256 `eb3503e0aa9975c09d04c691aa00222722f481434e2b6f2fb8a5a0ee71e34d07`,
+is preserved in place and in the durable review folder's PROJECT_STATE.before.md.
+No new Render verification, production mutation or scheduler operation occurred.
+
+Actual historical JobsWidget diffs were checked: `06f6404f89fdb38b70c1cff2d3d715bc29523451`
+introduced the inline form; `609d9d5b43d58de50dae07c9f630121e2f9a6b6c`
+adjusted compact mobile spacing/icon presentation. Neither supplied an input
+minimum-width correction; no rejected equivalent was identified. The only
+runtime change adds `min-w-0` to the existing `flex-1` email input in
+frontend/src/components/JobsWidget.jsx. Removing that one class reproduces the
+HEAD source byte-for-byte. Form positions, desktop minimum width, button size,
+consent, email validation, submission/placement, backend-owned acquisition,
+preferences and success/error logic are unchanged. No forms were moved or added.
+Cards, advertising, metadata, colours and all other runtime sources are untouched.
+
+New directly related JobsWidget.test.jsx covers article/default-style and compact
+homepage-style inputs, required/email/accessible-name attributes, consent/button
+classes, mocked placement/normalisation, loading and rejected submission. Before
+the runtime change: two sizing failures and two behaviour passes. Final command:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/JobsWidget.test.jsx src/components/NewsletterSignupSimplification.test.jsx src/services/newsletterSignupContract.test.js
+```
+
+Result: **14 passed, three suites, zero failures**, 1.399 seconds. No real
+subscription was submitted. Production frontend build compiled successfully with
+`REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk` and
+`BUILD_PATH=/private/tmp/ct-newsletter-sizing-20261130/build`; bundles are
+`main.136f2841.js` / `main.a6415f43.css`. Existing fs.F_OK and stale Browserslist
+notices remain; dependencies were not changed. Source-map comparison against
+the accepted baseline found only JobsWidget changed. Existing CSS rules remain
+semantically identical; Tailwind additionally emits an unused shrink utility
+from the new test wording. No existing desktop rule was changed.
+
+Actual Mac Safari compared the same preserved published Delamere article in the
+full baseline/candidate builds at 320, 375 and 390 CSS pixels. Existing isolated
+preview fixtures were reused; external API operations/analytics were blocked.
+The 390px baseline reproduced a 272px form with 305.296875px of controls/gap.
+Candidate form/input widths are respectively 202/95.703125, 257/150.703125 and
+272/165.703125px at those three viewport widths. The button remains
+98.296875x38px; its right edge now equals the form's at every inspected width.
+The input and full Subscribe button are contained and consent remains readable.
+At 320px the placeholder shortens visually to "Enter your" inside the input;
+the Email address accessible name remains. No increase to the existing 38px
+touch-target height is claimed, and keyboard/typing/native-validation behaviour
+has not been freshly certified on an actual phone.
+
+Six final actual Safari article PNGs and their metrics are preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/newsletter-sizing-20261130/`.
+Independent read-only reviewer **Hegel** returned bounded source/test and saved
+narrow-width visual **PASS**, finding no blocking regression. The reviewer made
+no edits and ran no tests/builds or browser actions. No other agent was used.
+
+**Remaining visual gate: HOLD.** Final homepage-variant and desktop Safari
+controls were not completed after unrelated clipboard text unexpectedly
+appeared in browser navigation. Browser control was paused and the owner asked
+to confirm exclusive access. A preliminary homepage measurement selected a
+hidden duplicate form and returned zero dimensions; it is invalid evidence,
+preserved separately and excluded from acceptance. Earlier preview setup failed
+to redirect Axios until the test-only XHR handoff was added; it was not a source
+or production defect. Native screenshot-command saving was unavailable; the six
+final PNGs are actual CUA Safari captures saved directly, not mock-ups.
+Mirroring was directly observed locked: physical-iPhone acceptance remains
+**UNKNOWN / not run**. Responsive Mac Safari is not physical-device acceptance.
+Desktop source/CSS preservation and both variants' class/behaviour tests are not
+represented as completed desktop/homepage browser acceptance.
+
+Final local scope is JobsWidget.jsx, new JobsWidget.test.jsx and this append-only
+documentation (including the preserved pre-existing release/closure records).
+Staging remains empty. No commit, push, deployment, subscriber mutation, new
+tracking, dependency, infrastructure or operational activation occurred. Original
+unfinished work and both suspended scheduler worktrees were not accessed or
+modified. Image-layout development, subscriber cleanup and scheduler development
+remain closed. Production scheduling remains recorded operationally **ACTIVE**;
+QA-OPS-001 remains **HIGH OPEN**. Preserve the unresolved 22 November batch-3
+qualification and unproven historical RSS/OOM causation.
+
+Single next action: complete the remaining identical-content homepage/mobile and
+desktop Safari control views when safe browser access is confirmed, without
+changing implementation or repeating accepted tests/build. Commit and release
+still require separate owner approval.
