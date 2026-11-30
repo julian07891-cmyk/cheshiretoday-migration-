@@ -59,8 +59,9 @@ export default function TopStoriesGrid({ stories = [] }) {
           >
             <ArticleCardImage
               frameClassName="aspect-[4/3] w-28 max-w-full shrink-0 self-start overflow-hidden rounded-lg bg-slate-100 dark:bg-gray-800 lg:max-w-none lg:shrink lg:self-auto"
-              landscapeFrameClassName="relative self-stretch lg:self-auto"
+              landscapeFrameClassName="relative min-h-min self-stretch lg:min-h-0 lg:self-auto"
               landscapeImageClassName="absolute inset-0 lg:static"
+              landscapeMinimumClassName="block lg:hidden"
               renderImage={Boolean(story.image)}
               src={story.image}
               imageDimensions={story.image_dimensions}

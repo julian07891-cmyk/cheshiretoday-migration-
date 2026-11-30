@@ -84,3 +84,79 @@ test('landscape crop trial follows native loading and cannot survive a replaceme
     expect(img.className).not.toContain('trial-landscape-image');
   } finally { act(() => root.unmount()); }
 });
+
+test.each([[1200, 675], [2560, 1390], [240, 134], [600, 500]])(
+  'opted-in landscape reserves its own ratio without fixing or measuring frame height: %s x %s', (width, height) => {
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement('div');
+    const root = createRoot(host);
+    try {
+      act(() => root.render(<ArticleCardImage src="/landscape.jpg" alt="Local photograph"
+        imageDimensions={{ url: '/landscape.jpg', width, height }}
+        landscapeFrameClassName="lg:self-stretch" landscapeImageClassName="lg:absolute lg:!h-full"
+        landscapeMinimumClassName="hidden max-sm:block lg:block" />));
+      const reserve = host.querySelector('span[aria-hidden="true"]');
+      expect(reserve.style.aspectRatio).toBe(`${width} / ${height}`);
+      expect(reserve.className).toBe('w-full hidden max-sm:block lg:block');
+      expect(reserve.style.height).toBe('');
+      expect(reserve.style.position).toBe('');
+      expect(host.firstChild.style.height).toBe('');
+      expect(host.firstChild.className).toContain('lg:self-stretch');
+      expect(host.querySelector('img').className).toContain('lg:absolute lg:!h-full');
+      expect(host.querySelector('img').alt).toBe('Local photograph');
+    } finally { act(() => root.unmount()); }
+  }
+);
+
+test.each([[640, 800], [800, 800], [undefined, undefined]])(
+  'natural minimum does not alter portrait, square or unknown presentation: %s x %s', (width, height) => {
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement('div');
+    const root = createRoot(host);
+    try {
+      act(() => root.render(<ArticleCardImage src="/image.jpg"
+        imageDimensions={width ? { url: '/image.jpg', width, height } : undefined}
+        landscapeMinimumClassName="block" />));
+      expect(host.querySelector('span')).toBeNull();
+      if (height > width) expect(host.firstChild.style.aspectRatio).toBe('640 / 800');
+    } finally { act(() => root.unmount()); }
+  }
+);
+
+test('natural minimum is absent for default consumers and non-rendered images', () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  const props = { src: '/image.jpg', imageDimensions: { url: '/image.jpg', width: 1200, height: 675 } };
+  try {
+    act(() => root.render(<ArticleCardImage {...props} />));
+    expect(host.querySelector('span')).toBeNull();
+    act(() => root.render(<ArticleCardImage {...props} renderImage={false} landscapeMinimumClassName="block" />));
+    expect(host.firstChild.children).toHaveLength(0);
+  } finally { act(() => root.unmount()); }
+});
+
+test('natural minimum uses current native dimensions and rejects mismatched metadata and stale loads', () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  const render = src => act(() => root.render(<ArticleCardImage src={src}
+    imageDimensions={{ url: '/different.jpg', width: 1200, height: 675 }} landscapeMinimumClassName="block" />));
+  try {
+    render('/first.jpg');
+    expect(host.querySelector('span')).toBeNull();
+    const oldImage = host.querySelector('img');
+    Object.defineProperties(oldImage, { naturalWidth: { value: 1200 }, naturalHeight: { value: 675 } });
+    act(() => oldImage.dispatchEvent(new Event('load')));
+    expect(host.querySelector('span').style.aspectRatio).toBe('1200 / 675');
+    render('/replacement.jpg');
+    act(() => oldImage.dispatchEvent(new Event('load')));
+    expect(host.querySelector('span')).toBeNull();
+    const image = host.querySelector('img');
+    Object.defineProperties(image, { naturalWidth: { value: 240 }, naturalHeight: { value: 134 } });
+    act(() => image.dispatchEvent(new Event('load')));
+    expect(host.querySelector('span').style.aspectRatio).toBe('240 / 134');
+    act(() => image.dispatchEvent(new Event('error')));
+    expect(host.querySelector('span')).toBeNull();
+  } finally { act(() => root.unmount()); }
+});

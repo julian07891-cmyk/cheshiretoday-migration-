@@ -81,6 +81,7 @@ const formatDate = (dateString) => {
               nonPortraitFrameClassName={desktopCompact ? 'lg:w-40 lg:max-w-[42%]' : ''}
               landscapeFrameClassName={`${mobileCompact ? 'max-sm:!h-auto max-sm:aspect-[44/45] max-sm:self-stretch' : ''} ${desktopCompact ? 'lg:self-stretch' : ''}`}
               landscapeImageClassName={`${mobileCompact ? 'max-sm:absolute max-sm:inset-0 max-sm:!h-full' : ''} ${desktopCompact ? 'lg:absolute lg:inset-0 lg:!h-full' : ''}`}
+              landscapeMinimumClassName={mobileCompact || desktopCompact ? `hidden ${mobileCompact ? 'max-sm:block' : ''} ${desktopCompact ? 'lg:block' : ''}` : ''}
               src={imageError ? fallbackImage : getOptimizedImageUrl(article.image, 640)}
               imageDimensions={article.image_dimensions}
               alt={article.title}

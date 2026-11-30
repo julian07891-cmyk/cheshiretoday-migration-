@@ -5,7 +5,8 @@ import { getArticleImageDimensions } from '../utils/articleImageDimensions';
 export default function ArticleCardImage({
   src, imageDimensions, frameClassName = '', children, renderImage = true,
   className = '', coverClassName = '', portraitFrameClassName = '', nonPortraitFrameClassName = '',
-  landscapeFrameClassName = '', landscapeImageClassName = '', onLoad, onError, ...props
+  landscapeFrameClassName = '', landscapeImageClassName = '', landscapeMinimumClassName = '',
+  onLoad, onError, ...props
 }) {
   const imageRef = React.useRef(null);
   const currentSource = React.useRef(src);
@@ -40,6 +41,12 @@ export default function ArticleCardImage({
 
   return <div className={`${frameClassName}${orientationClassName ? ` ${orientationClassName}` : ''}${landscape && landscapeFrameClassName ? ` ${landscapeFrameClassName}` : ''}`} style={portraitStyle}>
     {children}
+    {renderImage && landscape && landscapeMinimumClassName ? <span
+      aria-hidden="true"
+      className={`w-full ${landscapeMinimumClassName}`}
+      // Reserve the natural height in flow; the existing frame may still stretch taller.
+      style={{ aspectRatio: `${dimensions.width} / ${dimensions.height}` }}
+    /> : null}
     {renderImage ? <img
       {...props}
       key={src}

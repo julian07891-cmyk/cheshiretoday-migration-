@@ -4096,3 +4096,216 @@ owner's pause restriction, the unresolved 22 November batch-3 qualification and
 unproven historical RSS/OOM causation. Scheduler development and subscriber
 cleanup remain closed. Single next action: obtain explicit authorisation for
 one bounded local commit containing only the twelve listed paths.
+
+## 30 November 2026 — editorial-card release Live; visual acceptance HOLD
+
+Following separate owner authorisation, the exact twelve-file candidate was
+committed as `92942bd6cfc213c31c7f8f00314a6fbb769a224a`, with sole parent
+`fbef7485b629000d859554bdf974e0ff31ed893d`. All twelve approved committed and
+working-file hashes matched the owner-approved manifest before release; the
+release worktree and staging were clean. Original unfinished-work identities,
+protected metadata and existing regression/build/visual records were preserved.
+No accepted tests or builds were repeated.
+
+Fresh GitHub checks confirmed `full-scrape-prod` still matched the expected
+parent. Render showed that exact parent Live, Auto-Deploy On Commit, Standard
+compute and one configured instance, with no newer/conflicting deployment.
+At 10:58:21 UTC, the existing authenticated active-operation report was known/ok
+and all eight counters were zero; the matching process/instance identified the
+single Uvicorn server. A broad process-string count initially returned two rows;
+sanitised structural readback resolved them as PID 1 bash launcher and its PID 61
+Uvicorn child, not two application workers. The next scheduled job was noon UTC.
+This is point-in-time process-local evidence, not an all-instance lock or a
+guarantee against work starting later.
+
+One normal fast-forward push advanced GitHub to the exact approved `92942bd`.
+Existing Render Auto-Deploy created `dep-dc6ldv5bedkc73fu8qpg`, triggered at
+10:59:08 UTC. Render subsequently confirmed **Deploy succeeded / Live**, exact
+source `92942bd6cfc213c31c7f8f00314a6fbb769a224a`, duration 2m43s. No manual
+deployment, restart, rollback or production configuration change was performed.
+
+Actual live Mac Safari inspection at a 1440x900 responsive viewport observed
+the accepted paired secondary arrangement in Latest, Business and homepage More
+Stories. The energy-bills image/metadata alignment, complete Delamere portrait,
+readable observed headlines, existing advertising CTA/house guides and dark/light
+themes were captured. Original screenshot files are saved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/desktop-hybrid-20261129/`
+with prefix `live-92942bd-`. These are live-site Safari captures, not local fixture
+screenshots or generated mock-ups.
+
+**New live visual qualification: HOLD.** In homepage More Stories, the landscape
+photograph for “Petition launched to reinstate Nantwich responder’s blue lights”
+clips the tops of the two men's heads in its short full-row thumbnail. Direct
+Safari comparison with the existing original source photograph confirms those
+heads are present in the original; this is rendered thumbnail cropping, not a
+pre-cropped source. Evidence is retained in
+`live-92942bd-1440-home-more-light.jpg` and
+`live-92942bd-nantwich-original.jpg`. This case was not represented as covered by
+the earlier owner approval of the marked landscape examples. No correction,
+redesign or automatic rollback has been attempted. Stop further acceptance and
+seek an explicit owner decision on this evidenced crop before proceeding.
+
+Mirroring was locked; the owner explicitly substituted Safari for this release
+inspection. Physical-iPhone acceptance therefore remains **UNKNOWN / not run**.
+The 390px live Safari view was opened, but complete mobile Top Stories/Latest,
+article-hero and article More Stories acceptance was not completed before the
+new desktop qualification stopped the visual gate. Do not infer those results
+from the accepted offline candidate, earlier live release or partial views.
+Checkout/enquiry/payment actions and advertising clicks were not exercised.
+
+At 11:09:45 UTC, public `/health` returned HTTP 200 and healthy. At 11:09:46 UTC,
+`/api/scheduler-status` returned HTTP 200, `scheduler_running=true`, eight jobs,
+next article generation noon UTC and next Daily Brief 1 December at 07:30 UTC.
+Production scheduling remains operationally **ACTIVE**, despite the recorded
+owner pause restriction; it was not enabled, disabled or otherwise changed here.
+QA-OPS-001 remains **HIGH OPEN**. Preserve the unresolved 22 November batch-3
+qualification and unproven historical RSS/OOM causation. Neither suspended
+scheduler worktree was accessed; scheduler development/subscriber cleanup remain
+closed. Production is now the verified Live `92942bd`, but overall visual
+acceptance is HOLD. This append is documentation only, uncommitted and unpushed.
+Single next action: owner review of the saved Nantwich crop evidence and an
+explicit decision on whether to authorise a bounded correction; no further
+implementation or release operation is implied.
+
+## 30 November 2026 — conditional landscape minimum: bounded local visual trial
+
+After the accepted targeted historical review, the owner authorised a limited
+height trade-off for unusually shallow compact landscape frames. This is not
+authorisation to restore native-height sizing everywhere, change arrangements,
+or release a correction. Fresh GitHub and detached release HEAD both matched
+`92942bd6cfc213c31c7f8f00314a6fbb769a224a`. The only pre-existing release-worktree
+change was the preceding 70-line documentation append. Its full 276458-byte
+prefix, SHA-256 `9793945b002e405badf686bede30cdd6c55a913f4fc75bcd8aa9fea3512ddafa`,
+is preserved byte-for-byte by this append. Staging remained empty.
+
+The trial changes three runtime files only: ArticleCardImage.jsx adds an opt-in,
+aria-hidden natural-ratio flow reserve for known landscape images;
+CompactArticleCard.jsx opts in at the existing compact mobile/desktop ranges;
+homepage/TopStoriesGrid.jsx opts in below lg, retaining its existing frame floor
+and using min-content minimum sizing with an explicit desktop reset. The reserve
+uses existing exact-URL-validated or loaded native dimensions. It does not
+measure widths or infer dimensions. Existing taller frames continue stretching
+to their text; only shorter frames gain the source-ratio minimum. Portrait,
+square, unknown-orientation and non-opted-in consumers receive no new reserve.
+No individual image exceptions, focal points, fixed-height caps, side panels,
+full-width conversion or new dependencies were introduced.
+
+Tests were appended to ArticleCardImage.test.jsx and
+homepage/TopStoriesGrid.reflow.test.jsx; all previous bytes/assertions in those
+files remain intact. Final focused verification was:
+`env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/ArticleCardImage.test.jsx src/components/CompactArticleCard.desktop.test.jsx src/components/CompactArticleCard.mobile.test.jsx src/components/homepage/TopStoriesGrid.reflow.test.jsx`
+Result: **32 passed, four suites, zero failures**. An earlier 30-pass run is
+superseded, not additive. Production frontend build passed with
+`BUILD_PATH=/private/tmp/ct-desktop-hybrid-20261129/natural-minimum-trial-build`
+and `REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk`; assets are
+`main.83f41cc2.js` / `main.81ea5e38.css`. All three runtime source-map contents
+match the reviewed working sources exactly. Existing fs.F_OK/Browserslist
+notices remain; no dependency update was performed.
+
+Actual Mac Safari comparisons used the same preserved published article records
+and original photographs, at 1440px desktop and 390px mobile CSS widths. They
+are local isolated-build captures, not live production or physical-iPhone/iOS
+Safari acceptance. Sixteen full captures, eight actual-pixel comparison sheets,
+raw measurements and the integrity manifest are preserved in the existing
+`CheshireToday-Visual-Reviews/desktop-hybrid-20261129` folder with
+`natural-minimum-` prefixes and index `natural-minimum-trial.html`.
+
+Observed desktop frame changes: Nantwich responder 160x64.09375 to 160x86.875;
+article More Stories Norse 160x64.09375 to 160x89.328125. Both Nantwich men's
+complete heads and the aircraft are visible in those trial views. The paired
+energy-bills frame remains 159.171875x111.28125, rather than reverting to the
+earlier short native-height image/footer gap. Delamere remains 112x140 on
+desktop and 88x110 in mobile Business, with all four people head-to-foot.
+Mobile Latest Post Office, Sandbach and Poundland retain 88x100.5 frames and
+their accepted alignment; observed Top Stories remains unchanged. Mobile
+article More Stories Norse remains 356x222.5. Observed reports show no horizontal
+overflow. Original paired arrangements, thumbnail widths, feature/hero/related
+consumers and advertising insertion code are unchanged. Paid campaigns,
+checkout and advertisement measurement were not exercised by inert fixtures.
+
+**Important remaining limitation:** mobile homepage More Stories Nantwich stays
+88x100.5 and still crops out the leftmost man horizontally, in both baseline and
+trial. A minimum-height rule cannot guarantee complete subjects when an existing
+taller cover frame crops the sides. No broader solution is claimed or attempted.
+The affected desktop rows are about 23/25px taller, with more short-headline to
+bottom-metadata space. Legacy images without verified dimensions can establish
+the minimum only after native loading. Offscreen lazy images in raw reports may
+be unloaded; zero natural dimensions are not proof of missing source metadata.
+
+Independent read-only reviewer **Bohr** found the initial Top Stories min-content
+edge case; it was corrected before final verification. Final source and supplied
+desktop/mobile-width screenshot review returned bounded **PASS**, with no new
+alignment regression, but explicitly not universal photograph-preservation
+approval. The reviewer ran no tests/builds and accessed neither production nor
+scheduler worktrees. Earlier native-height, full-width and crop-position
+experiments remain preserved; none is restored wholesale.
+
+Trial verification is complete; **release/visual acceptance remains HOLD for
+owner approval**, including the explicit mobile subject-crop limitation. No
+commit, push, deployment, article/data change or scheduler operation occurred.
+Production remains the previously verified Live `92942bd`; production scheduling
+is operationally **ACTIVE**, not paused by this task. QA-OPS-001 remains **HIGH
+OPEN**. Preserve the unresolved 22 November batch-3 qualification and unproven
+RSS/OOM causation. Suspended scheduler worktrees and original unfinished work
+were not accessed. Single next action: owner visual decision on the saved
+conditional-minimum comparison and its mobile limitation; no further change is
+authorised by this checkpoint.
+
+## 30 November 2026 — owner accepts conditional-minimum candidate for commit consideration
+
+The owner accepts the exact preceding local conditional natural-height minimum
+candidate, its reported Safari comparisons and Bohr's bounded independent
+verification. Binding accepted trade-off: unusually shallow landscape frames
+may grow to preserve important photographic content; previously accepted taller
+crops remain unchanged; complete portrait photographs remain protected; existing
+horizontal thumbnail cropping remains a documented limitation. In particular,
+the narrow mobile Nantwich crop still excludes the leftmost man. Do not attempt
+to resolve horizontal cropping through another layout redesign or individual
+photograph exceptions. This acceptance does not claim universal subject
+preservation or physical-iPhone/iOS Safari verification.
+
+Pre-append HEAD remains detached at
+`92942bd6cfc213c31c7f8f00314a6fbb769a224a`, parent
+`fbef7485b629000d859554bdf974e0ff31ed893d`. All six changed files matched the
+preserved trial manifest; implementation and test files remain byte-identical
+to the accepted trial. The full pre-append documentation was 282319 bytes,
+SHA-256 `8dc65dd6d3401740f3f12173658c6a39a0d4451c48c6d8e6791e9b8653bca34b`;
+this entire prefix is preserved byte-for-byte. Earlier documentation, including
+the production-release HOLD and historical trial HOLD, is retained as history;
+this dated acceptance advances local commit consideration only.
+
+Verification reused, not rerun: 32 passed in four focused suites, zero failures,
+and the successful production frontend build with `main.83f41cc2.js` /
+`main.81ea5e38.css`. All three runtime source-map contents still match the working
+files. Historical bytes/assertions in both changed test files remain intact.
+Sixteen original Safari captures, eight actual-pixel comparison sheets and eight
+measurement files matched their preserved SHA-256 manifest: 32 evidence files,
+zero mismatches. Existing screenshot, build and regression records are unchanged.
+No new independent review, tests, build or browser inspection is claimed here.
+
+The bounded six-file commit-consideration scope is:
+`docs/PROJECT_STATE.md`,
+`frontend/src/components/ArticleCardImage.jsx`,
+`frontend/src/components/ArticleCardImage.test.jsx`,
+`frontend/src/components/CompactArticleCard.jsx`,
+`frontend/src/components/homepage/TopStoriesGrid.jsx`, and
+`frontend/src/components/homepage/TopStoriesGrid.reflow.test.jsx`.
+Only this documentation acceptance append changes during readiness preparation.
+Final hashes and evidence references are recorded separately in the existing
+durable visual-review folder as
+`owner-approved-natural-minimum-commit-manifest-20261130.json`; the original trial
+manifest remains untouched. Whitespace/scope checks must remain clean and staging
+empty. No implementation, design, dependency or image-management change occurs.
+
+**Local commit-consideration readiness: PASS**, limited to the exact accepted
+six-file snapshot and this append-only acceptance record. No commit, push or
+deployment is authorised or performed. A subsequent commit requires separate
+owner authorisation; any release requires its own operational preflight and
+approval. Production remains unchanged by this task at the previously verified
+Live `92942bd`. Production scheduling remains operationally **ACTIVE**, despite
+the recorded owner pause restriction; no scheduler configuration is changed.
+QA-OPS-001 remains **HIGH OPEN**. Preserve the unresolved 22 November batch-3
+qualification and unproven historical RSS/OOM causation. Original unfinished
+work, suspended scheduler worktrees and closed subscriber cleanup remain outside
+scope and were not accessed. Single next action: separately authorise the bounded
+six-file local commit; no further implementation or redesign is proposed.

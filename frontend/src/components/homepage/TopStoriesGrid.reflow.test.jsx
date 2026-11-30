@@ -39,3 +39,22 @@ test.each(['', '/fixture.jpg'])('Top Stories keeps its four ordered links with i
     });
   } finally { act(() => root.unmount()); }
 });
+
+test('landscape natural minimum retains the existing mobile ratio floor and is disabled on desktop', () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  const root = createRoot(host);
+  try {
+    act(() => root.render(<MemoryRouter><TopStoriesGrid stories={[{
+      id: 'landscape', title: 'Local report', image: '/landscape.jpg',
+      image_dimensions: { url: '/landscape.jpg', width: 600, height: 500 },
+    }]} /></MemoryRouter>));
+    const frame = host.querySelector('img').parentElement;
+    expect(frame.className).toContain('aspect-[4/3]');
+    expect(frame.classList.contains('min-h-min')).toBe(true);
+    expect(frame.className).toContain('lg:min-h-0');
+    expect(frame.className).toContain('self-stretch');
+    expect(frame.querySelector('span[aria-hidden="true"]').style.aspectRatio).toBe('600 / 500');
+    expect(frame.querySelector('span[aria-hidden="true"]').className).toBe('w-full block lg:hidden');
+  } finally { act(() => root.unmount()); }
+});
