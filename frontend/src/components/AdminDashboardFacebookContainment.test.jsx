@@ -83,15 +83,16 @@ describe('Admin Facebook containment', () => {
     await act(async () => target.click());
   };
 
-  test('Facebook tab is a read-only handoff to article Social Publishing', async () => {
+  test('Editorial consolidates the Facebook signpost while preserving article Social Publishing', async () => {
     await act(async () => root.render(<AdminDashboard onBack={jest.fn()} />));
 
-    const fetchCallCountBeforeOpeningFacebook = global.fetch.mock.calls.length;
-    await clickTestId('tab-facebook');
-    expect(global.fetch).toHaveBeenCalledTimes(fetchCallCountBeforeOpeningFacebook);
+    const fetchCallCountBeforeOpeningEditorial = global.fetch.mock.calls.length;
+    expect(container.querySelector('[data-testid="tab-facebook"]')).toBeNull();
+    await clickTestId('tab-articles');
+    expect(global.fetch).toHaveBeenCalledTimes(fetchCallCountBeforeOpeningEditorial);
 
-    expect(container.querySelector('[data-testid="facebook-social-publishing-handoff"]')).not.toBeNull();
-    expect(container.textContent).toContain('Prepare Facebook graphics and publishing copy through Social Publishing in the Articles tab.');
+    expect(container.querySelector('[data-testid="editorial-social-publishing-guidance"]')).not.toBeNull();
+    expect(container.textContent).toContain('Use Social Publishing on an article to prepare Facebook graphics and publishing copy.');
     expect(container.textContent).toContain('does not publish or schedule Facebook posts automatically');
     expect(container.textContent).not.toContain('AI-prioritized');
 
@@ -106,7 +107,6 @@ describe('Admin Facebook containment', () => {
       expect.anything()
     );
 
-    await clickTestId('open-articles-social-publishing');
     expect(container.textContent).toContain('Manage your news articles');
 
     await clickTestId('social-publishing-64b7f9d4aabbccddeeff0011');

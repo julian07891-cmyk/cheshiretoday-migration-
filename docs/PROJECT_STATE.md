@@ -5199,3 +5199,263 @@ HIGH OPEN, the unresolved 22 November batch-3 qualification, 40/40/20 and every
 accepted public-card alignment/image/advertising safeguard. Physical-iPhone
 acceptance remains outstanding. Smallest next action: owner review of the saved
 desktop/mobile comparisons; no further redesign or release action is implied.
+
+## 1 December 2026 — Admin Stage 1 owner acceptance, local commit and production release
+
+The owner visually approved the exact Stage 1 candidate, superseding the pending
+visual-approval status in the preceding historical record. Separately authorised
+local commit `6d59d1de96aa11c8f72255b3c609e9cbb9af0e1b`, sole parent
+`21562d3e5b30f6c0f8579487e9b14939781043b5`, contains exactly AdminDashboard.jsx,
+AdminDashboardPresentation.test.jsx and this documentation. Its subject is
+"Simplify Admin overview and organise advanced operational controls". All approved
+blob/working-file hashes matched the owner-approved manifest; the worktree and
+staging were clean after that local commit. Existing test/build/review/visual
+evidence was reused, not rerun. The owner then separately authorised this release.
+
+Fresh pre-release GitHub full-scrape-prod matched 21562d3; the approved candidate
+was exactly one commit ahead. All three approved hashes remained unchanged and
+staging/worktree were clean. Authenticated Render inspection confirmed the exact
+parent Live on dep-dc7a4fnb9u1s73880bcg, Auto-Deploy On Commit, one configured
+Standard instance, the existing single-Uvicorn command, and no conflicting deploy.
+
+The existing authenticated read-only active-operations report at
+2026-12-01T12:57:30.092281+00:00 returned HTTP 200, known/ok, active_operations_v1,
+and zero for all eight tracked activity kinds: article generation, article import,
+article maintenance, Daily Brief, Weekly Roundup, manual newsletters, Admin AI and
+provider evidence. This is point-in-time process-local evidence with
+all_instances_covered=false, NOT a distributed exclusion lock or assurance that
+later work cannot start. Scheduler evidence then showed running=true and eight
+jobs, with no imminent newsletter/article job in the deployment window.
+
+Final Git safety gate passed at 2026-12-01T12:58:43.735Z. One normal fast-forward
+push advanced full-scrape-prod from 21562d3 to the exact approved 6d59d1d commit.
+Independent GitHub readback matched immediately after push and after acceptance.
+Render Auto-Deploy `dep-dc7c91tg1s2s73beqiog`, triggered at
+2026-12-01 12:58:47 GMT+0, completed successfully in 2m 36s. Authenticated detail
+explicitly displayed Deploy succeeded|Live and full commit
+`6d59d1de96aa11c8f72255b3c609e9cbb9af0e1b`. The final refreshed queue retained
+that revision Live with no conflicting build/deployment observed. No force-push,
+manual/duplicate deployment, restart, rollback or configuration change occurred.
+
+Qualified actual live Safari acceptance:
+
+* Authenticated production /admin displayed navigation before statistics, all
+  four routine shortcuts and Advanced Tools closed by default.
+* Expanding only the disclosure exposed all eight original operational actions;
+  none was activated. Existing Articles workspace opened from the new shortcut.
+* Newsletter shortcut selected the existing Newsletter workspace. Verification
+  was restricted to its non-sensitive navigation element (selected=true) and the
+  hidden routine shortcut. No subscriber row was emitted or saved. A proposed
+  full screenshot persistence and whole-page text check were blocked by safety
+  review, then replaced by the narrow navigation-only check. The in-memory image
+  was not emitted or written; the whole-page command did not execute. No attempt
+  was made to bypass the safety restriction.
+* Analytics shortcut loaded the existing first-party summary. Direct Manual
+  Review opened and focused the existing queue after loading, retaining the
+  existing bounded first page and Load 100 more control. No article/review action
+  was activated and no duplicate workspace was introduced.
+* Actual Mac Safari responsive views at 1440x900, 390x900 and 320x900 retained
+  readable routine shortcuts, existing horizontal tab navigation and collapsed
+  Advanced Tools. Pre-existing cramped narrow statistic/icon spacing remains a
+  qualification, not a new Stage 1 repair. Physical-iPhone acceptance remains
+  DEFERRED: Mirroring was checked and required local Touch ID/Mac authentication.
+* The public homepage and the University of Chester sensory-classroom-seating
+  article were inspected after release. Header, hierarchy, images, related
+  stories, signup and commercial presentation showed no observed regression.
+  These are representative observations, not an exhaustive new public-site audit.
+  The release changes no public-page component, backend route or editorial policy.
+
+Post-release /health at 13:12:25.483Z returned HTTP 200/healthy. The unauthenticated
+active-operations request returned HTTP 401 at 13:12:25.924Z, while the authenticated
+Safari session remained valid. No authentication or Admin noindex ownership was
+changed. Public /api/scheduler-status at 13:12:25.696Z returned HTTP 200,
+scheduler_running=true and eight registered jobs: production scheduling remains
+operationally ACTIVE, not paused. Next article run: 1 December 18:00 UTC; next
+Daily Brief: 2 December 07:30 UTC; four Sunday batches: 6 December 09:00–12:00 UTC.
+No scheduler setting or business callback was invoked by this acceptance.
+
+Fourteen actual non-private screenshots were preserved byte-identically under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-stage1-20261201/live-release-20261201`.
+Open index.html for the saved gallery. release-evidence.json SHA-256:
+`38ad859217c3d31372e551aedd10afcec638b0a06f11902b1cdec6d8232fbd3e`.
+No subscriber/customer details or credential values are in the saved evidence.
+The 34 passing tests, successful production build, owner visual approval and Nash/
+Helmholtz independent reviews remain accepted; no new test/build or independent
+live-agent review is claimed. The primary agent performed this release.
+
+Release and bounded Safari acceptance verdict: PASS with physical-iPhone deferred
+and the qualifications above. No Stage 2, unrelated implementation, content edit,
+subscriber operation, send, import or maintenance action was performed. Preserve
+40/40/20, all accepted public card/image/advertising standards, QA-OPS-001 HIGH OPEN,
+the unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
+causation. Original b25bc92 unfinished work and protected metadata were preserved;
+suspended scheduler worktrees were not accessed.
+
+This local append preserves the entire preceding 346044-byte documentation,
+SHA-256 `51f68635ab61e66953f5014064318d5d01fbdc1245dab9227968bc2985ed2514`.
+It is uncommitted release documentation only, not a further push or deployment.
+Stop after the release report; no Stage 2 or additional operational action follows.
+
+## 1 December 2026 — Admin Stage 2 grouped navigation, bounded offline candidate
+
+The owner separately authorised Stage 2 after accepting Stage 1 Live. This record
+supersedes only the preceding instruction not to begin Stage 2; it does not grant
+commit, push, deployment or Stage 3 authority. Release worktree remains detached
+at `6d59d1de96aa11c8f72255b3c609e9cbb9af0e1b`, parent
+`21562d3e5b30f6c0f8579487e9b14939781043b5`. Last verified production is the same
+Stage 1 commit. No fresh production operation or deployment was performed here.
+Before editing, staging was empty and the sole existing change was the complete
+96-line Stage 1 release append in this file. Its entire 352657-byte documentation,
+SHA-256 `700b6a762adbd4c72e581dd29a739d1fbcb3548c2985007e78b37fbb54f1bf8f`,
+is retained byte-identically as the prefix of this append.
+
+Targeted history reused the completed Admin inventory, rather than repeating the
+audit. Actual `8cda9b478748c9865e7e72f524f6490b0d980bd1` changes retained flat
+navigation while improving wording/wrapping. The August Safari/editor changes
+`2d7ed9f`, `6328cf3`, `a6bfb78` and physical-device checkpoint `cf0ae79` did not
+implement these six groups. `50ede47`, `761a7c2` and `f43c4ef` concern publication
+intent/responsive review controls, not a failed grouped-navigation prototype.
+Engineering history/roadmap in `a6e0f98fc88e2ace7d62729b098602851f62a93e` and
+the recovered 26 November consolidated master classify broader navigation as
+DEFERRED, not rejected. No equivalent six-area implementation/reversion was found
+in the available evidence; absent external/unrecorded history is not invented.
+
+Runtime scope is only `frontend/src/components/AdminDashboard.jsx`:
+
+* Six management areas use the existing activeTab authority: Overview, Editorial,
+  Newsletter, Commercial, Analytics and Advanced Tools. Responsive navigation
+  wraps into two columns on narrow screens, three from sm and six from xl, with
+  clear current-area and current-workspace indicators. No second navigation-state
+  authority, dependency or route infrastructure was introduced.
+* Overview retains all four Stage 1 routine shortcuts, statistics and category
+  counts. Statistics no longer precede the other management workspaces.
+* Editorial contains Published articles, the original Add Article control,
+  Manual Review and Archive. Manual Review/Archive reuse the existing loader,
+  handoff/focus safeguards and shared workspace with explicit presentation keys;
+  they are not duplicated or conflated. Add Article remains available throughout
+  Editorial. The redundant Facebook signpost/tab is consolidated into Editorial
+  guidance. The existing mongo_id-gated article Social Publishing launcher and
+  shared preparation dialog remain intact; no automatic social publication.
+* Newsletter contains existing Subscribers, Email analytics, and Campaigns and
+  tests. Existing test-send, manual campaign and Breaking Alert controls remain
+  unchanged. Email analytics retains its existing explicit Refresh request.
+  Three existing legacy broadcast cards move intact to Advanced legacy tools.
+* Commercial provides access to existing advertising enquiries/placements,
+  affiliate products and jobs. Its landing is presentation-only. Advertising
+  retains its two existing reads, affiliates its conditional existing read, jobs
+  the existing preloaded data. Payment/approval logic and customer records do not
+  change. Analytics retains Today, This week and This month with its existing
+  summary effect/requests.
+* Advanced Tools contains the original collapsed operational disclosure, News
+  Import/RSS and legacy email operations. Seven operational Quick Actions remain
+  in that disclosure; the original eighth, Add Article, is under Editorial.
+  Every original handler, confirmation, disabled/loading guard and operational
+  endpoint is preserved. Existing Bulk Archive controls remain in their shared
+  review/archive workspace; this is not a claim to hide every mutation globally.
+
+Context navigation wrappers remain mounted but use native hidden with no
+display-overriding flex/grid class on the hidden element; layout classes are on
+their children. Legacy component tests can programmatically click those hidden
+controls, so those tests alone are not browser reachability evidence. The added
+group-navigation controls traverse the actual parent areas and assert visibility,
+selection, loader behaviour and GET-only navigation. No eager loader was added.
+The pre-existing article search/page effect may still make its legitimate read;
+"navigation creates no additional requests" does not mean every workspace reads
+zero data. Existing acquisition data is present in the analytics backend payload,
+but no dedicated acquisition-report UI exists in this Admin baseline. This task
+does not invent such a report or add a request to obtain it.
+
+Exact six-file local scope, including the pre-existing documentation append:
+
+* frontend/src/components/AdminDashboard.jsx
+* frontend/src/components/AdminDashboardPresentation.test.jsx
+* frontend/src/components/AdminDashboardFacebookContainment.test.jsx
+* frontend/src/services/adminDashboardPolish.test.js
+* frontend/src/services/adminSubscriberLifecycle.test.js
+* docs/PROJECT_STATE.md
+
+Existing substantive assertions were retained. Obsolete flat-tab/source-copy
+expectations were updated, the subscriber source-slice terminator now uses the
+stable Digest section marker with explicit valid-bound checks, and focused
+navigation assertions were added. The article-row, backend, public-page, SEO,
+advertising, image and subscriber implementations were not changed.
+
+Direct verification, two bounded invocations from the release worktree:
+
+1. `env CI=true npm --prefix frontend test -- --watchAll=false --runInBand
+   --runTestsByPath src/components/AdminDashboardPresentation.test.jsx
+   src/components/AdminDashboardFacebookContainment.test.jsx
+   src/services/adminDashboardPolish.test.js
+   src/services/adminSubscriberLifecycle.test.js` — 34 passed, four suites,
+   zero failures (2.651s). This selection is not the earlier Stage 1 selection.
+2. The same command with these nine paths — 55 passed, nine suites, zero failures
+   (5.643s): AdminDashboardManualReviewPagination.test.jsx,
+   AdminDashboardManualReviewIntent.test.jsx, AdminDashboardManualReviewDate.test.jsx,
+   AdminDashboardManualReviewResponsive.test.jsx, AdminDashboardAIReviewRefresh.test.jsx,
+   AdminDashboardSubscriberRefresh.red.test.jsx, AdminDashboardAnalytics.test.jsx,
+   AdminDashboardMobileSafari.test.jsx, AdminDashboardArticlesResponsive.test.jsx
+   (all under frontend/src/components; test arguments relative to frontend).
+   The analytics 503 negative-control console message is expected fixture output,
+   not an observed production failure. No operational callback was invoked.
+
+Total: 89 unique tests, 13 suites, zero failures. Production frontend build:
+`env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk
+BUILD_PATH=/private/tmp/ct-admin-stage2-20261201/build npm --prefix frontend run build`
+compiled successfully, exit 0. Existing Node fs.F_OK deprecation and stale
+Browserslist notice remain; nothing was installed to silence them. Output includes
+main.10c1abc0.js, Admin 744.3a2f630b.chunk.js and main.326076a6.css. Source-map
+content exactly matches the reviewed Admin source. Against the saved Stage 1
+build, the only changed mapped sources are AdminDashboard.jsx and Webpack's
+generated JavaScript chunk-filename runtime; public application sources are intact.
+
+Selective independent agents actually used:
+
+* Helmholtz: read-only historical reconciliation and, separately, direct inspection
+  of ten actual saved Safari PNGs. Historical review found deferral, not an earlier
+  equivalent failure. Visual verdict PASS: clear six-area selection, readable
+  320px wrapping, retained controls and contained review/commercial presentation.
+  Blank images/zero counts are fixture limitations. Static PNGs do not prove focus,
+  measured touch/accessibility certification, backend or physical-device behaviour.
+* Nash: read-only functional-preservation PASS against 6d59d1d. All 60 existing
+  fetch expressions, three effects and 163 existing non-render statements are
+  preserved except the approved Archive/Manual Review presentation-key assignment.
+  Eight original shortcuts remain unique, all eight email cards survive across
+  their new workspaces, and existing operational guards/dialogs remain unchanged.
+  Primary AST comparison also found all 15 inspected operational control bindings
+  unchanged. Review comments about hidden-layout classes, Add Article reachability
+  and the obsolete test slice were resolved before verification; no unresolved
+  reviewer disagreement remains. Neither reviewer edited or reran tests/builds.
+
+Actual Mac Safari before/after inspection used identical inert fixtures at
+1440x900, 390x900 and 320x900 CSS viewports. Six primary labels fit without observed
+clipping; workspace labels wrap and selected areas are clear. Overview, Editorial,
+Newsletter, Email analytics, Campaigns, Commercial/advertising, Analytics, Import,
+Legacy, Advanced collapsed/expanded and direct Manual Review were inspected.
+Light and dark candidate controls retain the established appearance. No mutation,
+send, import, maintenance, publication, subscription or customer action was used.
+The loopback fixture server permits only GET/HEAD and never forwards to production;
+its final saved audit has 33 API GETs and zero mutation attempts. Subscriber and
+customer populations are empty fixtures; one explicitly synthetic Manual Review
+item and three previously recorded public articles are not real private data.
+
+Durable review folder:
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-stage2-20261201`
+contains 31 byte-identical original PNGs, seven mechanically cropped/resized
+before/after or disclosure-state comparison sheets, index.html and a SHA-256
+evidence-manifest.json. These are actual Safari pixels, not generated mock-ups.
+The complete original screenshots and identical crop coordinates are retained.
+Responsive Safari is not physical-iPhone acceptance; physical-device and owner
+visual acceptance remain outstanding. These fixtures do not establish real-data
+capacity, backend integration acceptance or a new production checkpoint.
+
+Local implementation verdict: PASS, pending owner visual approval. No commit,
+push, deployment, Stage 3 work, production access or unrelated repair occurred.
+Original b25bc92 status/index/config identities are preserved; suspended scheduler
+worktrees were not accessed. Maintain 40/40/20, all accepted public image-to-text
+alignment, controlled crops/natural-height minimum/complete portraits, commercial
+placements and prices, authentication/noindex and OpenAI Admin-only draft/review.
+Production scheduler remains operationally ACTIVE as last verified, not freshly
+rechecked or changed here. QA-OPS-001 remains HIGH OPEN; preserve the unresolved
+22 November batch-3 qualification and unproven historical RSS/OOM causation.
+Single next action: owner visual review of the saved Stage 2 comparisons. No
+commit or release authority follows from this checkpoint.

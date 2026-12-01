@@ -29,9 +29,9 @@ test('quick actions use the current operational labels', () => {
 });
 
 
-test('mobile tabs use clear labels and retain scroll-safe layout', () => {
-  ['Newsletter', 'Facebook', 'Email', 'Analytics', 'Affiliates'].forEach(
-    label => expect(dashboardSource).toContain(`<span>${label}</span>`)
+test('management areas use clear labels and a wrapping mobile-safe grid', () => {
+  ['Overview', 'Editorial', 'Newsletter', 'Commercial', 'Analytics', 'Advanced Tools'].forEach(
+    label => expect(dashboardSource).toContain(`label: '${label}'`)
   );
 
   ['Subs', 'FB', 'Digest', 'Stats', 'Affil'].forEach(
@@ -39,9 +39,10 @@ test('mobile tabs use clear labels and retain scroll-safe layout', () => {
   );
 
   expect(dashboardSource).toContain(
-    'flex gap-1 overflow-x-auto pb-1 scrollbar-thin'
+    'grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2'
   );
-  expect(dashboardSource.match(/min-w-fit/g).length).toBeGreaterThanOrEqual(9);
+  expect(dashboardSource).toContain('min-h-12 h-auto justify-start');
+  expect(dashboardSource).toContain('text-left whitespace-normal');
 });
 
 
@@ -116,9 +117,10 @@ test('reviewed handlers and endpoint paths remain unchanged', () => {
 
 
 test('legacy Facebook publishing controls are contained behind the Articles workflow', () => {
-  expect(dashboardSource).toContain('facebook-social-publishing-handoff');
-  expect(dashboardSource).toContain('open-articles-social-publishing');
-  expect(dashboardSource).toContain('Social Publishing in the Articles tab');
+  expect(dashboardSource).toContain('editorial-social-publishing-guidance');
+  expect(dashboardSource).toContain('Use Social Publishing on an article');
+  expect(dashboardSource).not.toContain("activeTab === 'facebook'");
+  expect(dashboardSource).not.toContain('data-testid="tab-facebook"');
   expect(dashboardSource).not.toContain('/api/facebook/post-single');
   expect(dashboardSource).not.toContain('/api/facebook/trigger-scheduled');
   expect(dashboardSource).not.toContain('AI-prioritized');

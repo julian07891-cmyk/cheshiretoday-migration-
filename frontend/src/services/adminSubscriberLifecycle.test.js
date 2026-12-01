@@ -139,9 +139,11 @@ test('missing management IDs cannot reach a network action or legacy fallback', 
     "{subscribers.map((subscriber) => ("
   );
   const subscriberRowsEnd = dashboardSource.indexOf(
-    "{activeTab === 'facebook'",
+    "{/* Digest Tab Content */}",
     subscriberRowsStart
   );
+  expect(subscriberRowsStart).toBeGreaterThanOrEqual(0);
+  expect(subscriberRowsEnd).toBeGreaterThan(subscriberRowsStart);
   const subscriberRows = dashboardSource.slice(
     subscriberRowsStart,
     subscriberRowsEnd

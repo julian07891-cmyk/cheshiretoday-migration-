@@ -54,6 +54,20 @@ const StatCard = memo(({ title, value, icon: Icon, color }) => (
 StatCard.displayName = 'StatCard';
 // Token storage key
 const TOKEN_KEY = 'cheshire_admin_token';
+const ADMIN_MANAGEMENT_AREAS = [
+  { id: 'overview', label: 'Overview', tab: 'overview', testId: 'tab-overview', icon: BarChart3 },
+  { id: 'editorial', label: 'Editorial', tab: 'articles', testId: 'tab-articles', icon: FileText },
+  { id: 'newsletter', label: 'Newsletter', tab: 'subscribers', testId: 'tab-subscribers', icon: Users },
+  { id: 'commercial', label: 'Commercial', tab: 'commercial', testId: 'section-commercial', icon: PoundSterling },
+  { id: 'analytics', label: 'Analytics', tab: 'analytics', testId: 'tab-analytics', icon: TrendingUp },
+  { id: 'advanced', label: 'Advanced Tools', tab: 'advanced', testId: 'section-advanced', icon: Lock },
+];
+const ADMIN_AREA_BY_TAB = {
+  overview: 'overview', articles: 'editorial', 'manual-review': 'editorial', archive: 'editorial',
+  subscribers: 'newsletter', digest: 'newsletter', 'email-analytics': 'newsletter',
+  commercial: 'commercial', advertising: 'commercial', affiliates: 'commercial', jobs: 'commercial',
+  analytics: 'analytics', advanced: 'advanced', newsimport: 'advanced', 'legacy-operations': 'advanced',
+};
 const MANUAL_REVIEW_PAGE_SIZE = 100;
 const QUICK_ACTION_BUTTON_LAYOUT = 'min-h-12 h-auto px-2 py-2 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm text-center leading-tight whitespace-normal';
 const CANONICAL_NEWSLETTER_MANAGEMENT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -104,6 +118,7 @@ const AdminDashboard = ({ onBack }) => {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
+  const activeArea = ADMIN_AREA_BY_TAB[activeTab] || 'overview';
   const manualReviewSectionRef = useRef(null);
   const manualReviewHandoffRef = useRef(0);
   
@@ -1061,7 +1076,7 @@ const AdminDashboard = ({ onBack }) => {
 
   const openArchiveWorkspace = (focusManualReview = false) => {
     const handoffId = ++manualReviewHandoffRef.current;
-    setActiveTab('archive');
+    setActiveTab(focusManualReview ? 'manual-review' : 'archive');
     // Keep the existing Archive entry's request sequence and loading behaviour.
     const archiveRequest = fetchArchivedArticles();
     const reviewRequest = fetchManualReviewArticles();
@@ -2907,136 +2922,76 @@ const handleDeleteArticle = async (articleId) => {
           </div>
         )}
         
-        {/* Tabs - Improved Navigation */}
-        <nav aria-label="Admin sections" className="bg-card dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 mb-4 p-1" data-testid="admin-navigation">
-          <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600">
-            <Button
-              variant={activeTab === 'overview' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('overview')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'overview' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-overview"
-            >
-              <BarChart3 className="h-4 w-4" />
-              <span className="hidden xs:inline">Overview</span>
-              <span className="xs:hidden">Home</span>
-            </Button>
-            <Button
-              variant={activeTab === 'articles' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('articles')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'articles' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-articles"
-            >
-              <FileText className="h-4 w-4" />
-              <span>Articles</span>
-              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{articles.length}</Badge>
-            </Button>
-            <Button
-              variant={activeTab === 'subscribers' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('subscribers')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'subscribers' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-subscribers"
-            >
-              <Users className="h-4 w-4" />
-              <span>Newsletter</span>
-              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{subscribers.length}</Badge>
-            </Button>
-            <Button
-              variant={activeTab === 'newsimport' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('newsimport')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'newsimport' ? '!bg-blue-600 hover:!bg-blue-700 !text-white' : '!text-foreground dark:!text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-newsimport"
-            >
-              <MapPin className="h-4 w-4" />
-              <span className="hidden sm:inline">News Import</span>
-              <span className="sm:hidden">Import</span>
-            </Button>
-            <Button
-              variant={activeTab === 'facebook' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('facebook')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'facebook' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-facebook"
-            >
-              <Facebook className="h-4 w-4" />
-              <span>Facebook</span>
-            </Button>
-            <Button
-              variant={activeTab === 'digest' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('digest')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'digest' ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-digest"
-            >
-              <Mail className="h-4 w-4" />
-              <span>Email</span>
-            </Button>
-            <Button
-              variant={activeTab === 'analytics' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('analytics')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'analytics' ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-analytics"
-            >
-              <TrendingUp className="h-4 w-4" />
-              <span>Analytics</span>
-            </Button>
-            <Button
-              variant={activeTab === 'archive' ? 'default' : 'ghost'}
-              onClick={() => openArchiveWorkspace()}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'archive' ? 'bg-gray-700 hover:bg-gray-800 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-archive"
-            >
-              <Archive className="h-4 w-4" />
-              <span>Archive</span>
-            </Button>
-            <Button
-              variant={activeTab === 'affiliates' ? 'default' : 'ghost'}
-              onClick={() => {
-                setActiveTab('affiliates');
-                if (affiliateProducts.length === 0) fetchAffiliateProducts();
-              }}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'affiliates' ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-affiliates"
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span>Affiliates</span>
-            </Button>
-            <Button
-              variant={activeTab === 'advertising' ? 'default' : 'ghost'}
-              onClick={() => {
-                setActiveTab('advertising');
-                fetchAdvertiserLeads();
-                fetchSponsoredPlacements();
-              }}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'advertising' ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-advertising"
-            >
-              <PoundSterling className="h-4 w-4" />
-              <span className="hidden sm:inline">Advertising</span>
-              <span className="sm:hidden">Ads</span>
-              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{advertiserLeads.length}</Badge>
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => setActiveTab('jobs')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'jobs' ? '!bg-emerald-600 hover:!bg-emerald-700 !text-white' : '!text-foreground dark:!text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-jobs"
-            >
-              <Briefcase className="h-4 w-4" />
-              <span>Jobs</span>
-            </Button>
+        {/* Group navigation changes presentation only; workspace loaders remain explicit. */}
+        <nav aria-label="Admin management areas" className="bg-card dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 mb-4 p-2" data-testid="admin-navigation">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2">
+            {ADMIN_MANAGEMENT_AREAS.map(({ id, label, tab, testId, icon: Icon }) => (
+              <Button
+                key={id}
+                variant={activeArea === id ? 'default' : 'ghost'}
+                onClick={() => setActiveTab(tab)}
+                aria-current={activeArea === id ? 'page' : undefined}
+                className={'min-h-12 h-auto justify-start gap-2 px-3 py-2 text-left whitespace-normal ' + (activeArea === id ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700')}
+                data-testid={testId}
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{label}</span>
+              </Button>
+            ))}
           </div>
-          {/* Mobile scroll hint */}
-          <p className="text-xs text-gray-400 text-center mt-1 sm:hidden">← Swipe for more tabs →</p>
         </nav>
+
+        <nav hidden={activeArea !== 'editorial'} aria-label="Editorial workspaces" className="mb-4 space-y-3" data-testid="admin-editorial-navigation">
+          <div className="flex flex-wrap gap-2">
+            <Button variant={activeTab === 'articles' ? 'default' : 'outline'} onClick={() => setActiveTab('articles')} aria-current={activeTab === 'articles' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="workspace-articles">Published articles</Button>
+              <Button
+                onClick={handleAddArticle}
+                className={`bg-blue-600 hover:bg-blue-700 ${QUICK_ACTION_BUTTON_LAYOUT}`}
+                data-testid="add-article-button"
+              >
+                <PlusCircle className="h-4 w-4" />
+                <span>Add Article</span>
+              </Button>
+            <Button variant={activeTab === 'manual-review' ? 'default' : 'outline'} onClick={() => openArchiveWorkspace(true)} aria-current={activeTab === 'manual-review' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-manual-review">Manual Review</Button>
+            <Button variant={activeTab === 'archive' ? 'default' : 'outline'} onClick={() => openArchiveWorkspace()} aria-current={activeTab === 'archive' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-archive">Archive</Button>
+          </div>
+          <p className="text-sm text-muted-foreground dark:text-gray-400" data-testid="editorial-social-publishing-guidance">
+            Use Social Publishing on an article to prepare Facebook graphics and publishing copy. Cheshire Today does not publish or schedule Facebook posts automatically here.
+          </p>
+        </nav>
+
+        <nav hidden={activeArea !== 'newsletter'} aria-label="Newsletter workspaces" className="mb-4" data-testid="admin-newsletter-navigation">
+          <div className="flex flex-wrap gap-2">
+            <Button variant={activeTab === 'subscribers' ? 'default' : 'outline'} onClick={() => setActiveTab('subscribers')} aria-current={activeTab === 'subscribers' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="workspace-subscribers">Subscribers</Button>
+            <Button variant={activeTab === 'email-analytics' ? 'default' : 'outline'} onClick={() => setActiveTab('email-analytics')} aria-current={activeTab === 'email-analytics' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-email-analytics">Email analytics</Button>
+            <Button variant={activeTab === 'digest' ? 'default' : 'outline'} onClick={() => setActiveTab('digest')} aria-current={activeTab === 'digest' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-digest">Campaigns and tests</Button>
+          </div>
+        </nav>
+
+        <nav hidden={activeArea !== 'commercial'} aria-label="Commercial workspaces" className="mb-4" data-testid="admin-commercial-navigation">
+          <div className="flex flex-wrap gap-2">
+            <Button variant={activeTab === 'advertising' ? 'default' : 'outline'} onClick={() => { setActiveTab('advertising'); fetchAdvertiserLeads(); fetchSponsoredPlacements(); }} aria-current={activeTab === 'advertising' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-advertising">Advertising enquiries and placements<Badge variant="secondary" className="ml-1">{advertiserLeads.length}</Badge></Button>
+            <Button variant={activeTab === 'affiliates' ? 'default' : 'outline'} onClick={() => { setActiveTab('affiliates'); if (affiliateProducts.length === 0) fetchAffiliateProducts(); }} aria-current={activeTab === 'affiliates' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-affiliates">Affiliate products</Button>
+            <Button variant={activeTab === 'jobs' ? 'default' : 'outline'} onClick={() => setActiveTab('jobs')} aria-current={activeTab === 'jobs' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-jobs">Job listings</Button>
+          </div>
+        </nav>
+
+        <nav hidden={activeArea !== 'advanced'} aria-label="Advanced workspaces" className="mb-4" data-testid="admin-advanced-navigation">
+          <div className="flex flex-wrap gap-2">
+            <Button variant={activeTab === 'advanced' ? 'default' : 'outline'} onClick={() => setActiveTab('advanced')} aria-current={activeTab === 'advanced' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-advanced-controls">Operational controls</Button>
+            <Button variant={activeTab === 'newsimport' ? 'default' : 'outline'} onClick={() => setActiveTab('newsimport')} aria-current={activeTab === 'newsimport' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-newsimport">News Import and RSS</Button>
+            <Button variant={activeTab === 'legacy-operations' ? 'default' : 'outline'} onClick={() => setActiveTab('legacy-operations')} aria-current={activeTab === 'legacy-operations' ? 'page' : undefined} className="min-h-12 h-auto whitespace-normal" data-testid="tab-legacy-operations">Legacy email operations</Button>
+          </div>
+        </nav>
+
+        {activeTab === 'commercial' && (
+          <Card className="mb-6" data-testid="admin-commercial-overview">
+            <CardHeader>
+              <CardTitle>Commercial management</CardTitle>
+              <CardDescription>Choose advertising, affiliate products or job listings above. Each workspace retains its existing approval and reporting controls.</CardDescription>
+            </CardHeader>
+          </Card>
+        )}
 
         {activeTab === 'overview' && (
           <Card className="mb-6" data-testid="admin-daily-management">
@@ -3067,7 +3022,8 @@ const handleDeleteArticle = async (articleId) => {
           </Card>
         )}
 
-        {/* Stats Cards - Using memoized components for speed */}
+        {/* Overview statistics remain unchanged, without preceding management workspaces. */}
+        {activeTab === 'overview' && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6" data-testid="admin-statistics">
           <StatCard 
             title="Total Articles" 
@@ -3104,29 +3060,24 @@ const handleDeleteArticle = async (articleId) => {
           </Card>
         </div>
 
-        {/* Original actions remain available, but are not the daily navigation. */}
+        )}
+
+        {/* Original operational actions remain together behind the Stage 1 disclosure. */}
+        {activeTab === 'advanced' && (
         <Card className="mb-6" data-testid="admin-advanced-tools">
           <details>
             <summary className="cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2" data-testid="admin-advanced-tools-toggle">
               Advanced Tools
               <span className="mt-1 block text-xs font-normal text-muted-foreground dark:text-gray-400">
-                Article creation, imports, newsletter sending and content maintenance
+                Imports, newsletter sending and content maintenance
               </span>
             </summary>
             <CardContent className="pt-4">
               <p className="mb-4 text-sm text-muted-foreground dark:text-gray-400">
                 These existing controls can publish, send or remove content. Use only for the intended operation.
               </p>
-            <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-8 gap-2">
-              {/* Add Article Button */}
-              <Button 
-                onClick={handleAddArticle}
-                className={`bg-blue-600 hover:bg-blue-700 ${QUICK_ACTION_BUTTON_LAYOUT}`}
-                data-testid="add-article-button"
-              >
-                <PlusCircle className="h-4 w-4" />
-                <span>Add Article</span>
-              </Button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+
 
               <Button 
                 onClick={handleGenerateArticles}
@@ -3229,6 +3180,8 @@ const handleDeleteArticle = async (articleId) => {
             </CardContent>
           </details>
         </Card>
+
+        )}
 
         {/* Tab Content */}
         {activeTab === 'overview' && (
@@ -3643,35 +3596,6 @@ const handleDeleteArticle = async (articleId) => {
           </Card>
         )}
 
-        {activeTab === 'facebook' && (
-          <Card data-testid="facebook-social-publishing-handoff">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Facebook className="h-5 w-5 text-blue-600" />
-                Facebook publishing
-              </CardTitle>
-              <CardDescription>
-                Prepare Facebook graphics and publishing copy through Social Publishing in the Articles tab.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">
-                Cheshire Today does not publish or schedule Facebook posts automatically from this tab.
-                Choose an article, then open Social Publishing to prepare the approved post package.
-              </p>
-              <Button
-                type="button"
-                onClick={() => setActiveTab('articles')}
-                className="bg-blue-600 hover:bg-blue-700"
-                data-testid="open-articles-social-publishing"
-              >
-                <FileText className="h-4 w-4 mr-2" />
-                Open Articles
-              </Button>
-            </CardContent>
-          </Card>
-        )}
-
         {/* Digest Tab Content */}
         {activeTab === 'digest' && (
           <div className="space-y-6">
@@ -3882,99 +3806,6 @@ const handleDeleteArticle = async (articleId) => {
               </CardContent>
             </Card>
 
-            {/* Migration Announcement */}
-            <Card className="border-2 border-emerald-200 dark:border-emerald-800">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
-                  <Bell className="h-5 w-5" />
-                  Send Migration Announcement
-                </CardTitle>
-                <CardDescription>
-                  One-time email to announce the new email strategy to all existing subscribers
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-lg p-4 mb-4">
-                  <p className="text-sm text-emerald-700 dark:text-emerald-300 mb-2">
-                    <strong>Subject:</strong> We&apos;ve made some changes to Cheshire Today 📩
-                  </p>
-                  <p className="text-sm text-muted-foreground dark:text-gray-400">
-                    This will inform all subscribers about the Daily Brief, Weekly Roundup, 
-                    and Breaking News options. All subscribers will be automatically migrated to The Daily Brief.
-                  </p>
-                </div>
-                <Button
-                  onClick={handleSendAnnouncement}
-                  disabled={actionLoading === 'announcement'}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700"
-                  data-testid="send-announcement-button"
-                >
-                  {actionLoading === 'announcement' ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  ) : (
-                    <Bell className="h-4 w-4 mr-2" />
-                  )}
-                  Send Migration Announcement to All Subscribers
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Site Update (Part 1) */}
-            <Card className="border-2 border-sky-200 dark:border-sky-800">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-sky-700 dark:text-sky-400">
-                  <Mail className="h-5 w-5" />
-                  Site Update (Part 1)
-                </CardTitle>
-                <CardDescription>
-                  Broadcast update email (intended for “Day 3” message)
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button
-                  onClick={handleSendSiteUpdatePart1}
-                  disabled={actionLoading === 'site-update-part1'}
-                  className="w-full bg-sky-600 hover:bg-sky-700"
-                >
-                  {actionLoading === 'site-update-part1' ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  ) : (
-                    <Mail className="h-4 w-4 mr-2" />
-                  )}
-                  Send Site Update (Part 1) to All Subscribers
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Site Update (Part 2) */}
-            <Card className="border-2 border-violet-200 dark:border-violet-800">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-violet-700 dark:text-violet-400">
-                  <Mail className="h-5 w-5" />
-                  Site Update (Part 2)
-                </CardTitle>
-                <CardDescription>
-                  Broadcast update email (intended for “Day 7” message)
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button
-                  onClick={handleSendSiteUpdatePart2}
-                  disabled={actionLoading === 'site-update-part2'}
-                  className="w-full bg-violet-600 hover:bg-violet-700"
-                >
-                  {actionLoading === 'site-update-part2' ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  ) : (
-                    <Mail className="h-4 w-4 mr-2" />
-                  )}
-                  Send Site Update (Part 2) to All Subscribers
-                </Button>
-              </CardContent>
-            </Card>
-
-
-            
             {/* Manual Campaign Email */}
             <Card className="border-2 border-blue-200 dark:border-blue-800">
               <CardHeader>
@@ -4069,8 +3900,11 @@ const handleDeleteArticle = async (articleId) => {
               </CardContent>
             </Card>
 
-            {/* Email Analytics Section */}
-            <Card>
+          </div>
+        )}
+
+        {activeTab === 'email-analytics' && (
+          <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
@@ -4202,6 +4036,95 @@ const handleDeleteArticle = async (articleId) => {
                 )}
               </CardContent>
             </Card>
+        )}
+
+        {activeTab === 'legacy-operations' && (
+          <div className="space-y-6">
+            <Card className="border-2 border-emerald-200 dark:border-emerald-800">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+                  <Bell className="h-5 w-5" />
+                  Send Migration Announcement
+                </CardTitle>
+                <CardDescription>
+                  One-time email to announce the new email strategy to all existing subscribers
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-lg p-4 mb-4">
+                  <p className="text-sm text-emerald-700 dark:text-emerald-300 mb-2">
+                    <strong>Subject:</strong> We&apos;ve made some changes to Cheshire Today 📩
+                  </p>
+                  <p className="text-sm text-muted-foreground dark:text-gray-400">
+                    This will inform all subscribers about the Daily Brief, Weekly Roundup,
+                    and Breaking News options. All subscribers will be automatically migrated to The Daily Brief.
+                  </p>
+                </div>
+                <Button
+                  onClick={handleSendAnnouncement}
+                  disabled={actionLoading === 'announcement'}
+                  className="w-full bg-emerald-600 hover:bg-emerald-700"
+                  data-testid="send-announcement-button"
+                >
+                  {actionLoading === 'announcement' ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <Bell className="h-4 w-4 mr-2" />
+                  )}
+                  Send Migration Announcement to All Subscribers
+                </Button>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-sky-200 dark:border-sky-800">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-sky-700 dark:text-sky-400">
+                  <Mail className="h-5 w-5" />
+                  Site Update (Part 1)
+                </CardTitle>
+                <CardDescription>
+                  Broadcast update email (intended for “Day 3” message)
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  onClick={handleSendSiteUpdatePart1}
+                  disabled={actionLoading === 'site-update-part1'}
+                  className="w-full bg-sky-600 hover:bg-sky-700"
+                >
+                  {actionLoading === 'site-update-part1' ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <Mail className="h-4 w-4 mr-2" />
+                  )}
+                  Send Site Update (Part 1) to All Subscribers
+                </Button>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-violet-200 dark:border-violet-800">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-violet-700 dark:text-violet-400">
+                  <Mail className="h-5 w-5" />
+                  Site Update (Part 2)
+                </CardTitle>
+                <CardDescription>
+                  Broadcast update email (intended for “Day 7” message)
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  onClick={handleSendSiteUpdatePart2}
+                  disabled={actionLoading === 'site-update-part2'}
+                  className="w-full bg-violet-600 hover:bg-violet-700"
+                >
+                  {actionLoading === 'site-update-part2' ? (
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  ) : (
+                    <Mail className="h-4 w-4 mr-2" />
+                  )}
+                  Send Site Update (Part 2) to All Subscribers
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         )}
 
@@ -4220,7 +4143,7 @@ const handleDeleteArticle = async (articleId) => {
         )}
 
         {/* Archive Tab Content */}
-        {activeTab === 'archive' && (
+        {(activeTab === 'archive' || activeTab === 'manual-review') && (
           <div className="space-y-6">
             {/* Article Stats Card */}
             <Card>
