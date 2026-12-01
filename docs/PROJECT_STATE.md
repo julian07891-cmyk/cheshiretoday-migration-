@@ -4762,3 +4762,180 @@ append. Primary verification confirms the complete pre-task documentation prefix
 remains byte-identical. Local implementation verdict: PASS within this bounded
 scope; fresh live acceptance is not claimed. The three-file candidate remains
 uncommitted and unpushed, awaiting separate owner approval for any release step.
+
+## 30 November 2026 — automatic affiliate-guide relevance correction released and live Safari accepted
+
+Separate owner approval authorised release of the exact three-file commit
+`f02ea35b0968dccb5f9c02aad060eaa03599784b`, parent
+`003e2efd60e7308caec4bdbddce46e19b773b096`, to full-scrape-prod. Pre-release
+checks confirmed the expected remote parent, clean release worktree, empty staging
+and all three approved hashes. One normal fast-forward push succeeded; subsequent
+independent remote readback matched the exact approved commit. No force-push,
+additional commit, manual deployment or restart occurred.
+
+Authenticated Render inspection confirmed the previous parent Live, Auto-Deploy
+On Commit, one configured Standard instance and the existing single Uvicorn start
+command. The authenticated read-only active-operations report at
+2026-11-30T22:11:46.386962+00:00 returned HTTP 200, known/ok and zero for all eight
+reported activity categories, including Daily Brief, Weekly Roundup, manual
+newsletter and article generation/import/maintenance. This was point-in-time,
+process-local evidence (all_instances_covered=false), not a distributed exclusion
+lock or guarantee that later activity could not start. No business action was
+invoked to obtain the report.
+
+Render Auto-Deploy `dep-dc6v9rlg1s2s73dqmu40`, triggered at
+2026-11-30 22:13:02 GMT+0, completed successfully in 2m 32s. Its deployment detail
+explicitly showed Deploy succeeded|Live and the full approved f02ea35 commit.
+The refreshed deployment list after live acceptance retained this deployment as
+Live, with no conflicting build or queued deployment observed. Public /health
+returned HTTP 200/healthy. Fresh public scheduler-status evidence reported
+scheduler_running=true and eight jobs: production scheduling is operationally
+ACTIVE. The next Daily Brief was 1 December 07:30 UTC; the existing article and
+Sunday batch schedules remained registered. No scheduler configuration changed.
+
+Actual desktop Safari acceptance inspected the existing published article bodies:
+
+- Crewe cattery planning: "delivery area" remained ordinary text, without an
+  automatic guide anchor.
+- Chester SEND campus: "course delivery model" remained ordinary text, without an
+  automatic guide anchor.
+- Knutsford Foodbank: "emergency food parcel" remained ordinary text, without an
+  automatic guide anchor.
+- Her-Place charity: "hosting quiz nights" remained ordinary text, without an
+  automatic guide anchor.
+- Tesco technology migration: the existing "delivery of the migration" context
+  remained ordinary text, without an automatic guide anchor.
+- Speedy Freight: one clickable "courier" body anchor retained the existing
+  /guides/best-parcel-courier-services-small-business-uk destination. Its visible
+  underlined link and surrounding article presentation were inspected without
+  following any merchant affiliate destination.
+
+The authored Wilmslow news/community anchor still targeted /wilmslow, and the
+David Lloyd article retained its authored Need Golf related-report anchor. Their
+original reporting dates remained visible. No article edit or Need Golf update
+was performed. Sampled article body/related-sidebar presentation remained intact.
+The live homepage retained its existing house-guide placements, disclosure and
+local advertising CTA from GBP 15 per 30 days in the inspected layout. No advert,
+merchant affiliate link, enquiry or payment action was clicked/submitted.
+
+Qualification: this is bounded desktop Safari acceptance, not whole-site or
+physical-iPhone certification. An eligible positive live commercial recommendation
+card state was not independently exercised. Its logic is unchanged and the
+existing accepted contextual-card regression evidence remains applicable; no
+unobserved live state is claimed as verified. The existing 224 passing tests and
+successful production build were reused, not rerun. No independent agent was used
+for this release; Pasteur's earlier review remains limited to its recorded scope.
+
+Application/test hashes remained unchanged after release:
+ArticlePageV2.jsx `f2d2e19ed6fae48ed29b8cd680dc676ef5737e65538856497730b8fcc82c5650`;
+ArticlePageV2ContentLinks.test.jsx
+`d359f6a83fad62086964a9df4eca2852f7f05b1767565c2bb82120ebd79b447d`.
+This append preserves the entire preceding 316855-byte documentation prefix,
+SHA-256 `4b1c3f70cf0f5d79204d1a727babadc55d3526b137365b9033e1ef2599b1f5f3`.
+The release record remains a local documentation-only change, not an extra
+production commit or deployment. No original unfinished implementation or
+suspended scheduler worktree was accessed or changed.
+
+Release verdict: PASS for the approved bounded correction, with the live-card
+and physical-device limitations above. Preserve the 40/40/20 editorial strategy,
+QA-OPS-001 HIGH OPEN, the unresolved 22 November batch-3 qualification and the
+unproven historical RSS/OOM causation. Stop after reporting; no further
+implementation or operational action follows from this checkpoint.
+
+## 1 December 2026 — bounded Top Stories publication freshness correction, local only
+
+The owner accepted the f02ea35 live affiliate-link correction and closed that
+development. A separately approved read-only diagnosis then reproduced a
+61-day-old North West house-price report in Top Stories despite suitable recent
+candidates. Its persistent 300-point topical score exceeded recent candidates;
+the existing freshness bonus stops at zero after 48 hours, without expiry. The
+March scoring path, June supply qualifications, bb925f1 presentation change,
+73cdf416 dedupe counters, b69fc844 bounded retrieval correction and rejected pool
+expansions were reconciled before this distinct, owner-approved correction.
+
+Pre-change release worktree remained detached at
+`f02ea35b0968dccb5f9c02aad060eaa03599784b`; a fresh read-only remote reference
+check matched full-scrape-prod. Staging was empty. The only pre-existing change
+was the preceding 79-line release documentation append. This task preserves its
+entire 321839-byte prefix, SHA-256
+`639840f6563facc42c98a47d217733126de33e1f31d943c328a85c83ae4be58f`.
+Public health returned HTTP 200/healthy. No new Render inspection or deployment
+is claimed; production remains at the owner-accepted f02ea35 release.
+
+Only two runtime lines were added in frontend/src/pages/HomePageV1.jsx, at the
+start of pushTop before capacity and mark/deduplication. The existing safeDateMs
+helper reads publishedDate only. A missing/unparseable timestamp or a publication
+older than seven elapsed days returns false before reserving any identity/title
+or consuming a category counter. The exact seven-day boundary is inclusive.
+Every category pass and safety fill shares this gate; recent creation/ObjectId,
+featured, priority or force-live signals cannot rescue stale publication dates.
+Fewer than four visible cards is intentional when eligible inventory is short.
+
+Existing score weights, category passes/priorities, Hero, strict newest-first
+Latest, Hero exclusion, dedupe, public/archive eligibility, four-card component,
+five-selected/four-displayed qualification, images, desktop/mobile layouts,
+advertising, backend queries and candidate limits remain unchanged. This is not
+a site-wide article-expiry or archive rule; rejected Top Stories may remain
+eligible in other existing sections. No new refresh timer or future-date policy
+was added. Existing Date.parse format/timezone semantics are retained; freshness
+is evaluated when the existing memoised selector recalculates, not continuously
+in an indefinitely open browser tab.
+
+Nineteen controlled-clock cases were appended to HomePageV1.test.jsx: 61-day
+high-score displacement; fresh/inclusive/one-millisecond boundary cases; all five
+category passes plus safety fill; missing/invalid dates with recent import and
+promotion signals; rejection before ID/title reservation; and sparse inventory
+with unchanged older Hero/Latest eligibility. An initial new helper incorrectly
+counted both responsive Top Stories mounts; this test-harness issue was corrected
+before recording the canonical RED result. Against unchanged runtime, that RED
+selection produced 16 expected failures, three passing controls and 52 skips.
+Command: `env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/pages/HomePageV1.test.jsx --testNamePattern='Top Stories publication freshness'`.
+
+The first integrated run passed 73 cases and exposed one directly affected legacy
+pagination fixture: its July articles were stale under its October clock, so Top
+Stories correctly reserved none instead of five. Only that fixture's publication
+dates were aligned to its existing controlled clock, preserving minute spacing
+and every original assertion/expected count. No stale fallback or runtime bypass
+was added to obtain a pass. Final command:
+`env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/pages/HomePageV1.test.jsx src/components/homepage/TopStoriesGrid.reflow.test.jsx`.
+Result: 74 passed, two suites, zero failures/skips, 1.587 seconds. These are focused
+homepage/Top Stories controls, not a whole-project certification.
+
+Production build command:
+`env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-top-stories-freshness-20261201/build npm --prefix frontend run build`.
+It exited 0 and compiled successfully. Existing fs.F_OK deprecation and stale
+Browserslist notices remain; no dependency update occurred. main.b56ab53c.js.map
+contains byte-identical current HomePageV1 source. CSS remains
+main.a6415f43.css. Build output stays outside the repository.
+
+One normal bounded public homepage response was captured at
+2026-12-01T09:24:29.103Z: HTTP 200, 78 articles. The exact HEAD and candidate
+selector/helper code was evaluated against identical captured data and a fixed
+capture-time clock, without modifying articles or manufacturing results. Both
+retain Chester playwright and Sandbach ramps; the candidate moves Crewe leaders
+into third and selects the 30 November UK house-price forecast fourth, replacing
+the 1 October report. The fifth undisplayed Nvidia selection is unchanged. Hero
+and all 36 complete Latest card objects are deep-identical; Top Stories remains
+unique and excludes Hero. This is an offline same-data comparison, not live
+candidate deployment or new Safari/device acceptance.
+
+Supporting public snapshot: /private/tmp/ct-top-stories-freshness-20261201/homepage-snapshot.json,
+SHA-256 `ff44bb38824d333fd5f2e21e54ba62090ea8e5402ea2c62c11c4d3817c23e6d9`.
+Comparison: /private/tmp/ct-top-stories-freshness-20261201/selection-comparison.json,
+SHA-256 `b321414fcc0bc51cd7df19ab88b4e943802cc0f6a7208fcf83053e473ca88c78`.
+Runtime SHA-256 `bd1553b8a3503bdaf09bb90126383e976cbe6842c5d0f9c8618eeb2319c078c8`;
+test SHA-256 `99dc7205128cdffeadfccedb23d8e11941e556c1094a7c57c828730c42a5886d`.
+
+Independent read-only reviewer Galileo returned bounded PASS for these exact
+implementation/test and comparison identities, with no blocker or weakened
+assertion found. The reviewer did not rerun tests/builds or inspect this later
+documentation append. Primary verification owns the recorded executions and
+append-only prefix check. Local implementation verdict: PASS within this scope,
+pending separate owner authorisation for any commit/release.
+
+No commit, push, deployment, article edit, production data/configuration change,
+real business callback or suspended scheduler-worktree access occurred. Preserve
+the original unfinished work, 40/40/20 editorial strategy, QA-OPS-001 HIGH OPEN,
+the unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
+causation. Production scheduling remains operationally ACTIVE, not paused; this
+offline frontend correction does not alter it. Stop after reporting.

@@ -454,7 +454,9 @@ test("sidebar freshness contract preserves Hero, Top Stories, editorial filterin
 });
 
 test("dead Most Read allocation reserves nothing and Latest expands deterministically", async () => {
-  const articles = Array.from({ length: 33 }, (_, index) => makeArticle(index));
+  const articles = Array.from({ length: 33 }, (_, index) => makeArticle(index, {
+    publishedDate: hoursBeforeSidebarNow(index / 60),
+  }));
   await renderHomepage(articles);
 
   expect(container.textContent).not.toContain("Most Read");
@@ -765,4 +767,115 @@ test("Top Stories counter: a UK Hero does not consume the UK card before safety 
 
   expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(hero.title);
   expect(topCounterIds()).toEqual([business[0].id, business[1].id, tech.id, property.id, uk.id]);
+});
+
+describe("Top Stories publication freshness", () => {
+  const now = Date.parse("2026-12-01T09:00:00.000Z");
+  const hour = 60 * 60 * 1000;
+  const article = (id, category, hoursAgo, overrides = {}) => makeCounterArticle(id, category, hoursAgo, {
+    publishedDate: new Date(now - hoursAgo * hour).toISOString(),
+    created_at: new Date(now - hoursAgo * hour).toISOString(),
+    ...overrides,
+  });
+  const hero = () => article("freshness-hero", "Local News", 0);
+  const selectedIds = () => Array.from(container.querySelector("[data-top-stories]")?.querySelectorAll("[data-card-id]") || [])
+    .map(card => card.dataset.cardId);
+
+  beforeEach(() => {
+    Date.now.mockReturnValue(now);
+  });
+
+  test("a 61-day high-scoring Finance story cannot displace recent Business coverage", async () => {
+    const localA = article("fresh-local-a", "Local News", 1);
+    const localB = article("fresh-local-b", "Local News", 2);
+    const stale = article("october-prices", "Finance", 61 * 24, {
+      title: "North West house prices rise 3.9% as UK growth slows sharply",
+      summary: "Nationwide says the North West, including Cheshire, remained England's strongest-performing region despite weaker growth across the wider UK housing market.",
+    });
+    const crewe = article("fresh-investment", "Business", 27, {
+      title: "Crewe investment plans support jobs",
+    });
+    const prices = article("fresh-prices", "Finance", 26, {
+      title: "UK house prices forecast to fall relative to incomes",
+      summary: "Housing and mortgage costs affect household budgets.",
+    });
+    const tech = article("fresh-tech", "Tech", 3);
+    await renderHomepage([hero(), localA, localB, stale, crewe, prices, tech]);
+
+    expect(selectedIds()).toEqual([localA.id, localB.id, crewe.id, prices.id, tech.id]);
+    expect(selectedIds().slice(0, 4)).not.toContain(stale.id);
+    expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(hero().title);
+    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([
+      localA.id, localB.id, tech.id, prices.id, crewe.id, stale.id,
+    ]);
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect(global.fetch.mock.calls[0][0]).toMatch(/\/api\/articles\?limit=80$/);
+  });
+
+  test.each([
+    ["one hour old", 1, true],
+    ["one millisecond inside seven days", 168 - 1 / hour, true],
+    ["exactly seven days old", 168, true],
+    ["one millisecond beyond seven days", 168 + 1 / hour, false],
+    ["eight days old", 192, false],
+  ])("uses the publication boundary consistently: %s", async (_label, age, eligible) => {
+    const candidate = article("boundary", "Business", age);
+    await renderHomepage([hero(), candidate]);
+    expect(selectedIds()).toEqual(eligible ? [candidate.id] : []);
+  });
+
+  test.each([
+    ["Local", "Local News", {}],
+    ["Business", "Business", {}],
+    ["AI/Tech", "Tech", {}],
+    ["Property", "Finance", { title: "Planning application approved for new homes" }],
+    ["UK", "UK News", {}],
+    ["safety fill", "General", { scope: "national" }],
+  ])("%s selection cannot reintroduce a stale article", async (_pass, category, overrides) => {
+    const stale = article("pass-stale", category, 192, {
+      ...overrides,
+      featured: true,
+      force_live: true,
+      is_priority_cheshire: true,
+      created_at: new Date(now).toISOString(),
+    });
+    await renderHomepage([hero(), stale]);
+    expect(selectedIds()).toEqual([]);
+  });
+
+  test.each([undefined, null, "", "not-a-date"])("invalid publication %p cannot use a recent import timestamp", async publishedDate => {
+    const candidate = article("invalid-date", "Business", 1, {
+      publishedDate,
+      featured: true,
+      force_live: true,
+      is_priority_cheshire: true,
+    });
+    await renderHomepage([hero(), candidate]);
+    expect(selectedIds()).toEqual([]);
+  });
+
+  test.each(["identifier", "title"])("stale rejection does not reserve a fresh article's %s", async duplicateKind => {
+    const fresh = article("dedupe-fresh", "Business", 1);
+    const stale = article("dedupe-stale", "Business", 192, {
+      featured: true,
+      force_live: true,
+      ...(duplicateKind === "identifier" ? { id: fresh.id } : { title: fresh.title }),
+    });
+    await renderHomepage([hero(), stale, fresh]);
+    expect(selectedIds()).toEqual([fresh.id]);
+    const selected = container.querySelector("[data-top-stories] [data-card-id]");
+    expect(selected.textContent).toBe(fresh.title);
+  });
+
+  test("insufficient recent inventory leaves Top Stories empty without changing an older Hero or Latest", async () => {
+    const olderHero = article("older-hero", "Local News", 192);
+    const olderBusiness = article("older-business", "Business", 193);
+    const olderUK = article("older-uk", "UK News", 194);
+    await renderHomepage([olderHero, olderBusiness, olderUK]);
+    expect(selectedIds()).toEqual([]);
+    expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(olderHero.title);
+    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([
+      olderBusiness.id, olderUK.id,
+    ]);
+  });
 });

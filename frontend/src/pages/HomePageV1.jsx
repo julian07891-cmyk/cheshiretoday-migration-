@@ -674,6 +674,8 @@ const navigate = useNavigate();
     };
 
     const pushTop = (a, overrideCategory = null) => {
+      const publishedMs = safeDateMs(a?.publishedDate);
+      if (!publishedMs || publishedMs < Date.now() - (7 * 24 * 60 * 60 * 1000)) return false;
       if (topStoriesCards.length >= 5) return false;
       if (!mark(a)) return false;
       topStoriesCards.push(
