@@ -5459,3 +5459,279 @@ rechecked or changed here. QA-OPS-001 remains HIGH OPEN; preserve the unresolved
 22 November batch-3 qualification and unproven historical RSS/OOM causation.
 Single next action: owner visual review of the saved Stage 2 comparisons. No
 commit or release authority follows from this checkpoint.
+
+## 1 December 2026 — Admin Stage 2 owner acceptance, local commit and production release
+
+Owner visual approval supersedes the pending-approval status above. The exact
+six-file candidate was separately authorised for local commit and then release.
+Commit `21c9a93bc11143c554ec573215f243001681da30`, sole parent
+`6d59d1de96aa11c8f72255b3c609e9cbb9af0e1b`, is "Organise Admin navigation into
+six management areas". It contains only AdminDashboard.jsx, its Presentation and
+FacebookContainment tests, adminDashboardPolish.test.js,
+adminSubscriberLifecycle.test.js and this documentation. All six approved working
+and committed-blob SHA-256 values matched evidence-manifest.json, whose SHA-256 is
+`8cdbf965daa3a853438274c86dc13c416bcb7ecb0ba2e2addd28b38e36cc5184`.
+The local worktree/staging were clean after commit and before push. The accepted
+89 tests/13 suites, successful production build, owner visual acceptance and Nash/
+Helmholtz independent reviews were reused, not repeated. The primary agent alone
+performed this release; no new independent live review is claimed.
+
+Fresh GitHub full-scrape-prod matched the expected 6d59d1d parent. Authenticated
+Render showed that exact parent Live on dep-dc7c91tg1s2s73beqiog, Auto-Deploy
+On Commit and no conflicting deployment. The existing authenticated read-only
+activity report at 2026-12-01T21:39:32.521716+00:00 returned HTTP 200, known/ok,
+active_operations_v1 and zero for all eight tracked operation kinds. Coverage is
+process-local, all_instances_covered=false: this is point-in-time evidence, not a
+distributed exclusion lock or a promise that later work cannot start. Scheduler
+status returned running=true and eight jobs; the next scheduled operation was
+2 December 06:00 UTC, with Daily Brief at 07:30 UTC. No imminent scheduled job or
+active newsletter/article-generation operation was observed in the release window.
+
+The final Git gate passed at 2026-12-01T21:40:55.057Z. One normal fast-forward push
+advanced full-scrape-prod to exact commit 21c9a93. GitHub readback matched after
+push and after acceptance. Render Auto-Deploy `dep-dc7jtqoae00c739laau0`, triggered
+1 December 2026 at 21:40:59 GMT+0, completed in 2m 36s. Authenticated deployment
+detail explicitly showed Deploy succeeded|Live with full approved commit
+`21c9a93bc11143c554ec573215f243001681da30`. Final refreshed Render queue evidence
+at 22:11 UTC retained this exact revision Live, with no conflicting deployment
+state observed. No force-push, manual/duplicate deployment, restart, rollback,
+configuration change or additional implementation occurred.
+
+Qualified live Safari acceptance:
+
+* All six areas selected correctly: Overview, Editorial, Newsletter, Commercial,
+  Analytics and Advanced Tools. Existing contextual workspaces remained reachable.
+  Stage 1 Articles, Manual Review, Newsletter management and Analytics shortcuts
+  remain on Overview. Add Article is prominent under Editorial; its mutation/
+  publication flow was not activated. Manual Review opened and focused the actual
+  existing #admin-manual-review region. Earlier diagnostic checks targeted the
+  wrong heading/aria-label; source-backed ID verification resolved that inspection
+  error without an implementation change.
+* Fifty article-based Social Publishing buttons were present in the existing
+  bounded published-article list. No graphic-generation/publication action was
+  activated. Subscribers, Email analytics, Campaigns and tests, advertising,
+  affiliates and jobs were reached without emitting private rows. Analytics
+  retained Today, This week and This month controls. Reports' business correctness
+  was not re-audited and no test send or Refresh-heavy exercise was performed.
+* Advanced Tools was closed by default. Expanding only its disclosure exposed
+  Run Hybrid Import, Send Daily Brief, Post to Twitter, Remove Duplicates,
+  Archive Legacy Content, Remove Product Articles and Run RSS Sync. None was
+  activated. News Import/RSS and legacy email workspaces remained reachable.
+* Native Safari navigation and bounded page-console reads/navigation were used
+  when Safari's accessibility subtree was incomplete. A proposed broad console
+  read was blocked, then replaced with narrowly whitelisted aggregate output; no
+  console-history, credential, subscriber or customer disclosure is claimed or
+  permitted. A transient paste conflict was checked against the exact pending
+  read-only command before execution. Inspector input/selector issues were not
+  website defects. Temporary fetch observation recorded 15 intended Admin GETs,
+  all HTTP 200, zero non-GETs and zero failed requests. Repeated Manual Review
+  selections intentionally invoke its same existing three reads. This bounded
+  observation is not a claim to monitor every background request or prove all
+  backend behaviour. No operational/mutation control was used. The observer and
+  navigation helpers were removed and original window.fetch restored afterwards.
+* Actual desktop Safari at the 1440px responsive setting and narrow 390px/320px
+  settings retained readable areas, active indicators and Stage 1 shortcuts.
+  Add Article/Manual Review wrapped within the narrow Editorial view. The 320px
+  setting reported inner/root width 319/319 and all six navigation buttons fully
+  contained; no visible horizontal overflow was observed. Live captures are light
+  appearance; previously accepted staged light/dark evidence remains preserved.
+  These are Mac Safari responsive views, NOT physical-iPhone acceptance.
+* Representative public homepage and University of Chester sensory-classroom-
+  seating article views retained header/typography, hero/related presentation,
+  signup, existing commercial positions and public hierarchy. All four observed
+  Top Stories were dated 1 December or 30 November. Hero/strict newest-first Latest
+  and seven-day Top Stories code are untouched by this Admin-only runtime delta.
+  Article More Stories remained present; a saved lower-article screenshot shows
+  article body/Further reading rather than a new exhaustive More Stories visual
+  acceptance. No image-layout development, advert click, merchant click, enquiry,
+  payment or subscription submission occurred. Public controls are representative
+  observations, not an exhaustive fresh audit of the unchanged public application.
+
+Post-release health at 2026-12-01T21:59:31.286Z was HTTP 200/healthy. Public scheduler
+status was HTTP 200, running=true, eight jobs, next operation 2 December 06:00 UTC.
+Production scheduling remains operationally ACTIVE, not paused. Its configuration
+and callbacks were not changed. Physical-iPhone acceptance remains DEFERRED, not
+substituted with responsive Mac evidence.
+
+Nine actual non-private Safari screenshots and sanitised acceptance/Render records are
+preserved byte-identically with SHA-256 verification in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-stage2-20261201/live-release-20261201`.
+Open index.html for the live gallery and release-evidence.json for the manifest.
+The original 31 staged screenshots, seven comparisons, approved manifest and saved
+build remain intact. No subscriber/customer screenshot or credential was saved.
+
+Release and bounded Safari acceptance: PASS with the qualifications above and
+physical-iPhone acceptance deferred. No Stage 3 or further development is implied.
+Preserve 40/40/20, authentication/noindex, OpenAI Admin-only draft/review, all public
+image alignment/cropping/portrait safeguards, Top Stories freshness, Latest order
+and existing advertising positions/prices. QA-OPS-001 remains HIGH OPEN; preserve
+the unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
+causation. Original b25bc92 work/status/index/config are unchanged; suspended
+scheduler worktrees were not accessed.
+
+This local append preserves the entire preceding 363863-byte documentation,
+SHA-256 `29abddba7e5486e14445c8394be0f74b221722a86c87bc95cc23e21b5c68d8af`.
+It is uncommitted release documentation only, not another commit/push/deployment.
+Stop after reporting; no Stage 3 or additional operational action is authorised.
+
+## 1 December 2026 — Admin Stage 3 published-row presentation candidate
+
+The owner separately authorised bounded Stage 3, superseding only the preceding
+restriction on starting that stage. No commit, push or deployment is authorised.
+The release worktree remains detached at
+`21c9a93bc11143c554ec573215f243001681da30`. Fresh GitHub full-scrape-prod and
+authenticated Render Live both matched this exact Stage 2 revision before editing;
+Render retained dep-dc7jtqoae00c739laau0. Only the existing 114-line Stage 2 release
+documentation append was uncommitted; staging was empty. The complete pre-task
+371985-byte documentation, SHA-256
+`01561c6cb317ef495e71c7d576f0fa5aefafd0da938d44d75e761e00390b39ad`,
+was privately backed up and remains byte-identical as this append's prefix.
+
+History reused the accepted Admin inventory and targeted actual changes, not a
+new full audit. f43c4efcc95f3d408767080b915375729a2f35d0 established the published
+row's bounded mobile image/metadata, wrapping, three-column action region, 44px
+mobile controls and sm desktop restoration; those safeguards remain. 8cda9b4 was
+wording/wrapping, not a failed row-menu implementation. 761a7c2/50ede47 concern
+separate Manual Review responsiveness/publication intent. 3bc2a1f introduced the
+shared Social Publishing launcher; cc57727 preserved canonical Mongo identity.
+35dbcc9's saved-risk-review/search/pagination/no-subscriber-refresh correction is
+completed and retained. No equivalent rejected/reverted published-row menu was
+found in this targeted evidence. Stages 1/2 deferred row menus by scope; they did
+not establish an earlier failed implementation. Missing external history is not
+invented.
+
+Runtime change is confined to AdminDashboard.jsx:
+
+* Published rows now show prominent labelled Edit, existing labelled Social and
+  labelled More. Social remains gated solely by the existing article.mongo_id
+  condition and receives the same full article object/canonical test ID. Legacy
+  rows without that identity retain Edit and More, not a fabricated Social path.
+* More reuses the already installed shared Radix dropdown/portal. It is non-modal,
+  end-aligned, collision-protected and viewport-width bounded, with scrollable
+  available height and explicit 44px minimum menu items. Existing row overflow
+  containment remains, while the existing portal prevents menu clipping. Labels
+  and separators distinguish Editorial check, Changes public visibility and
+  Archive; distinction does not rely on colour alone.
+* Check with ChatGPT retains handleAIReviewArticle(article._id || article.id),
+  Force retains handleForceLiveArticle(article.id), Manual Review retains
+  article.mongo_id || article._id || article.id after its warning confirmation,
+  and Archive retains handleDeleteArticle(article.id) after its destructive
+  confirmation. All existing loading keys/spinners, disabled expressions,
+  confirmation copy, endpoints and refresh behaviour remain. Exactly one
+  onSelect path invokes each existing action; opening/dismissing More performs
+  no request. Edit still opens the shared editor with origin 'articles'.
+* A new focused test exposed cancelled confirmation focus returning to body.
+  Simply focusing More before opening the trigger-less existing Dialog did not
+  resolve its Radix close-autofocus path. The final minimal UI handoff captures
+  the originating More element only for these two published-row confirmations.
+  The existing confirmation Dialog consumes/clears that ref on close, restoring
+  it only while connected. Other confirmation origins retain Radix defaults.
+  The existing business callbacks and confirmation requirements are unchanged.
+  No shared dialog wrapper, Manual Review row or Archive row was redesigned.
+* All existing fetch expressions, effects and existing non-render business
+  statements remain unchanged. Search, filters, selection, pagination, article
+  editor, publication safeguards, Stage 1/2 navigation and backend/public source
+  remain intact. No dependency, framework, endpoint or schema was added.
+
+Exact local scope:
+
+* frontend/src/components/AdminDashboard.jsx
+* frontend/src/components/AdminDashboardArticlesResponsive.test.jsx
+* frontend/src/components/AdminDashboardAIReviewRefresh.test.jsx
+* frontend/src/components/AdminDashboardSubscriberRefresh.red.test.jsx
+* docs/PROJECT_STATE.md
+
+Existing request/result/search/pagination/subscriber assertions were retained.
+The two saved-review test entry helpers now open the correct row's More and query
+the portalled item, rather than assuming a direct button. The responsive module
+retains metadata/containment controls and adds keyboard opening/arrows/Home/End,
+Escape/focus return, outside/workspace dismissal, Edit/Social identity, missing-
+Mongo Social gating, single existing action invocation, confirmation cancel/
+approval and all four pending disabled/spinner controls. All unit data and request
+responses are inert mocks; no real mutation or external service is involved.
+
+Recorded verification:
+
+* Initial expanded focused selection: 27 passed, two failed (both confirmation
+  cancellation return-focus assertions). A focused follow-up with the insufficient
+  pre-dialog focus attempt retained those same two failures. After the scoped
+  close-autofocus handoff, all 13 then-current responsive tests passed. Assertions
+  were not weakened. Three further parameterised pending-action controls were
+  included in the final selection. An earlier short launch's completion output
+  was not retained and is not used as acceptance evidence.
+* Final `env CI=true npm --prefix frontend test -- --watchAll=false --runInBand
+  --runTestsByPath` selection: 91 passed, 11 suites, zero failures, 10.611s.
+  Component modules: AdminDashboardArticlesResponsive,
+  AdminDashboardAIReviewRefresh, AdminDashboardSubscriberRefresh.red,
+  AdminDashboardFacebookContainment, AdminDashboardMobileSafari,
+  AdminDashboardManualReviewIntent, AdminDashboardManualReviewDate,
+  AdminDashboardManualReviewResponsive, AdminDashboardManualReviewPagination and
+  AdminDashboardPresentation (all .test.jsx under src/components), plus
+  src/services/adminDashboardPolish.test.js. This is the authoritative Stage 3
+  result, not a rerun of unrelated public-site or backend suites.
+* `env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk
+  BUILD_PATH=/private/tmp/ct-admin-stage3-20261201/build npm --prefix frontend run build`
+  compiled successfully, exit 0. main.72be8ec4.js, Admin
+  342.760791d9.chunk.js and main.bee56700.css. Existing fs.F_OK deprecation and
+  stale Browserslist notices remain; nothing was installed to silence them.
+  Source-map content matches the reviewed source. Existing mapped source changes
+  are only AdminDashboard and generated chunk-filename runtime; newly mapped
+  sources are the unchanged existing dropdown wrapper/installed Radix menu
+  dependencies and their existing icon. No existing public source was changed.
+
+Independent agents actually used:
+
+* Nash: read-only targeted history and functional-preservation PASS. Original
+  handlers/identity/confirmations and 164 existing non-render statements, fetch
+  expressions and effects are preserved outside the declared UI handoff. Manual
+  Review/Archive row controls remain byte-identical. Reviewed Admin SHA-256:
+  `3a796d8cc04292827e056e0a56e4d6a63c8485a723401638b7bed0be09db8b4e`.
+* Helmholtz: read-only accessibility infrastructure review and direct inspection
+  of eleven actual saved Safari JPGs; visual PASS, no new blocker. Labels fit,
+  originating Edit/Social/More remain visible, menus stay within the shown
+  viewports, light/dark grouping/contrast is readable, and confirmation copy/
+  Cancel controls are unobscured. Popup overlap of later rows is normal, not a
+  clipping defect. Keyboard interaction results are primary-agent observations,
+  not separately executed by this reviewer. Neither reviewer edited or ran tests,
+  builds, production/browser operations or scheduler work. No unresolved reviewer
+  disagreement remains. Optional preventScroll was not added absent a defect.
+
+Actual Mac Safari comparison used identical three previously recorded public
+article fixtures with explicitly synthetic Mongo identities to expose the same
+Social launcher before/after. Subscriber/customer fixtures are empty; blank
+photographs are a fixture limitation, not a new image defect. Seventeen original
+screenshots cover before/after at 320px, 390px and 1440px responsive settings in
+light/dark, plus open menus and both confirmations. Native Safari Return opened
+More, ArrowDown changed focus, Escape closed it and restored More. At 390px dark,
+both existing confirmation dialogs were opened and CANCELLED; each returned
+focus to the originating More. No confirmation, saved review, Force, import,
+publication, email-send or maintenance operation was approved during visual work.
+The reused loopback preview forbids non-GET requests and never forwards to
+production. Screenshots are actual browser pixels, not mock-ups.
+
+Durable review folder:
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-stage3-20261201`.
+It contains byte-identical originals, six matching before/after comparison sheets,
+index.html and the source/test/screenshot SHA-256 manifest. Owner visual approval
+remains PENDING. These are Safari responsive views, not physical-iPhone, measured
+contrast/touch certification or screen-reader acceptance. Radix's existing menu
+uses arrows/typeahead/Escape and prevents Tab within the menu; this was not
+replaced with a custom keyboard system.
+
+Baseline qualification retained: ChatGPT/Manual Review loading comparisons use
+article.id while their handlers may receive _id/mongo_id. That pre-existing
+cross-identity loading-key mismatch is not silently repaired by this presentation
+change. Valid equal-identity pending controls are covered; a general identity/
+accounting policy change is not authorised.
+
+Local implementation verdict: PASS pending owner visual approval. The complete
+pre-task documentation prefix, original b25bc92 unfinished-work/status/index/config
+and accepted Stage 2 evidence/build are preserved; staging remains empty. No
+commit, push, deployment, backend/data/configuration change or suspended scheduler
+worktree access occurred. Public image alignment, controlled crops/natural-height
+minimum/complete portraits, paired/mobile cards, Top Stories seven-day maximum,
+strict newest-first Latest, advertising positions, authentication/noindex and
+OpenAI Admin-only draft/review remain unchanged. Maintain 40/40/20.
+Scheduler remains operationally ACTIVE as last verified; QA-OPS-001 HIGH OPEN,
+22 November batch-3 qualification and unproven historical RSS/OOM causation remain.
+Single next action: owner visual approval of the saved Stage 3 comparisons.

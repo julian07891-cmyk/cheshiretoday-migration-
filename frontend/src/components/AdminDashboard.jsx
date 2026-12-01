@@ -21,6 +21,7 @@ import { Label } from './ui/label';
 import { Switch } from './ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from './ui/dialog';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from './ui/dropdown-menu';
 import { Calendar } from './ui/calendar';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { getArticleImageDimensions } from '../utils/articleImageDimensions';
@@ -121,6 +122,7 @@ const AdminDashboard = ({ onBack }) => {
   const activeArea = ADMIN_AREA_BY_TAB[activeTab] || 'overview';
   const manualReviewSectionRef = useRef(null);
   const manualReviewHandoffRef = useRef(0);
+  const publishedRowConfirmationTriggerRef = useRef(null);
   
   // Sub-tab navigation state
   const [articleSubTab, setArticleSubTab] = useState('all');
@@ -3386,114 +3388,143 @@ const handleDeleteArticle = async (articleId) => {
                         )}
                       </div>
                       <div
-                        className="col-span-full grid w-full min-w-0 grid-cols-3 gap-2 sm:flex sm:w-auto sm:items-center"
+                        className={`col-span-full grid w-full min-w-0 ${article.mongo_id ? 'grid-cols-3' : 'grid-cols-2'} gap-2 sm:flex sm:w-auto sm:items-center`}
                         data-testid={`article-row-actions-${article.id}`}
                       >
+                        <Button
+                          size="sm"
+                          onClick={() => handleEditArticle(article, 'articles')}
+                          className="min-h-11 w-full gap-1 px-2 bg-blue-600 text-white hover:bg-blue-700 sm:min-h-0 sm:w-auto"
+                          data-testid={`edit-article-${article.id}`}
+                          title="Edit article"
+                          aria-label={`Edit ${article.title}`}
+                        >
+                          <Edit className="hidden h-4 w-4 sm:block" />
+                          Edit
+                        </Button>
                         {article.mongo_id && (
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => setSocialPublishingArticle(article)}
-                            className="min-h-11 w-full text-blue-700 hover:bg-blue-50 border-blue-200 sm:min-h-0 sm:w-auto"
+                            className="min-h-11 w-full gap-1 px-2 text-blue-700 hover:bg-blue-50 border-blue-200 dark:text-blue-300 dark:hover:bg-gray-700 sm:min-h-0 sm:w-auto"
                             title="Social Publishing"
                             aria-label={`Social Publishing for ${article.title}`}
                             data-testid={`social-publishing-${article.mongo_id}`}
                           >
-                            <ImageIcon className="h-4 w-4" />
+                            <ImageIcon className="hidden h-4 w-4 sm:block" />
+                            Social
                           </Button>
                         )}
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleEditArticle(article, 'articles')}
-                          className="min-h-11 w-full text-blue-600 hover:text-blue-700 hover:bg-blue-50 border-blue-200 sm:min-h-0 sm:w-auto"
-                          data-testid={`edit-article-${article.id}`}
-                          title="Edit article"
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleAIReviewArticle(article._id || article.id)}
-                          disabled={actionLoading === `ai-review-${article.id}`}
-                          className="min-h-11 w-full text-purple-600 hover:text-purple-700 hover:bg-purple-50 border-purple-200 sm:min-h-0 sm:w-auto"
-                          title="Check with ChatGPT"
-                        >
-                          {actionLoading === `ai-review-${article.id}` ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <AlertCircle className="h-4 w-4" />
-                          )}
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleForceLiveArticle(article.id)}
-                          disabled={actionLoading === `force-${article.id}`}
-                          className="min-h-11 w-full text-green-600 hover:text-green-700 hover:bg-green-50 border-green-200 sm:min-h-0 sm:w-auto"
-                          title="Force show on homepage"
-                        >
-                          {actionLoading === `force-${article.id}` ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Zap className="h-4 w-4" />
-                          )}
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={async () => {
-                            const confirmed = await showConfirmation({
-                              title: 'Send Article to Manual Review',
-                              description: `Move "${article.title}" out of the public site and into Manual Review for editing?`,
-                              variant: 'warning',
-                              confirmText: 'Send to Manual Review',
-                              cancelText: 'Cancel'
-                            });
-                            if (confirmed) {
-                              handleMoveToManualReview(
-                                article.mongo_id || article._id || article.id
-                              );
-                            }
-                          }}
-                          disabled={actionLoading === `manual-review-${article.id}`}
-                          className="min-h-11 w-full text-amber-600 hover:text-amber-700 hover:bg-amber-50 border-amber-200 sm:min-h-0 sm:w-auto"
-                          title="Send article to Manual Review"
-                          data-testid={`manual-review-article-${article.id}`}
-                        >
-                          {actionLoading === `manual-review-${article.id}` ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <AlertCircle className="h-4 w-4" />
-                          )}
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={async () => {
-                            const confirmed = await showConfirmation({
-                              title: 'Archive Article',
-                              description: `Archive "${article.title}"? It will remain available in the archive.`,
-                              variant: 'destructive',
-                              confirmText: 'Archive Article',
-                              cancelText: 'Cancel'
-                            });
-                            if (confirmed) {
-                              handleDeleteArticle(article.id);
-                            }
-                          }}
-                          disabled={actionLoading === `delete-article-${article.id}`}
-                          className="min-h-11 w-full text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200 sm:min-h-0 sm:w-auto"
-                          title="Archive article"
-                          data-testid={`delete-article-${article.id}`}
-                        >
-                          {actionLoading === `delete-article-${article.id}` ? (
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                          ) : (
-                            <Archive className="h-4 w-4" />
-                          )}
-                        </Button>
+                        <DropdownMenu modal={false}>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="min-h-11 w-full gap-1 px-2 sm:min-h-0 sm:w-auto"
+                              title="More article actions"
+                              id={`article-row-more-${article.id}`}
+                              aria-label={`More actions for ${article.title}`}
+                              data-testid={`article-row-more-${article.id}`}
+                            >
+                              More
+                              <ChevronDown className="h-3 w-3 shrink-0" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="end"
+                            collisionPadding={12}
+                            className="w-64 max-w-[calc(100vw-2rem)] dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+                            aria-label={`More actions for ${article.title}`}
+                            data-testid={`article-row-more-menu-${article.id}`}
+                          >
+                            <DropdownMenuLabel>Editorial check</DropdownMenuLabel>
+                            <DropdownMenuItem
+                              onSelect={() => handleAIReviewArticle(article._id || article.id)}
+                              disabled={actionLoading === `ai-review-${article.id}`}
+                              className="min-h-11 whitespace-normal text-purple-700 focus:bg-purple-50 dark:text-purple-300 dark:focus:bg-gray-700"
+                              title="Check with ChatGPT"
+                            >
+                              {actionLoading === `ai-review-${article.id}` ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <AlertCircle className="h-4 w-4" />
+                              )}
+                              Check with ChatGPT
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuLabel>Changes public visibility</DropdownMenuLabel>
+                            <DropdownMenuItem
+                              onSelect={() => handleForceLiveArticle(article.id)}
+                              disabled={actionLoading === `force-${article.id}`}
+                              className="min-h-11 whitespace-normal text-amber-800 focus:bg-amber-50 dark:text-amber-300 dark:focus:bg-gray-700"
+                              title="Force show on homepage"
+                            >
+                              {actionLoading === `force-${article.id}` ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <Zap className="h-4 w-4" />
+                              )}
+                              Force show on homepage
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={async () => {
+                                publishedRowConfirmationTriggerRef.current = document.getElementById(`article-row-more-${article.id}`);
+                                const confirmed = await showConfirmation({
+                                  title: 'Send Article to Manual Review',
+                                  description: `Move "${article.title}" out of the public site and into Manual Review for editing?`,
+                                  variant: 'warning',
+                                  confirmText: 'Send to Manual Review',
+                                  cancelText: 'Cancel'
+                                });
+                                if (confirmed) {
+                                  handleMoveToManualReview(
+                                    article.mongo_id || article._id || article.id
+                                  );
+                                }
+                              }}
+                              disabled={actionLoading === `manual-review-${article.id}`}
+                              className="min-h-11 whitespace-normal text-amber-800 focus:bg-amber-50 dark:text-amber-300 dark:focus:bg-gray-700"
+                              title="Send article to Manual Review"
+                              data-testid={`manual-review-article-${article.id}`}
+                            >
+                              {actionLoading === `manual-review-${article.id}` ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <AlertCircle className="h-4 w-4" />
+                              )}
+                              Send to Manual Review
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuLabel>Archive</DropdownMenuLabel>
+                            <DropdownMenuItem
+                              onSelect={async () => {
+                                publishedRowConfirmationTriggerRef.current = document.getElementById(`article-row-more-${article.id}`);
+                                const confirmed = await showConfirmation({
+                                  title: 'Archive Article',
+                                  description: `Archive "${article.title}"? It will remain available in the archive.`,
+                                  variant: 'destructive',
+                                  confirmText: 'Archive Article',
+                                  cancelText: 'Cancel'
+                                });
+                                if (confirmed) {
+                                  handleDeleteArticle(article.id);
+                                }
+                              }}
+                              disabled={actionLoading === `delete-article-${article.id}`}
+                              className="min-h-11 whitespace-normal text-red-700 focus:bg-red-50 dark:text-red-300 dark:focus:bg-gray-700"
+                              title="Archive article"
+                              data-testid={`delete-article-${article.id}`}
+                            >
+                              {actionLoading === `delete-article-${article.id}` ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <Archive className="h-4 w-4" />
+                              )}
+                              Archive article
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </div>
                   ))}
@@ -6653,7 +6684,17 @@ const handleDeleteArticle = async (articleId) => {
 
       {/* Confirmation Dialog */}
       <Dialog open={confirmDialog.open} onOpenChange={(open) => !open && confirmDialog.onCancel?.()}>
-        <DialogContent className="admin-mobile-scope sm:max-w-md">
+        <DialogContent
+          className="admin-mobile-scope sm:max-w-md"
+          onCloseAutoFocus={(event) => {
+            const trigger = publishedRowConfirmationTriggerRef.current;
+            publishedRowConfirmationTriggerRef.current = null;
+            if (trigger?.isConnected) {
+              event.preventDefault();
+              trigger.focus();
+            }
+          }}
+        >
           <DialogHeader>
             <DialogTitle className={`flex items-center gap-2 ${
               confirmDialog.variant === 'destructive' ? 'text-red-600' : 

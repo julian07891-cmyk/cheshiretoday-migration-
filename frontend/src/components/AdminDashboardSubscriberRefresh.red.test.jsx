@@ -203,7 +203,11 @@ describe('Admin saved-risk-review subscriber refresh contract (RED)', () => {
   test('successful saved risk review updates article data without reloading subscribers', async () => {
     await renderArticles();
     const boundary = requests.length;
-    await click(`[data-testid="article-row-${ARTICLE_ID}"] button[title="Check with ChatGPT"]`);
+    await act(async () => container.querySelector(`[data-testid="article-row-more-${ARTICLE_ID}"]`)
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+    await flush();
+    await act(async () => document.querySelector('[role="menuitem"][title="Check with ChatGPT"]').click());
+    await flush();
     expect(requests.slice(boundary).filter((request) => request.startsWith('POST '))).toEqual([
       `POST ${REVIEW}`,
     ]); // Saved risk review, never the separate unsaved rewrite-draft endpoint.
@@ -220,7 +224,11 @@ describe('Admin saved-risk-review subscriber refresh contract (RED)', () => {
     await renderArticles();
     reviewStatus = status;
     const boundary = requests.length;
-    await click(`[data-testid="article-row-${ARTICLE_ID}"] button[title="Check with ChatGPT"]`);
+    await act(async () => container.querySelector(`[data-testid="article-row-more-${ARTICLE_ID}"]`)
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+    await flush();
+    await act(async () => document.querySelector('[role="menuitem"][title="Check with ChatGPT"]').click());
+    await flush();
     expect(requests.slice(boundary)).toEqual([`POST ${REVIEW}`]);
     expect(toast).toHaveBeenCalledWith(expect.objectContaining({
       title: '❌ ChatGPT review failed',

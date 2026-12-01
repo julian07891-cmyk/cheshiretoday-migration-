@@ -165,7 +165,13 @@ describe('saved AI risk-review context preservation', () => {
     await act(async () => jest.advanceTimersByTime(300));
     await flush();
   };
-  const reviewArticle = (id) => click(row(id)?.querySelector('button[title="Check with ChatGPT"]'));
+  const reviewArticle = async (id) => {
+    const more = row(id)?.querySelector('[data-testid^="article-row-more-"]');
+    expect(more).not.toBeNull();
+    await act(async () => more.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })));
+    await flush();
+    await click(document.querySelector('[role="menuitem"][title="Check with ChatGPT"]'));
+  };
 
   test('preserves active article search, row identity and review display without another list read', async () => {
     inventory = [article('neighbour'), article('searched')];
