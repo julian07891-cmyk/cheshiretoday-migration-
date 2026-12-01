@@ -104,6 +104,8 @@ const AdminDashboard = ({ onBack }) => {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
+  const manualReviewSectionRef = useRef(null);
+  const manualReviewHandoffRef = useRef(0);
   
   // Sub-tab navigation state
   const [articleSubTab, setArticleSubTab] = useState('all');
@@ -1056,6 +1058,26 @@ const AdminDashboard = ({ onBack }) => {
       analyticsRequestRef.current += 1;
     };
   }, [activeTab, analyticsPeriod, fetchAnalyticsSummary, isAuthenticated]);
+
+  const openArchiveWorkspace = (focusManualReview = false) => {
+    const handoffId = ++manualReviewHandoffRef.current;
+    setActiveTab('archive');
+    // Keep the existing Archive entry's request sequence and loading behaviour.
+    const archiveRequest = fetchArchivedArticles();
+    const reviewRequest = fetchManualReviewArticles();
+    const statsRequest = fetchArticleStats();
+
+    if (focusManualReview) {
+      Promise.allSettled([archiveRequest, reviewRequest, statsRequest]).then(() => {
+        requestAnimationFrame(() => {
+          const section = manualReviewSectionRef.current;
+          if (!section || handoffId !== manualReviewHandoffRef.current) return;
+          section.focus({ preventScroll: true });
+          section.scrollIntoView({ block: 'start' });
+        });
+      });
+    }
+  };
 
   // Archive management functions
   const fetchArchivedArticles = async (searchValue = archivedArticleSearch) => {
@@ -2885,8 +2907,168 @@ const handleDeleteArticle = async (articleId) => {
           </div>
         )}
         
+        {/* Tabs - Improved Navigation */}
+        <nav aria-label="Admin sections" className="bg-card dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 mb-4 p-1" data-testid="admin-navigation">
+          <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600">
+            <Button
+              variant={activeTab === 'overview' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('overview')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'overview' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-overview"
+            >
+              <BarChart3 className="h-4 w-4" />
+              <span className="hidden xs:inline">Overview</span>
+              <span className="xs:hidden">Home</span>
+            </Button>
+            <Button
+              variant={activeTab === 'articles' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('articles')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'articles' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-articles"
+            >
+              <FileText className="h-4 w-4" />
+              <span>Articles</span>
+              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{articles.length}</Badge>
+            </Button>
+            <Button
+              variant={activeTab === 'subscribers' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('subscribers')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'subscribers' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-subscribers"
+            >
+              <Users className="h-4 w-4" />
+              <span>Newsletter</span>
+              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{subscribers.length}</Badge>
+            </Button>
+            <Button
+              variant={activeTab === 'newsimport' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('newsimport')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'newsimport' ? '!bg-blue-600 hover:!bg-blue-700 !text-white' : '!text-foreground dark:!text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-newsimport"
+            >
+              <MapPin className="h-4 w-4" />
+              <span className="hidden sm:inline">News Import</span>
+              <span className="sm:hidden">Import</span>
+            </Button>
+            <Button
+              variant={activeTab === 'facebook' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('facebook')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'facebook' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-facebook"
+            >
+              <Facebook className="h-4 w-4" />
+              <span>Facebook</span>
+            </Button>
+            <Button
+              variant={activeTab === 'digest' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('digest')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'digest' ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-digest"
+            >
+              <Mail className="h-4 w-4" />
+              <span>Email</span>
+            </Button>
+            <Button
+              variant={activeTab === 'analytics' ? 'default' : 'ghost'}
+              onClick={() => setActiveTab('analytics')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'analytics' ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-analytics"
+            >
+              <TrendingUp className="h-4 w-4" />
+              <span>Analytics</span>
+            </Button>
+            <Button
+              variant={activeTab === 'archive' ? 'default' : 'ghost'}
+              onClick={() => openArchiveWorkspace()}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'archive' ? 'bg-gray-700 hover:bg-gray-800 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-archive"
+            >
+              <Archive className="h-4 w-4" />
+              <span>Archive</span>
+            </Button>
+            <Button
+              variant={activeTab === 'affiliates' ? 'default' : 'ghost'}
+              onClick={() => {
+                setActiveTab('affiliates');
+                if (affiliateProducts.length === 0) fetchAffiliateProducts();
+              }}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'affiliates' ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-affiliates"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>Affiliates</span>
+            </Button>
+            <Button
+              variant={activeTab === 'advertising' ? 'default' : 'ghost'}
+              onClick={() => {
+                setActiveTab('advertising');
+                fetchAdvertiserLeads();
+                fetchSponsoredPlacements();
+              }}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'advertising' ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-advertising"
+            >
+              <PoundSterling className="h-4 w-4" />
+              <span className="hidden sm:inline">Advertising</span>
+              <span className="sm:hidden">Ads</span>
+              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{advertiserLeads.length}</Badge>
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => setActiveTab('jobs')}
+              size="sm"
+              className={`flex items-center gap-2 min-w-fit ${activeTab === 'jobs' ? '!bg-emerald-600 hover:!bg-emerald-700 !text-white' : '!text-foreground dark:!text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+              data-testid="tab-jobs"
+            >
+              <Briefcase className="h-4 w-4" />
+              <span>Jobs</span>
+            </Button>
+          </div>
+          {/* Mobile scroll hint */}
+          <p className="text-xs text-gray-400 text-center mt-1 sm:hidden">← Swipe for more tabs →</p>
+        </nav>
+
+        {activeTab === 'overview' && (
+          <Card className="mb-6" data-testid="admin-daily-management">
+            <CardHeader>
+              <CardTitle className="text-lg">Daily management</CardTitle>
+              <CardDescription>Open an existing workspace without running an operational action.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <Button variant="outline" onClick={() => setActiveTab('articles')} className="h-auto min-h-12 justify-start gap-2 px-4 py-3 text-left whitespace-normal" data-testid="admin-shortcut-articles">
+                  <FileText className="h-4 w-4 shrink-0 text-emerald-600" />
+                  Articles
+                </Button>
+                <Button variant="outline" onClick={() => openArchiveWorkspace(true)} className="h-auto min-h-12 justify-start gap-2 px-4 py-3 text-left whitespace-normal" data-testid="admin-shortcut-manual-review">
+                  <Archive className="h-4 w-4 shrink-0 text-emerald-600" />
+                  Manual Review
+                </Button>
+                <Button variant="outline" onClick={() => setActiveTab('subscribers')} className="h-auto min-h-12 justify-start gap-2 px-4 py-3 text-left whitespace-normal" data-testid="admin-shortcut-newsletter">
+                  <Users className="h-4 w-4 shrink-0 text-emerald-600" />
+                  Newsletter management
+                </Button>
+                <Button variant="outline" onClick={() => setActiveTab('analytics')} className="h-auto min-h-12 justify-start gap-2 px-4 py-3 text-left whitespace-normal" data-testid="admin-shortcut-analytics">
+                  <TrendingUp className="h-4 w-4 shrink-0 text-emerald-600" />
+                  Analytics
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Stats Cards - Using memoized components for speed */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6" data-testid="admin-statistics">
           <StatCard 
             title="Total Articles" 
             value={stats?.articles?.total || 0} 
@@ -2922,13 +3104,19 @@ const handleDeleteArticle = async (articleId) => {
           </Card>
         </div>
 
-        {/* Quick Actions */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle className="text-lg">Quick Actions</CardTitle>
-            <CardDescription>Editorial, distribution and maintenance actions</CardDescription>
-          </CardHeader>
-          <CardContent>
+        {/* Original actions remain available, but are not the daily navigation. */}
+        <Card className="mb-6" data-testid="admin-advanced-tools">
+          <details>
+            <summary className="cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold text-foreground dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2" data-testid="admin-advanced-tools-toggle">
+              Advanced Tools
+              <span className="mt-1 block text-xs font-normal text-muted-foreground dark:text-gray-400">
+                Article creation, imports, newsletter sending and content maintenance
+              </span>
+            </summary>
+            <CardContent className="pt-4">
+              <p className="mb-4 text-sm text-muted-foreground dark:text-gray-400">
+                These existing controls can publish, send or remove content. Use only for the intended operation.
+              </p>
             <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-8 gap-2">
               {/* Add Article Button */}
               <Button 
@@ -3038,145 +3226,9 @@ const handleDeleteArticle = async (articleId) => {
                 <span>Run RSS Sync</span>
               </Button>
             </div>
-          </CardContent>
+            </CardContent>
+          </details>
         </Card>
-
-        {/* Tabs - Improved Navigation */}
-        <div className="bg-card dark:bg-gray-800 rounded-lg shadow-sm border dark:border-gray-700 mb-4 p-1">
-          <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600">
-            <Button 
-              variant={activeTab === 'overview' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('overview')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'overview' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-overview"
-            >
-              <BarChart3 className="h-4 w-4" />
-              <span className="hidden xs:inline">Overview</span>
-              <span className="xs:hidden">Home</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'articles' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('articles')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'articles' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-articles"
-            >
-              <FileText className="h-4 w-4" />
-              <span>Articles</span>
-              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{articles.length}</Badge>
-            </Button>
-            <Button 
-              variant={activeTab === 'subscribers' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('subscribers')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'subscribers' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-subscribers"
-            >
-              <Users className="h-4 w-4" />
-              <span>Newsletter</span>
-              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{subscribers.length}</Badge>
-            </Button>
-            <Button 
-              variant={activeTab === 'newsimport' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('newsimport')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'newsimport' ? '!bg-blue-600 hover:!bg-blue-700 !text-white' : '!text-foreground dark:!text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-newsimport"
-            >
-              <MapPin className="h-4 w-4" />
-              <span className="hidden sm:inline">News Import</span>
-              <span className="sm:hidden">Import</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'facebook' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('facebook')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'facebook' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-facebook"
-            >
-              <Facebook className="h-4 w-4" />
-              <span>Facebook</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'digest' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('digest')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'digest' ? 'bg-orange-600 hover:bg-orange-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-digest"
-            >
-              <Mail className="h-4 w-4" />
-              <span>Email</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'analytics' ? 'default' : 'ghost'}
-              onClick={() => setActiveTab('analytics')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'analytics' ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-analytics"
-            >
-              <TrendingUp className="h-4 w-4" />
-              <span>Analytics</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'archive' ? 'default' : 'ghost'}
-              onClick={() => {
-                setActiveTab('archive');
-                // Always fetch fresh archive data when clicking the tab
-                fetchArchivedArticles();
-                fetchManualReviewArticles();
-                fetchArticleStats();
-              }}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'archive' ? 'bg-gray-700 hover:bg-gray-800 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-archive"
-            >
-              <Archive className="h-4 w-4" />
-              <span>Archive</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'affiliates' ? 'default' : 'ghost'}
-              onClick={() => {
-                setActiveTab('affiliates');
-                if (affiliateProducts.length === 0) fetchAffiliateProducts();
-              }}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'affiliates' ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-affiliates"
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span>Affiliates</span>
-            </Button>
-            <Button 
-              variant={activeTab === 'advertising' ? 'default' : 'ghost'}
-              onClick={() => {
-                setActiveTab('advertising');
-                fetchAdvertiserLeads();
-                fetchSponsoredPlacements();
-              }}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'advertising' ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'text-foreground dark:text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-advertising"
-            >
-              <PoundSterling className="h-4 w-4" />
-              <span className="hidden sm:inline">Advertising</span>
-              <span className="sm:hidden">Ads</span>
-              <Badge variant="secondary" className="ml-1 text-xs hidden sm:inline-flex">{advertiserLeads.length}</Badge>
-            </Button>
-            <Button 
-              variant="ghost"
-              onClick={() => setActiveTab('jobs')}
-              size="sm"
-              className={`flex items-center gap-2 min-w-fit ${activeTab === 'jobs' ? '!bg-emerald-600 hover:!bg-emerald-700 !text-white' : '!text-foreground dark:!text-gray-100 font-medium hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-              data-testid="tab-jobs"
-            >
-              <Briefcase className="h-4 w-4" />
-              <span>Jobs</span>
-            </Button>
-          </div>
-          {/* Mobile scroll hint */}
-          <p className="text-xs text-gray-400 text-center mt-1 sm:hidden">← Swipe for more tabs →</p>
-        </div>
 
         {/* Tab Content */}
         {activeTab === 'overview' && (
@@ -4260,11 +4312,11 @@ const handleDeleteArticle = async (articleId) => {
             </Card>
 
             {/* Manual Review Articles List */}
-            <Card>
+            <Card id="admin-manual-review" ref={manualReviewSectionRef} tabIndex={-1} role="region" aria-labelledby="admin-manual-review-title" className="scroll-mt-4">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle>Manual Review Articles</CardTitle>
+                    <CardTitle id="admin-manual-review-title">Manual Review Articles</CardTitle>
                     <CardDescription>
                       <span data-testid="manual-review-count">
                         Showing {manualReviewArticles.length} of {manualReviewTotal}

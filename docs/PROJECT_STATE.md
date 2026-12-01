@@ -4939,3 +4939,263 @@ the original unfinished work, 40/40/20 editorial strategy, QA-OPS-001 HIGH OPEN,
 the unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
 causation. Production scheduling remains operationally ACTIVE, not paused; this
 offline frontend correction does not alter it. Stop after reporting.
+
+## 1 December 2026 — Top Stories freshness released and live Safari accepted
+
+The owner separately authorised local commit
+`21562d3e5b30f6c0f8579487e9b14939781043b5`, sole parent
+`f02ea35b0968dccb5f9c02aad060eaa03599784b`, containing exactly HomePageV1.jsx,
+HomePageV1.test.jsx and this documentation. Approved hashes matched before release;
+the release worktree and staging were clean, with the candidate exactly one commit
+ahead. The initial release attempt stopped without pushing because Safari was
+inaccessible. After the owner unlocked the Mac, all release gates were refreshed.
+
+Fresh authenticated Render evidence showed the exact f02ea35 parent Live,
+Auto-Deploy On Commit, no conflicting deployment, one configured Standard
+instance and the existing single-Uvicorn start command. The authenticated
+read-only active-operations report at 2026-12-01T10:30:50.335283+00:00 returned
+HTTP 200, known/ok, active_operations_v1 and zero for all eight activity categories,
+including article generation/import/maintenance, Daily Brief, Weekly Roundup and
+manual newsletters. This is qualified point-in-time, process-local evidence
+(all_instances_covered=false), not a distributed lock or guarantee that subsequent
+activity cannot begin. No business action, subscription or subscriber change was
+invoked during verification; no credential value was exposed.
+
+The final Git safety gate passed at 2026-12-01T10:32:27.199Z. One normal
+fast-forward push advanced full-scrape-prod from f02ea35 to the exact approved
+21562d3 commit. Independent remote readback matched. Render Auto-Deploy
+`dep-dc7a4fnb9u1s73880bcg`, triggered at 1 December 10:32:30 GMT+0, completed
+in 2m 33s. Its authenticated detail explicitly showed Deploy succeeded|Live and
+full SHA `21562d3e5b30f6c0f8579487e9b14939781043b5`. The final refreshed queue
+retained this deployment as Live with no conflicting deployment observed. No
+force-push, duplicate/manual deployment, restart or configuration change occurred.
+
+Actual live desktop Safari displayed the following four Top Stories:
+
+| Position | Headline | Publication timestamp | Displayed allocation |
+|---|---|---|---|
+| 1 | Chester playwright seeks performers for brand new 1980s musical comedy | 30 November 2026 13:12 UTC | Local News |
+| 2 | New cycle ramps at Sandbach station give boost to e-bike owners but rail chair says lift is needed | 30 November 2026 15:33 UTC | Local News |
+| 3 | Crewe leaders take major regeneration and investment plans to No 10 North | 30 November 2026 06:00 UTC | Business |
+| 4 | UK house prices forecast to hit 25-year low relative to incomes | 30 November 2026 06:00:30 UTC | Business |
+
+At the 10:40:02.508Z verification snapshot, their ages were approximately 21.47,
+19.12, 28.67 and 28.66 hours, respectively. All were within seven days; the
+1 October report was absent from Top Stories. The two-Local/two-Business visible
+selection priorities remained intact, including the existing Local/Finance raw
+categories displayed through Business allocation. All selected IDs belonged to
+the unchanged normal public homepage feed. The endpoint's existing unarchived/
+Manual Review eligibility predicates remain unchanged; no archived collection
+or stale fallback was used to obtain four cards. The projection does not expose
+per-record archived flags, so this is public-feed/source-boundary evidence, not a
+separate production database archive audit.
+
+Before/after bounded public feed captures at 10:33:53.789Z (previous release still
+Live during build) and 10:40:02.508Z each contained the same 78 records, with no
+added, removed or changed article records. Source-selector reconciliation at the
+captured clocks therefore attributes the observed Top Stories replacement to
+the approved rule, not new publication or content editing. Hero remained the
+Congleton dairy-firm festive-delivery story. The candidate and previous selector
+produce identical Hero and all 36 Latest card objects on the same current data.
+Expanded actual Safari Latest showed 36 unique headlines in the same sequence;
+all matched the reconciled feed, with no publication-date inversions. Top Stories
+has four unique IDs, and Hero is excluded from both Top Stories and Latest.
+This does not claim removal of intentional pre-existing cross-section reuse.
+
+Safari screenshots showed the existing Hero, thumbnail images, card styling,
+paired Latest rows, house-guide strips and local-advertising CTA in their existing
+positions. A temporary reduced browser zoom allowed all four Top Stories to be
+viewed together, then actual-size zoom was restored. No CSS, images, placements,
+prices or presentation component changed. Changed Top Stories reservations can
+redistribute candidates within existing shared-dedupe sections; that is a
+selection consequence, not new article publication or a layout modification.
+No physical-iPhone acceptance is claimed by this desktop Safari check.
+
+Post-release /health returned HTTP 200/healthy. Fresh /api/scheduler-status at
+10:40:02.508Z reported scheduler_running=true and eight registered jobs. The next
+article run was 12:00 UTC on 1 December; the next Daily Brief was 07:30 UTC on
+2 December, with all four Sunday batches registered for 6 December. Production
+scheduling is operationally ACTIVE, not paused; no scheduler setting changed.
+
+Recorded public evidence under /private/tmp/ct-top-stories-freshness-20261201:
+release-before.json SHA-256
+`3f1850c5117eeab3c80e5c1b5344c3601bf3e34c5e3921daf3b7ac1c8f6d1992`;
+release-after.json SHA-256
+`d832410fb782850f32d0c773f4c67230423bed4e2e1064b2952899af0aec1cb5`;
+live-acceptance.json SHA-256
+`9a2d1cbde68e8a1f9b8d0101267df991ad2ec24c1fbb17bdc4e9660f00c7b9b9`.
+The accepted 74 tests, production build and independent Galileo source/test review
+were reused, not rerun. No agent performed a new independent live review; the
+primary agent owns the release observations and reconciliation.
+
+Runtime/test hashes remain the approved bd1553b8/99dc7205 identities above. This
+local append preserves every byte of the preceding 328636-byte documentation,
+SHA-256 `b9a498166e27f671d8139e15ababb8e6aca5a76e4709160d2240c27ddc3593a9`.
+It is not an additional commit or production deployment. Original repository
+b25bc92 HEAD, status fingerprint, index and config remained unchanged; suspended
+scheduler worktrees were not accessed. No article edit, scoring adjustment,
+newsletter send/replay, affiliate/ad click, enquiry or payment action occurred.
+
+Bounded release/live acceptance verdict: PASS. Preserve the seven-day policy,
+existing parser/memoisation and five-selected/four-displayed qualifications,
+40/40/20, QA-OPS-001 HIGH OPEN, the unresolved 22 November batch-3 qualification
+and unproven historical RSS/OOM causation. Stop after reporting; no further
+implementation or operational action is authorised by this release record.
+
+## 1 December 2026 — owner acceptance, task closure and permanent card-visual preservation
+
+The owner accepts the live Top Stories freshness correction at
+`21562d3e5b30f6c0f8579487e9b14939781043b5` and closes this implementation task.
+The preceding release documentation and all existing acceptance evidence remain
+preserved. No further implementation or investigation follows from this closure.
+
+**Permanent visual preservation requirement:** All future homepage and
+article-card changes must preserve the previously accepted image-to-text alignment
+on desktop and mobile. Compact photographs should align with the top of the
+adjacent text and bottom of the date/read-time metadata wherever practical.
+
+Preserve the accepted controlled landscape cropping, natural-height minimum,
+complete portrait protection, paired desktop arrangement and mobile layout.
+Do not sacrifice important photographic subjects merely to achieve exact edge
+alignment. Existing documented image-handling limitations and accepted practical
+trade-offs remain in force; this requirement does not authorise another redesign.
+
+Future changes affecting cards must review the complete relevant image-layout
+history and verify these established visual requirements before acceptance.
+Preserve the Top Stories maximum publication age of seven days, existing Hero
+selection, strict newest-first Latest ordering, 40/40/20 editorial strategy and
+existing advertising positions.
+
+Production scheduling remains operationally ACTIVE. QA-OPS-001 remains HIGH OPEN.
+The unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
+causation remain unchanged. This is a documentation-only owner checkpoint, not
+a fresh production probe. No code changes, repeated tests/builds, commit, push,
+documentation-only deployment or suspended-worktree access occurred.
+
+This append preserves the entire preceding 335470-byte documentation prefix,
+SHA-256 `68fba658170075c53ab6c9ea79161c8b2aaed3fb16b3f1452adf2e0cdd084a03`.
+The release record and this closure remain local and uncommitted pending separate
+authorisation. Record complete; implementation task CLOSED.
+
+## 1 December 2026 — Stage 1 bounded Admin presentation candidate (offline; owner visual approval pending)
+
+Owner authority: implement only routine overview navigation, collapsed existing
+operational tools, navigation before statistics on mobile, and direct access to
+the existing Manual Review workspace. This is not the deferred grouped-navigation
+redesign and does not authorise article-row menus or repairs to unrelated limits.
+
+Verified release worktree:
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Release-Worktrees/advertising-7e9f7ca`.
+Detached HEAD remains `21562d3e5b30f6c0f8579487e9b14939781043b5`, parent
+`f02ea35b0968dccb5f9c02aad060eaa03599784b`. The existing 137 appended documentation
+lines were the only pre-task modification; staging was empty. The last verified
+production release remains 21562d3; no new production/deployment probe or change
+was required or performed during this offline presentation task.
+
+Exactly three candidate files:
+
+* `frontend/src/components/AdminDashboard.jsx`: move the existing eleven-tab
+  navigation before statistics; add four restrained Daily management shortcuts
+  (Articles, Manual Review, Newsletter management, Analytics); place all eight
+  original Quick Actions in a native, initially collapsed Advanced Tools disclosure.
+  Reuse existing styling and breakpoints: one shortcut column below sm, two at sm,
+  four at lg. The narrow layout was corrected after actual 320px Safari showed
+  clipping in the initially proposed two-column shortcut grid.
+* `frontend/src/components/AdminDashboardPresentation.test.jsx`: eleven focused
+  presentation/navigation controls, using existing React/Jest infrastructure.
+* `docs/PROJECT_STATE.md`: this append only, in addition to preserved earlier
+  release/closure records. No backend, endpoint, dependency, public page, image,
+  advertising, subscriber or production configuration file changed.
+
+Manual Review opens the single existing Archive/review workspace. The shared entry
+helper starts the same three existing reads immediately and in their original
+order: archived list (20), review list (100), article statistics. Only the new
+shortcut waits for those reads to settle before focusing/scrolling the existing
+review region. Every Archive entry has a visual-handoff identity, so an older
+pending shortcut cannot later focus a newly entered ordinary Archive workspace.
+This guard fixes a genuine issue found by independent review; it changes no
+request, loader, publication or storage behaviour. Exact pixel scroll offset may
+vary with Safari responsive rendering; direct queue access and focus were observed.
+
+Preservation evidence: all eight original action-button JSX bodies remain
+byte-identical; 75 pre-existing named non-component function values (including
+useCallback bodies and nested helpers) remain byte-identical in AST/source
+comparison. Existing confirmations, disabled/loading states, authentication,
+Admin noindex ownership, archive distinctions, OpenAI Admin-only draft/review
+authority and operational handlers are unchanged. Articles/Newsletter shortcuts
+add no reads; Analytics invokes only its existing loader; expanding Advanced Tools
+adds no reads. Build-source-map comparison changes only AdminDashboard.jsx and
+Webpack's generated chunk-filename runtime; all other mapped source is unchanged.
+
+Focused verification (no live operations): the initial nine-file Admin selection
+passed all 61 existing tests, with two failures confined to the new test harness
+(Radix requestAnimationFrame assumptions and a portal queried in the wrong DOM
+root). Those harness checks were corrected without weakening existing assertions.
+The subsequent new-file run passed 9/9. After Safari handoff and narrow-grid fixes,
+bounded selections passed 33/33 and 18/18. Following the independently identified
+stale-focus correction, the final invocation was:
+
+`env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/AdminDashboardPresentation.test.jsx src/components/AdminDashboardManualReviewPagination.test.jsx src/components/AdminDashboardManualReviewIntent.test.jsx`
+
+Final result: 34 passed, three suites, zero failures, 5.292 seconds. This comprises
+the eleven new presentation tests and 23 directly related established controls;
+it is not a claim that every prior selection was rerun on the final source.
+Other selected existing controls covered Admin polish, mobile Safari, analytics,
+Facebook containment, AI-review refresh and subscriber lifecycle. No operational
+button or backend mutation was invoked by the visual checks.
+
+Final frontend production build:
+`env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-admin-stage1-20261201/reviewed-build npm --prefix frontend run build`.
+Exit 0, compiled successfully; `main.ef35e3cf.js`, Admin lazy chunk
+`744.a942eb2a.chunk.js`, CSS `main.be4049c6.css`. The Admin source map matches the
+final source byte-for-byte. Existing fs.F_OK deprecation and stale Browserslist
+notices were not repaired or used to introduce dependency updates.
+
+Actual Mac Safari before/after captures use identical inert read-only fixtures,
+not production subscriber/campaign data: three recorded public articles, zero
+subscribers and one clearly labelled synthetic review item. The existing HEAD
+build was reused as baseline and verified against the pre-task Admin source.
+Desktop 1440x900 and responsive 390x844 dark, plus 320x844 light, show navigation
+first, readable shortcuts, retained statistics and closed Advanced Tools. The
+expanded desktop capture shows all eight original actions. Direct Manual Review
+entry focuses the existing queue. The final reviewed build was captured again
+after the nonvisual handoff guard. The local preview forbids non-GET operations
+and forwards no API requests to production; its final audit records GET only,
+zero attempted/blocked mutations, fixtureOnly=true and externalForwarding=false.
+This is responsive Mac Safari evidence, NOT physical-iPhone or production mutation
+acceptance. No real subscription, publication, import, send or data edit occurred.
+
+Durable screenshots, original bytes, labelled comparisons and manifest:
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-stage1-20261201`.
+Open `index.html`; selected originals are in `originals/`. Superseded/mislabelled
+captures are preserved separately in `preliminary-not-final/`, never used as final
+acceptance evidence. Comparison images only crop browser chrome consistently and
+add labels; they are not generated mock-ups. Manifest SHA-256:
+`56f58f4369988b57cfaeda3063084b5e51ae27cec79cd35678c6827267fe3d12`.
+
+Independent read-only agents actually used: Nash reviewed functional preservation,
+identified the superseded-focus race and returned PASS after its minimal guard
+and regression were inspected. Helmholtz inspected eight actual Safari captures
+and returned observed visual PASS, noting the mobile vertical-length trade-off
+and pre-existing narrow statistic spacing. His screenshot review preceded the
+nonvisual handoff token guard; the primary agent verified the rebuilt candidate.
+Neither agent ran tests, changed files or exercised production. No outstanding
+review disagreement remains; owner visual approval is still pending.
+
+Final implementation SHA-256:
+AdminDashboard.jsx `2a9223d7a077a0fe40e5a65c6d981a32430f638ab2b48f199113c8adcbcb8f04`;
+AdminDashboardPresentation.test.jsx
+`c41b557a1c0ef60be7244dabcdbeeb22fe990a2c989a180d82fe3a583db26089`.
+This append preserves the entire 337604-byte pre-task documentation prefix,
+SHA-256 `141075b5c17ada417153cc3d5fdfcb113ca34d25bc70f5fc0f0a4b2e57e18098`.
+The original b25bc92 repository's HEAD, status fingerprint, index and config hashes
+remain unchanged; suspended scheduler worktrees were not accessed.
+
+Local implementation verdict: PASS within the stated presentation/test scope,
+awaiting owner visual approval, NOT release authorisation. Staging remains empty;
+no commit, push or deployment. Production scheduler remains operationally ACTIVE
+as last verified; no setting or operational action changed. Preserve QA-OPS-001
+HIGH OPEN, the unresolved 22 November batch-3 qualification, 40/40/20 and every
+accepted public-card alignment/image/advertising safeguard. Physical-iPhone
+acceptance remains outstanding. Smallest next action: owner review of the saved
+desktop/mobile comparisons; no further redesign or release action is implied.
