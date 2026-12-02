@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
-import NewsHeader from "../components/NewsHeader";
+import NewsHeader, { getHeaderCategoryPath } from "../components/NewsHeader";
 import NewsFooter from "../components/NewsFooter";
 import FestiveTheme from "../components/FestiveTheme";
 import RelatedArticles from "../components/RelatedArticles";
@@ -1122,8 +1122,8 @@ export default function ArticlePageV2({ categories }) {
           <FestiveTheme />
           <NewsHeader
             categories={categories}
-            activeCategory="all"
-            onCategoryChange={() => navigate("/")}
+            activeCategory={null}
+            onCategoryChange={(id) => { const path = getHeaderCategoryPath(id); if (path) navigate(path); }}
             onSearch={() => {}}
           />
           <div className="container mx-auto px-4 py-20">
@@ -1150,8 +1150,8 @@ export default function ArticlePageV2({ categories }) {
 
           <NewsHeader
             categories={categories}
-            activeCategory="all"
-            onCategoryChange={() => navigate("/")}
+            activeCategory={null}
+            onCategoryChange={(id) => { const path = getHeaderCategoryPath(id); if (path) navigate(path); }}
             onSearch={() => {}}
           />
 
@@ -1245,8 +1245,8 @@ export default function ArticlePageV2({ categories }) {
 
         <NewsHeader
           categories={categories}
-          activeCategory="all"
-          onCategoryChange={() => navigate("/")}
+          activeCategory={null}
+          onCategoryChange={(id) => { const path = getHeaderCategoryPath(id); if (path) navigate(path); }}
           onSearch={() => {}}
         />
 

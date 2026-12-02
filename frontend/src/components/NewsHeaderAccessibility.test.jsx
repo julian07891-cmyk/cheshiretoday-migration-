@@ -1,5 +1,6 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import NewsHeader from './NewsHeader';
 import { articleService } from '../services/api';
 import { buildArticleUrl } from '../utils/articleUrl';
@@ -48,7 +49,7 @@ afterEach(() => {
 
 const renderHeader = async (props = {}) => {
   await act(async () => {
-    root.render(<NewsHeader categories={[]} {...props} />);
+    root.render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><NewsHeader categories={[]} {...props} /></MemoryRouter>);
   });
 };
 
@@ -85,7 +86,7 @@ test('mobile branding can reflow without truncation while desktop keeps its layo
   expect(brand.classList.contains('max-w-full')).toBe(true);
   const controls = brand.parentElement.querySelector('.md\\:hidden');
   expect(controls.classList.contains('shrink-0')).toBe(true);
-  expect(controls.querySelector('a').getAttribute('aria-label')).toBe('Follow Cheshire Today on Facebook');
+  expect(controls.querySelector('button[aria-label="Open news search"]')).not.toBeNull();
 });
 
 test('desktop and mobile search inputs have durable names and preserve visual contracts', async () => {
@@ -94,7 +95,7 @@ test('desktop and mobile search inputs have durable names and preserve visual co
   const desktopInput = container.querySelector('input[placeholder="Search news..."]');
   expect(desktopInput).not.toBeNull();
   expect(desktopInput.getAttribute('aria-label')).toBe('Search news');
-  expect(desktopInput.className).toContain('w-64');
+  expect(desktopInput.className).toContain('lg:w-64');
 
   const mobileToggle = container.querySelector('button');
   await act(async () => mobileToggle.click());
@@ -104,6 +105,97 @@ test('desktop and mobile search inputs have durable names and preserve visual co
   expect(inputs[1].getAttribute('aria-label')).toBe('Search news');
   expect(inputs[1].className).toContain('w-full');
   expect(inputs[1].className).toContain('h-10');
+});
+
+test('visible mobile search opens the existing field and focuses it without a request', async () => {
+  await renderHeader();
+  const searchButton = container.querySelector('button[aria-label="Open news search"]');
+  const menuButton = container.querySelector('button[aria-label="Open navigation menu"]');
+  expect(menuButton.getAttribute('aria-expanded')).toBe('false');
+  expect(menuButton.getAttribute('aria-controls')).toBe('mobile-news-navigation');
+  expect(menuButton.className).toContain('h-11');
+  expect(searchButton.className).toContain('w-11');
+  await act(async () => searchButton.click());
+  const input = container.querySelector('#mobile-news-navigation input');
+  expect(document.activeElement).toBe(input);
+  expect(container.querySelectorAll('#mobile-news-navigation input')).toHaveLength(1);
+  expect(menuButton.getAttribute('aria-expanded')).toBe('true');
+  expect(menuButton.getAttribute('aria-label')).toBe('Close navigation menu');
+  expect(articleService.searchArticles).not.toHaveBeenCalled();
+  expect(container.querySelector('#mobile-news-navigation a[href*="facebook.com"]')).not.toBeNull();
+});
+
+test('mobile Escape dismisses results first, then closes navigation and restores its trigger', async () => {
+  articleService.searchArticles.mockResolvedValue([makeArticle(1)]);
+  await renderHeader();
+  await act(async () => container.querySelector('button[aria-label="Open news search"]').click());
+  const input = container.querySelector('#mobile-news-navigation input');
+  await changeQuery(input, 'Cheshire');
+  await runDebounce();
+  const escape = () => input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  await act(async () => escape());
+  expect(document.activeElement).toBe(input);
+  expect(container.querySelector('#mobile-news-navigation')).not.toBeNull();
+  expect(container.querySelector('#mobile-news-navigation a[href^="/article/"]')).toBeNull();
+  await act(async () => escape());
+  expect(container.querySelector('#mobile-news-navigation')).toBeNull();
+  expect(document.activeElement.getAttribute('aria-label')).toBe('Open navigation menu');
+});
+
+test('result-link Escape clears hidden search results, closes mobile navigation and restores its trigger', async () => {
+  articleService.searchArticles.mockResolvedValue([makeArticle(1)]);
+  await renderHeader();
+  await act(async () => container.querySelector('button[aria-label="Open news search"]').click());
+  const input = container.querySelector('#mobile-news-navigation input');
+  await changeQuery(input, 'Cheshire');
+  await runDebounce();
+  const link = container.querySelector('#mobile-news-navigation a[href^="/article/"]');
+  await act(async () => link.focus());
+  expect(document.activeElement).toBe(link);
+  await act(async () => {
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  });
+  const menuButton = container.querySelector('button[aria-label="Open navigation menu"]');
+  expect(container.querySelector('#mobile-news-navigation')).toBeNull();
+  expect(document.activeElement).toBe(menuButton);
+  expect(menuButton.getAttribute('aria-expanded')).toBe('false');
+  expect(container.querySelector('a[href^="/article/"]')).toBeNull();
+  expect(status().textContent).toBe('');
+  await act(async () => menuButton.click());
+  expect(container.querySelector('#mobile-news-navigation input').value).toBe('Cheshire');
+  expect(container.querySelector('#mobile-news-navigation a[href^="/article/"]')).toBeNull();
+  expect(status().textContent).toBe('');
+  expect(articleService.searchArticles).toHaveBeenCalledTimes(1);
+});
+
+test('result-link Escape invalidates an in-flight search without restoring results after reopening', async () => {
+  let resolvePending;
+  articleService.searchArticles.mockResolvedValueOnce([makeArticle(1)])
+    .mockImplementationOnce(() => new Promise(resolve => { resolvePending = resolve; }));
+  await renderHeader();
+  await act(async () => container.querySelector('button[aria-label="Open news search"]').click());
+  const input = container.querySelector('#mobile-news-navigation input');
+  await changeQuery(input, 'Cheshire');
+  await runDebounce();
+  await changeQuery(input, 'Cheshire updated');
+  await runDebounce();
+  expect(status().textContent).toBe('Searching…');
+  const link = container.querySelector('#mobile-news-navigation a[href^="/article/"]');
+  await act(async () => link.focus());
+  await act(async () => {
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+  });
+  const menuButton = container.querySelector('button[aria-label="Open navigation menu"]');
+  expect(document.activeElement).toBe(menuButton);
+  expect(status().textContent).toBe('');
+  await act(async () => {
+    resolvePending([makeArticle(2)]);
+    await Promise.resolve();
+  });
+  await act(async () => menuButton.click());
+  expect(container.querySelector('#mobile-news-navigation a[href^="/article/"]')).toBeNull();
+  expect(status().textContent).toBe('');
+  expect(articleService.searchArticles).toHaveBeenCalledTimes(2);
 });
 
 test('results are limited native links with correct desktop and mobile destinations', async () => {

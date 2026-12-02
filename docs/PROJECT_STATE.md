@@ -5970,3 +5970,292 @@ unproven historical RSS/OOM causation, original unfinished work and protected me
 Suspended scheduler worktrees remain untouched. Local implementation acceptance is
 PASS, bounded by the stated inert-fixture and device limitations. Await owner review;
 no release or further taxonomy work is authorised by this checkpoint.
+
+### 2 December 2026 — Admin article-category correction released and verified
+
+This append supersedes the preceding pending owner-approval/release status only;
+all historical documentation and qualifications remain preserved. The owner gave
+visual approval, authorised the three-file local commit, and separately authorised
+this bounded release. No header implementation has begun.
+
+Approved and now Live commit: `4c875d9983230894d531839f768937d4209c50fa`.
+Parent: `1637f8f68861e066874f967a11163f197ceb04cf`.
+Only committed files: `frontend/src/components/AdminDashboard.jsx`,
+`frontend/src/components/AdminDashboardArticleCategories.test.jsx`, and this file.
+Before release the detached worktree was clean, staging empty, and all three
+approved hashes matched, including documentation SHA-256
+`8a83653f52646ff0bc44457d290fba36ca8ab5626161ea6542e7890009a3a8b5`
+(397,749 bytes). The implementation and regression hashes remain those recorded
+above. Existing 105 passing tests, successful production build, inert-fixture
+coverage, owner visual approval and independent source review were reused;
+no tests or local build were repeated.
+
+Pre-release verification found `full-scrape-prod` at the exact expected parent,
+Render Live at that parent, Auto-Deploy set to On Commit, one configured service
+instance and no competing deployment. The final existing read-only activity
+snapshot at `2026-12-02T18:52:59.835862+00:00` was known/ok:
+article generation, import, maintenance, Daily Brief, Weekly Roundup, manual
+newsletter, Admin AI and provider-evidence counters were each zero. Scheduler
+status was running with eight jobs and the next scheduled article job was
+3 December at 06:00 UTC. This is point-in-time process-local evidence, not a
+distributed exclusion lock: `all_instances_covered` was false. No broader
+operational quiescence guarantee is claimed.
+
+Executed one normal fast-forward push of the approved commit to
+`full-scrape-prod`; independent remote readback matched the full approved SHA.
+Render used its existing automatic deployment, not a manual trigger:
+`dep-dc86ig2jnfac73eqjcs0`, triggered 2 December 2026 at 18:53:53 GMT+0,
+duration 2 minutes 31 seconds. Render explicitly displayed Deploy succeeded / Live
+on the full approved commit; the refreshed deployment list showed no competing
+queued or in-progress deployment.
+
+Authenticated production Safari acceptance:
+
+* Add Article exposes Local, UK, Business, Finance and AI & Tech, followed by the
+  clearly labelled Sports, Health and Education legacy choices.
+* Unsaved selection showed exact stored values `Finance` and `Tech` for Finance
+  and AI & Tech respectively. The empty form was closed without publication.
+* Existing published Finance article, “UK house prices forecast to hit 25-year low
+  relative to incomes” (30 November 2026), opened in Edit with Finance selected
+  and exact `Finance` value visible. It was closed without saving or changing it.
+* Affiliate-product options remain Default (All Articles), Local News, UK News,
+  Business, Tech, Sports, Health and Education. Its inspection dialog was closed
+  without saving.
+* Manual Review and Archive workspaces loaded, retaining their separate controls;
+  no review, restore, archive or OpenAI action was activated. Their mutation and
+  supported-edit safeguards remain covered by the accepted inert-fixture tests,
+  not by a real production save in this acceptance.
+* Stage 1 daily shortcuts, all six Stage 2 management areas, Stage 3 Edit / Social /
+  More controls and collapsed Advanced Tools remained present and accessible.
+* Actual desktop Safari and responsive Safari at 390px and 320px showed readable,
+  contained category controls and helper text. These are Mac responsive checks,
+  not physical-iPhone acceptance; physical-device acceptance remains outstanding.
+
+Actual screenshots, Render evidence and aggregate activity records are preserved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-article-categories-20261202/release-20261202`.
+No private subscriber/customer information or credentials were included. No real
+article, affiliate product or operational record was saved or changed. Independent
+read-only reviewer Plato was used for bounded release-record accuracy and evidence
+qualification; no tests, build, browser or database actions were delegated.
+
+Post-release GET activity at `2026-12-02T19:08:15.945802+00:00` again returned
+known/ok, the same eight counters zero, process-local scope and
+`all_instances_covered: false`. Scheduler verification at
+`2026-12-02T19:08:16.333Z` returned running true with eight jobs. Production
+scheduling remains operationally ACTIVE; no scheduler setting was changed.
+
+This release does not alter backend validation, importers, stored records, Admin
+filters, public taxonomy/routes/canonicals/sitemaps, newsletter/analytics semantics,
+Hero selection, seven-day Top Stories freshness, strict newest-first Latest,
+accepted desktop/mobile image alignment, advertising positions/prices or 40/40/20.
+Original unfinished work and protected metadata remain unchanged; suspended
+scheduler worktrees were not accessed. The separate SEO-renderer escaping concern
+remains deferred. QA-OPS-001 remains HIGH OPEN; preserve the unresolved 22 November
+batch-3 qualification and unproven historical RSS/OOM causation.
+
+Release acceptance PASS within these read-only Safari and existing test-evidence
+limits. This release record remains an uncommitted append with empty staging;
+no documentation-only deployment, additional implementation or header work is
+authorised or performed by this checkpoint.
+
+### 2 December 2026 — Bounded public header/navigation candidate, pending owner visual approval
+
+The owner separately authorised this implementation after accepting the Admin
+category release. Production remains `4c875d9983230894d531839f768937d4209c50fa`,
+Render deployment `dep-dc86ig2jnfac73eqjcs0`. At task start the detached release
+worktree HEAD and fresh remote `full-scrape-prod` readback matched that commit;
+authenticated Safari showed the same successful Live deployment. Staging was
+empty and the only existing change was the preceding release-documentation append.
+The complete 403,365-byte documentation before-image (SHA-256
+`7aa9403aff3083c2eef2a44852ad4dde047beb26cc87db9303f81e8caea89fe8`) is preserved
+byte-for-byte as this checkpoint's prefix. The completed historical review,
+29 saved Safari screenshots and independent findings were reused, not repeated.
+
+Runtime boundary is exactly four files:
+
+* `frontend/src/components/NewsHeader.jsx`: visible 44px mobile search/menu
+  controls; focus the existing search field; named menu with expanded state;
+  two-column mobile category navigation; existing Finance, AI & Tech and
+  Newsletter destinations; route-derived active states without false Home
+  highlighting on articles, guides or towns. Facebook follow remains in the
+  existing mobile menu and desktop header. Desktop links wrap naturally.
+* `frontend/src/pages/ArticlePageV2.jsx`: correct the existing category callback
+  in loading, unavailable and loaded states using the existing hub routes.
+* `frontend/src/pages/AuthorityPage.jsx` and
+  `frontend/src/components/LocationPage.jsx`: correct category callbacks without
+  changing guide or town-result behaviour.
+
+Existing Home/Local/UK/Business callbacks remain intact on Home and CategoryPage;
+Finance/AI & Tech use native links to their existing hubs rather than unsupported
+new query-filter IDs. Actual Safari confirmed Home Local still navigates to
+`/?category=Local`; article Local, guide Business and town UK reach their
+respective category hubs. No Guides index or sharing control was introduced.
+Search debounce, minimum query length, five-result limit, stale-request handling,
+canonical result URLs and existing tracking implementation are unchanged.
+
+Responsive refinements are confined to the header: preserve the original town
+selector width, use the existing smaller brand size and narrower search at
+768–1023px, restore the existing large brand/search from 1024px, and reduce mobile
+control gaps. Normal 375/390px headers fit one row; 320px naturally uses two rows
+with complete readable branding and controls. No new fixed-height header frame.
+
+Direct regression selection, run on the final runtime snapshot:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/NewsHeaderAccessibility.test.jsx src/components/CategoryPage.test.jsx src/components/PublicHeaderNavigation.test.jsx src/components/PublicHubPages.test.jsx
+```
+
+Result: **81 passed, four suites passed, zero failures/skips**, exit 0 (2.107s).
+Changes to the two existing test modules adapt their router/visual assumptions
+and extend controls; the new PublicHeaderNavigation module exercises real page
+callbacks, all three article states, active indicators, existing Home filters and
+bounded destinations with inert unrelated dependencies. PublicHubPages is
+unchanged. Counts from earlier runs are not additive.
+
+```text
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-public-header-candidate-20261202/accepted-build npm --prefix frontend run build
+```
+
+Final production build compiled successfully, exit 0. Main assets are
+`main.30bf10a0.js` and `main.d81d0417.css`; build source maps match all four final
+runtime files exactly. Comparison against the preserved baseline maps identifies
+only those four changed application sources. Existing DEP0176 and stale
+Browserslist notices did not require dependency changes. `git diff --check` passes.
+An earlier optional PublicMetadataUniqueness run was not GREEN: eight failures
+from the previously recorded QA-MAINT-002 missing `selectHomepageGuides` mock and
+cascading metadata-fixture errors. That unrelated module remains unmodified,
+excluded from the explicit final 81-test gate; no whole-project test claim is made.
+
+Actual Mac Safari used the existing GET-only offline preview and saved published
+article fixtures, not conceptual mock-ups: matching Home comparisons at
+320, 375, 390, 768, 1024 and 1440px; light/dark representatives; all five category
+hub headers; article, Wilmslow and published authority-guide headers. The native
+Safari View > Make Text Bigger command was checked at 390px, including expanded
+navigation, then restored. Branding, category labels and controls remained readable;
+no new visible header clipping or horizontal overflow was observed. Actual search
+opened with the existing input focused, displayed the Delamere canonical result
+and navigated to that article; its complete portrait remained visible. Escape
+from the input dismisses results first, then closes navigation and restores focus
+to the menu trigger. No form, social-sharing or merchant action was submitted.
+
+Evidence is preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/public-header-navigation-sharing-20261202/implementation-20261202`:
+actual screenshots, comparison gallery, hashes, source/build identities and preview
+audit. Superseded preliminary captures and the unsuccessful absent self-storage
+guide fixture (API 404) are retained separately and excluded from accepted-gallery
+comparisons. The saved virtual-office fixture subsequently loaded and its category
+navigation worked. Fixture guide evidence covers header/title/navigation, not the
+full guide body; sparse/empty category fixture results are not live inventory data.
+The adapter rejects mutations and does not forward requests to production;
+unchanged article/analytics code may attempt requests which are blocked locally.
+
+Independent agents actually used, both read-only and without tests/build/browser
+or production access: Peirce reviewed routing, search and compatibility; Gauss
+inspected the final actual Safari captures. Gauss returned bounded visual PASS
+with no blocking defect. Peirce returned routing/search-preservation PASS with
+one explicit keyboard qualification: Escape from a focused result link closes
+the mobile menu and restores its trigger, but retains hidden search state rather
+than performing the input's results-first dismissal. This is not claimed as an
+unconditional keyboard PASS and is presented for owner acceptance. No broader
+search rewrite was bundled. Screenshot review does not independently certify
+exact hit-area dimensions or every width/theme/text-size combination.
+
+iPhone Mirroring was attempted and displayed its local Touch ID/login lock.
+Physical-iPhone acceptance therefore remains outstanding; responsive Mac Safari
+is not physical-device acceptance. Owner visual approval is pending. No commit,
+push or deployment is authorised or performed by this checkpoint.
+
+All Admin category/Stages 1–3 sources, backend/importers, stored categories, public
+routes and SEO metadata, Hero, seven-day Top Stories, strict newest-first Latest,
+image alignment/cropping/portrait protection, advertising positions/prices,
+newsletter functionality and 40/40/20 remain unchanged. No new dependency,
+database field, backend endpoint, search engine, social SDK or permanent review
+infrastructure. The source/test manifest and empty staging are preserved for
+owner review; original unfinished work and protected metadata remain intact.
+Suspended scheduler worktrees were not accessed. Production scheduler remains
+operationally ACTIVE as last verified in the preceding release checkpoint, not
+newly reconfigured or independently re-probed here. QA-OPS-001 remains HIGH OPEN;
+retain the unresolved 22 November batch-3 qualification and unproven RSS/OOM
+causation. Local candidate verification is qualified PASS, awaiting owner visual
+approval and the separately required commit/release gates.
+
+### 2 December 2026 — Header result-link Escape qualification resolved locally
+
+The owner accepted the preceding qualified report and authorised only its remaining
+keyboard correction before final visual approval. The eight-file candidate matched
+its recorded manifest, detached HEAD remained
+`4c875d9983230894d531839f768937d4209c50fa`, and staging was empty. All 411,475
+existing documentation bytes (SHA-256
+`26876880318b71463a923c5311d1e19f9423b2b38ab4a0df79d16f5f27fa98d7`) are preserved
+as an exact prefix. The earlier keyboard qualification is superseded by this
+bounded correction, not erased from the historical record.
+
+After reviewing both existing Escape handlers, added exactly one runtime line in
+`NewsHeader.jsx`: the mobile menu's existing Escape handler calls
+`handleSearchKeyDown(event)` before its existing menu closure and trigger-focus
+restoration. It reuses accepted result/status/loading clearance and pending-request
+invalidation. No new search state, duplicate dismissal handler, layout/style change
+or broader restructuring. Input Escape retains its existing results-first behaviour
+through the existing default-prevented guard. Query text remains retained, as in
+the accepted input dismissal; hidden results and asynchronous status do not remain.
+
+Added two focused tests to `NewsHeaderAccessibility.test.jsx`: focused result-link
+Escape and reopening without stale results; and Escape from an existing result
+while a newer request is pending, followed by its late resolution and reopening.
+Both tests failed as expected against the preceding candidate (stale result and
+`Searching…` status), with no setup error:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/NewsHeaderAccessibility.test.jsx -t 'result-link Escape'
+```
+
+Result before correction: two failures, ten intentionally filtered/skipped controls,
+exit 1, 0.990s. After the one-line correction:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/NewsHeaderAccessibility.test.jsx src/components/PublicHeaderNavigation.test.jsx
+```
+
+Result: **42 passed, two suites passed, zero failures/skips**, exit 0, 1.253s.
+This is the affected follow-up selection, not a rerun or replacement claim for
+every suite in the previous 81-test record. The unrelated metadata fixture failure
+was not investigated, changed or rerun.
+
+```text
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-public-header-escape-20261202/build npm --prefix frontend run build
+```
+
+Production build compiled successfully, exit 0: `main.bc9bb299.js`; CSS remains
+`main.d81d0417.css`, byte-identical to the accepted header candidate. Source-map
+comparison identifies only NewsHeader as changed from that candidate and matches
+the final source exactly. Existing deprecation/Browserslist notices remain; no
+dependency change. `git diff --check` passes.
+
+Actual Mac Safari at 390px, using the same GET-only isolated fixture preview:
+opened the existing search, entered Delamere, used native Option-Tab to focus the
+canonical result link, then pressed Escape. Navigation/results disappeared and AX
+focus returned to the collapsed, named Open navigation menu button. Space reopened
+the menu: Delamere query retained, no stale result or result/loading status.
+Three actual screenshots and focused accessibility evidence are saved in the
+existing durable review directory under `implementation-20261202/keyboard-escape-20261202`.
+No article link, real form, mutation or social action was submitted. Physical-iPhone
+acceptance remains outstanding; responsive Mac Safari is not physical-device proof.
+
+Independent reviewer Peirce returned read-only PASS for the one-line reuse and both
+regressions, with no blocking concern; the reviewer did not repeat tests, builds,
+browser or production checks. The primary agent executed verification. Previously
+accepted screenshots, build, review and manifest are preserved; the updated manifest
+records this follow-up and the preceding manifest is archived byte-identically.
+
+Only NewsHeader, its accessibility test and this append changed from the accepted
+eight-file candidate. New runtime SHA-256:
+`08621838cf772afdff4168ffaa4bbe49c75543e9f2d168fc50b81354be765708`.
+Accessibility regression SHA-256:
+`8d6af7ad82061cc03de5e22d377377c405427f5094d3efd25644416b496e13ef`.
+All other accepted implementation/test files and visual evidence remain unchanged.
+No commit, push or deployment. Owner final visual approval remains pending;
+local keyboard-correction acceptance PASS. Production and its existing release
+remain unchanged; scheduler remains operationally ACTIVE as last verified, not
+newly probed or configured here. QA-OPS-001 remains HIGH OPEN. Preserve 40/40/20,
+all prior safeguards, the 22 November batch-3 qualification, original unfinished
+work, protected metadata and the untouched suspended scheduler worktrees.

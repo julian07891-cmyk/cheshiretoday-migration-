@@ -4,7 +4,7 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { getApiUrl } from "../utils/api";
 import CommercialOutboundLink, { isAffiliateDestination } from "../components/monetisation/CommercialOutboundLink";
 import HomepageLayout from "../components/homepage/HomepageLayout";
-import NewsHeader from "../components/NewsHeader";
+import NewsHeader, { getHeaderCategoryPath } from "../components/NewsHeader";
 import NewsFooter from "../components/NewsFooter";
 import { categories } from "../mockData";
 
@@ -439,8 +439,8 @@ export default function AuthorityPage() {
     <div className="min-h-screen bg-neutral-50 text-slate-900 dark:bg-gray-900 dark:text-white">
       <NewsHeader
         categories={categories}
-        activeCategory="all"
-        onCategoryChange={() => navigate("/")}
+        activeCategory={null}
+        onCategoryChange={(id) => { const path = getHeaderCategoryPath(id); if (path) navigate(path); }}
       />
       <HomepageLayout>
         <Helmet defer={false}>

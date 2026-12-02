@@ -4,7 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { Helmet } from 'react-helmet-async';
 import { MapPin, Loader2, Clock, User, ArrowLeft } from 'lucide-react';
-import NewsHeader from './NewsHeader';
+import NewsHeader, { getHeaderCategoryPath } from './NewsHeader';
 import NewsFooter from './NewsFooter';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -20,7 +20,6 @@ const LocationPage = () => {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
-  const [activeCategory, setActiveCategory] = useState('all');
   
   // Get API URL at component level for proper runtime detection
   const API_URL = getApiUrl();
@@ -140,10 +139,10 @@ const LocationPage = () => {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <NewsHeader 
           categories={categories}
-          activeCategory={activeCategory}
+          activeCategory={null}
           onCategoryChange={(cat) => {
-            setActiveCategory(cat);
-            navigate('/');
+            const path = getHeaderCategoryPath(cat);
+            if (path) navigate(path);
           }}
           onArticleClick={handleArticleClick}
         />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Search, Menu, X, Loader2, Facebook } from 'lucide-react';
 import { Button } from './ui/button';
 import FestiveBanner from './FestiveBanner';
@@ -7,14 +8,28 @@ import DarkModeToggle from './DarkModeToggle';
 import { articleService } from '../services/api';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { trackEvent } from '../utils/trackEvent';
-import { LOCATION_HUBS } from "../config/publicHubs";
+import { CATEGORY_HUBS, LOCATION_HUBS } from "../config/publicHubs";
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/865430919994962';
 
+export const getHeaderCategoryPath = (id) => {
+  if (id === 'all' || id === 'home') return '/';
+  const hub = CATEGORY_HUBS.find(({ slug }) =>
+    (slug === 'local-news' ? 'local' : slug === 'uk-news' ? 'uk' : slug) === id
+  );
+  return hub ? `/category/${hub.slug}` : null;
+};
+
 const NewsHeader = ({ onMenuClick, categories, activeCategory, onCategoryChange, onArticleClick }) => {
-  // Top-nav should be minimal (homepage focus). Keep other categories available elsewhere.
   const NAV_CATEGORY_NAMES = new Set(['All','Local','UK','Business']);
-const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.name));
+  const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.name));
+  const additionalHubs = CATEGORY_HUBS.filter(({ slug }) => slug === 'finance' || slug === 'ai-tech');
+  const { pathname } = useLocation();
+  const routeHub = CATEGORY_HUBS.find(({ slug }) => `/category/${slug}` === pathname.replace(/\/$/, ''));
+  const activeId = routeHub
+    ? routeHub.slug === 'local-news' ? 'local' : routeHub.slug === 'uk-news' ? 'uk' : routeHub.slug
+    : pathname === '/' ? String(activeCategory || '').toLowerCase() : '';
+  const isActiveCategory = (id) => id === activeId;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -33,7 +48,32 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
   const [isFestive, setIsFestive] = useState(false);
   const searchRef = useRef(null);
   const mobileSearchRef = useRef(null);
+  const mobileSearchInputRef = useRef(null);
+  const mobileMenuButtonRef = useRef(null);
+  const focusMobileSearchRef = useRef(false);
   const searchRequestIdRef = useRef(0);
+
+  useEffect(() => {
+    if (mobileMenuOpen && focusMobileSearchRef.current) {
+      focusMobileSearchRef.current = false;
+      mobileSearchInputRef.current?.focus();
+    }
+  }, [mobileMenuOpen]);
+
+  const openMobileSearch = () => {
+    if (mobileMenuOpen) mobileSearchInputRef.current?.focus();
+    else focusMobileSearchRef.current = true;
+    setMobileMenuOpen(true);
+    setSearchOpen(true);
+  };
+
+  const handleMobileMenuKeyDown = (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    handleSearchKeyDown(event);
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    mobileMenuButtonRef.current?.focus();
+  };
 
   useEffect(() => {
     const now = new Date();
@@ -191,20 +231,20 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap items-center justify-between gap-y-2 py-3 md:flex-nowrap md:gap-y-0 md:py-4">
             {/* Logo - Compact on mobile */}
-            <a href="/" aria-label="Cheshire Today home" className="flex max-w-full shrink-0 items-center space-x-2 md:max-w-none md:shrink md:space-x-3 min-w-0">
+            <a href="/" aria-label="Cheshire Today home" className="flex max-w-full shrink-0 items-center space-x-1 md:max-w-none md:shrink md:space-x-3 min-w-0">
               <img
                 src="/logo.png"
                 alt="Cheshire Today"
                 className="h-8 md:h-10 w-auto flex-shrink-0"
               />
               <div className="min-w-0">
-                <h1 className="font-headline text-xl md:text-3xl font-bold text-[#1E3A8A] dark:text-white [overflow-wrap:anywhere] md:[overflow-wrap:normal] md:truncate">Cheshire Today</h1>
+                <h1 className="font-headline text-xl lg:text-3xl font-bold text-[#1E3A8A] dark:text-white [overflow-wrap:anywhere] md:[overflow-wrap:normal] md:truncate">Cheshire Today</h1>
                 <p className="hidden md:block text-sm font-medium text-slate-600 dark:text-gray-300 tracking-wide">Local · Business · Finance</p>
               </div>
             </a>
 
             {/* Desktop Search & Controls */}
-            <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden md:flex shrink-0 items-center space-x-2 lg:space-x-4">
               <div className="relative mr-2">
                 <select
                   aria-label="Choose location"
@@ -232,7 +272,7 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
                   onChange={handleSearchQueryChange}
                   onFocus={() => setSearchOpen(true)}
                   onKeyDown={handleSearchKeyDown}
-                  className="w-64 h-10 px-4 py-2 border border-slate-300/50 dark:border-gray-700 shadow-sm hover:border-slate-400/60 dark:hover:border-gray-500 transition-all rounded-full focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-transparent dark:bg-gray-700 dark:text-white"
+                  className="w-40 lg:w-64 h-10 px-4 py-2 border border-slate-300/50 dark:border-gray-700 shadow-sm hover:border-slate-400/60 dark:hover:border-gray-500 transition-all rounded-full focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:border-transparent dark:bg-gray-700 dark:text-white"
                 />
                 {searchLoading ? (
                   <Loader2 aria-hidden="true" className="absolute right-3 top-2.5 h-5 w-5 text-gray-400 animate-spin" />
@@ -290,35 +330,42 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex shrink-0 items-center gap-2 md:hidden">
-              <a
-                href={FACEBOOK_PAGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Cheshire Today on Facebook"
-                onClick={() => trackEvent("social_click", { network: "facebook", placement: "header_mobile_icon", destination: FACEBOOK_PAGE_URL })}
-                className="h-9 w-9 rounded-full border border-slate-300/50 dark:border-gray-700 flex items-center justify-center text-[#1E3A8A] dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition-colors"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
-              <DarkModeToggle />
+            <div className="ml-auto flex shrink-0 items-center md:ml-0 md:hidden">
               <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                type="button"
+                aria-label="Open news search"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-news-navigation"
+                onClick={openMobileSearch}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1E3A8A] dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline focus-visible:outline-2"
               >
-                {mobileMenuOpen ? <X className="h-6 w-6 dark:text-white" /> : <Menu className="h-6 w-6 dark:text-white" />}
+                <Search aria-hidden="true" className="h-5 w-5" />
+              </button>
+              <DarkModeToggle className="min-h-[44px] min-w-[44px] flex items-center justify-center" />
+              <button
+                type="button"
+                ref={mobileMenuButtonRef}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-news-navigation"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded focus-visible:outline focus-visible:outline-2"
+              >
+                {mobileMenuOpen ? <X aria-hidden="true" className="h-6 w-6 dark:text-white" /> : <Menu aria-hidden="true" className="h-6 w-6 dark:text-white" />}
               </button>
             </div>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:block border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center space-x-1 py-2 overflow-x-auto">
+          <nav aria-label="News categories" className="hidden md:block border-t border-gray-200 dark:border-gray-700">
+            <div className="flex flex-wrap items-center gap-1 py-2">
               {navCategories.map((category) => (
                 <button
                   key={category.id}
                   onClick={() => handleCategoryClick(category)}
+                  aria-current={isActiveCategory(category.id) ? 'page' : undefined}
                   className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                    String(activeCategory).toLowerCase() === String(category.id).toLowerCase()
+                    isActiveCategory(category.id)
                       ? 'bg-[#1E3A8A] text-white rounded'
                       : 'text-gray-700 dark:text-gray-300 hover:text-[#1E3A8A] dark:hover:text-blue-400'
                   }`}
@@ -326,6 +373,13 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
                   {getCategoryLabel(category)}
                 </button>
               ))}
+              {additionalHubs.map(({ slug, label }) => (
+                <a key={slug} href={`/category/${slug}`} aria-current={isActiveCategory(slug) ? 'page' : undefined}
+                  className={`px-4 py-2 text-sm font-medium whitespace-nowrap rounded transition-colors ${isActiveCategory(slug) ? 'bg-[#1E3A8A] text-white' : 'text-gray-700 dark:text-gray-300 hover:text-[#1E3A8A] dark:hover:text-blue-400'}`}>
+                  {label}
+                </a>
+              ))}
+              <a href="/newsletter" className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#1E3A8A] dark:hover:text-blue-400">Newsletter</a>
             </div>
           </nav>
 
@@ -334,7 +388,7 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-slate-50 dark:bg-gray-800">
+          <div id="mobile-news-navigation" onKeyDown={handleMobileMenuKeyDown} className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-slate-50 dark:bg-gray-800">
             <div className="container mx-auto px-4 py-4">
                             {/* Location selector (mobile) */}
               <div className="mb-3">
@@ -360,6 +414,7 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
               <div className="relative mb-4" ref={mobileSearchRef}>
                 <input
                   type="text"
+                  ref={mobileSearchInputRef}
                   aria-label="Search news"
                   placeholder="Search news..."
                   value={searchQuery}
@@ -423,13 +478,14 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
                 Follow us on Facebook
               </a>
 
-              <div className="space-y-2">
+              <nav aria-label="Mobile news categories" className="grid grid-cols-2 gap-2">
                 {navCategories.map((category) => (
                   <button
                     key={category.id}
                     onClick={() => handleCategoryClick(category)}
-                    className={`block w-full text-left px-4 py-2 rounded transition-colors ${
-                      String(activeCategory).toLowerCase() === String(category.id).toLowerCase()
+                    aria-current={isActiveCategory(category.id) ? 'page' : undefined}
+                    className={`block min-h-[44px] w-full text-left px-4 py-2 rounded transition-colors ${
+                      isActiveCategory(category.id)
                         ? 'bg-[#1E3A8A] text-white'
                         : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                     }`}
@@ -437,7 +493,14 @@ const navCategories = (categories || []).filter(c => NAV_CATEGORY_NAMES.has(c.na
                     {getCategoryLabel(category)}
                   </button>
                 ))}
-              </div>
+                {additionalHubs.map(({ slug, label }) => (
+                  <a key={slug} href={`/category/${slug}`} aria-current={isActiveCategory(slug) ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center px-4 py-2 rounded ${isActiveCategory(slug) ? 'bg-[#1E3A8A] text-white' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}>
+                    {label}
+                  </a>
+                ))}
+                <a href="/newsletter" className="flex min-h-[44px] items-center px-4 py-2 rounded text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Newsletter</a>
+              </nav>
             </div>
           </div>
         )}
