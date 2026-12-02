@@ -5735,3 +5735,238 @@ OpenAI Admin-only draft/review remain unchanged. Maintain 40/40/20.
 Scheduler remains operationally ACTIVE as last verified; QA-OPS-001 HIGH OPEN,
 22 November batch-3 qualification and unproven historical RSS/OOM causation remain.
 Single next action: owner visual approval of the saved Stage 3 comparisons.
+
+## 1 December 2026 — Admin Stage 3 owner acceptance and bounded production release
+
+The owner confirmed visual approval, then separately authorised the exact five-file
+local commit and production release. Those approvals supersede the historical
+pending-approval statements above without rewriting them. Commit
+`1637f8f68861e066874f967a11163f197ceb04cf`, sole parent
+`21c9a93bc11143c554ec573215f243001681da30`, is "Simplify Admin article actions with
+Edit Social and More controls". Only AdminDashboard.jsx, ArticlesResponsive,
+AIReviewRefresh and SubscriberRefresh.red tests, and this documentation were
+committed. All five working and committed-blob SHA-256 values matched the accepted
+manifest, SHA-256 `65b9182626071bcf8a56a6c45ffb258fd27bf007d73edd782fdef21ada6985f4`.
+The accepted 91-pass/11-suite result, successful production build, owner visual
+approval and Nash/Helmholtz reviews were reused, not repeated. No new independent
+live review is claimed.
+
+Fresh GitHub full-scrape-prod matched the expected 21c9a93 parent. Authenticated
+Render confirmed that parent Live on dep-dc7jtqoae00c739laau0, Auto-Deploy On Commit,
+and no conflicting deployment. The final authenticated read-only activity gate at
+2026-12-01T23:17:27.468332+00:00 returned HTTP 200, known/ok,
+active_operations_v1, with all eight operation counts zero. Scope is process_local
+and all_instances_covered=false: this is point-in-time observed evidence, not a
+distributed exclusion lock. Scheduler status was running=true with eight jobs;
+the next scheduled operation was 2 December 06:00 UTC. An initial diagnostic used
+an incorrect local-storage token key and returned 401; using the existing Admin
+TOKEN_KEY returned 200. No credential, permission or authentication setting changed.
+
+The final local Git gate passed at 2026-12-01T23:17:54.457Z: exact approved HEAD,
+one commit ahead, five approved files, clean worktree and empty staging. A final
+remote-parent check immediately preceded one normal fast-forward push. GitHub
+readback matched 1637f8f after push and after live acceptance. Render Auto-Deploy
+`dep-dc7lbcrtqb8s73f6ok60`, triggered 1 December 2026 at 23:18:11 GMT+0, explicitly
+confirmed Deploy succeeded|Live with full commit
+`1637f8f68861e066874f967a11163f197ceb04cf`; duration 2m 34s. The refreshed service
+deployment list retained this revision Live with no conflicting deployment state.
+No force-push, manual/duplicate deployment, restart, rollback or configuration
+change occurred.
+
+Qualified live Safari acceptance:
+
+* Published article rows show labelled Edit / Social / More. The expanded menu at
+  1440px, 390px and 320px is contained and readable, with all four existing actions
+  and their Editorial check / Changes public visibility / Archive grouping.
+* Return opened the focused More control; ArrowDown moved focus to the next item;
+  Escape closed the menu and restored the visible focus ring to More. No menu
+  item was activated. Live Edit/Social/More accessible labels all identified the
+  same originating Hooton article. Business mutations were not tested live.
+* Overview routine shortcuts and all six Stage 2 area labels remain present.
+  Articles navigation works; Manual Review and the existing Archive content
+  remain reachable with their original row controls. None of their mutation,
+  draft-generation, publication, archive or maintenance controls was activated.
+* The refreshed public homepage and University of Chester article retained their
+  existing branding, editorial presentation, related stories and advertising
+  presentation. These are bounded spot checks, not an exhaustive fresh public-site
+  audit. No public source, ordering, image or advertising implementation changed.
+* Safari's live responsive accessibility tree omitted page descendants, so native
+  screenshot-guided input was used for the visible controls. Inspector read-only
+  DOM labels corroborated originating article identity. No source or styling was
+  altered for acceptance. Responsive Mac views are not physical-iPhone acceptance;
+  physical-iPhone, screen-reader and touch acceptance remain deferred/unclaimed.
+
+At 2026-12-01T23:26:29.585413+00:00 the post-release activity report was HTTP 200,
+known/ok, process-local with all eight counts zero. Scheduler readback was HTTP
+200, running=true, eight jobs and next run 2 December 06:00 UTC. Production
+scheduling remains operationally ACTIVE, not paused; no scheduler setting changed.
+
+Final committed hashes, all 17 original screenshots and six comparison sheets
+remain unchanged. Original b25bc92 HEAD, unfinished-work status, index and config
+are preserved. Suspended scheduler worktrees were not accessed. No additional
+implementation, tests, builds, subscriber/customer inspection or Stage 4 work was
+performed. Preserve the existing identity/loading-key qualification, public image
+alignment and photographic safeguards, Top Stories seven-day maximum, strict
+newest-first Latest, advertising positions/prices, Admin authentication/noindex,
+OpenAI Admin-only draft/review and 40/40/20. QA-OPS-001 remains HIGH OPEN; preserve
+the unresolved 22 November batch-3 qualification and unproven historical RSS/OOM
+causation.
+
+Release verdict: PASS with the bounded Safari/physical-device qualifications above.
+This local release-documentation append preserves the entire preceding
+382768-byte file, SHA-256
+`56bf1faabf96536f99fa6fd3a98e4e3fd8b6d7a5ca2d673ffe083458f68b7f1e`.
+It is uncommitted and does not authorise another commit, push or deployment.
+Stop after reporting; await owner direction. No Stage 4 work is authorised.
+
+## 1 December 2026 — Owner accepts Admin Stages 1–3 and closes development
+
+The owner accepts the Admin Stage 3 production release at exact commit
+`1637f8f68861e066874f967a11163f197ceb04cf`. Admin Stages 1–3 are CLOSED and accepted;
+preserve their existing functionality, six-area grouped navigation, routine
+shortcuts, collapsed Advanced Tools and published-row Edit / Social / More controls.
+Retain the existing release checkpoint, acceptance records and saved visual evidence.
+
+Physical-iPhone acceptance remains OUTSTANDING. Responsive Mac Safari evidence
+must not be represented as physical-device acceptance. The recorded acceptance
+qualifications remain in force.
+
+Admin Stages 4–6 are DEFERRED until normal usage demonstrates a genuine management
+requirement and the owner separately authorises further work. No further
+implementation, tests, builds or investigations follow from this checkpoint.
+Return to commercial performance observation using existing functionality.
+Direct advertiser outreach remains deferred while readership grows; Facebook
+content remains managed in the separate project. Next business review:
+4 December 2026, including the existing Google indexing trial's stored status and
+Safestore affiliate performance. Do not repeat the indexing request.
+
+Binding preservation: 40% Cheshire local / 40% business and finance / 20% AI and
+technology; seven-day Top Stories maximum publication age; existing Hero selection;
+strict newest-first Latest ordering and deduplication; accepted desktop/mobile
+image-to-text alignment, controlled landscape cropping, conditional natural-height
+minimum, complete portrait protection and documented horizontal-cropping limitation;
+existing advertising placements and final £15 / £29 / £59 per-30-day prices;
+editorial independence, authentication/noindex, OpenAI Admin-only draft/review,
+publication, consent, accounting, payment and operational safeguards.
+
+Scheduler remains operationally ACTIVE, as last verified; this is not a new
+operational inspection or authorisation to change its configuration. QA-OPS-001
+remains HIGH OPEN. Preserve the unresolved 22 November batch-3 qualification and
+unproven historical RSS/OOM causation. Suspended scheduler worktrees remain untouched.
+
+This is an append-only local documentation checkpoint, preserving all preceding
+bytes. No commit, push, documentation-only deployment or further operational action
+is authorised. Stop development and await the 4 December business review or a
+separately authorised evidenced requirement.
+
+## 2 December 2026 — bounded Admin article-category selector correction (local candidate)
+
+Owner-authorised scope: correct the shared article editor only, reusing the accepted
+taxonomy review. No repeat taxonomy investigation, migration or public-label change.
+Release worktree: `/Users/iuliandumitrascu/Downloads/CheshireToday-Release-Worktrees/advertising-7e9f7ca`.
+Detached HEAD and freshly verified remote production branch remain
+`1637f8f68861e066874f967a11163f197ceb04cf`. Authenticated Safari showed Render
+deployment `dep-dc7lbcrtqb8s73f6ok60` succeeded/Live on that exact commit.
+Staging was empty. Existing uncommitted documentation was preserved, not replaced:
+pre-change prefix 390,893 bytes, SHA-256
+`8dab14ad7d78b8e1436c1d8125209e30e409ed1e0eebcdf2052f2c28dc807132`.
+
+Implementation is confined to `frontend/src/components/AdminDashboard.jsx`:
+
+* Article choices are separate from the unchanged affiliate-product choices.
+* Preferred display/stored mappings: Local / `Local News`, UK / `UK News`,
+  Business / `Business`, Finance / `Finance`, AI & Tech / `Tech`.
+* Sports, Health and Education remain selectable under clearly labelled legacy
+  editorial categories; their stored values are unchanged.
+* Ordinary editing preserves the exact existing category without a Local News
+  fallback. Aliases and unexpected non-empty historical strings have a visible
+  current-stored-value option; quoted value text also exposes whitespace/empty
+  strings. React text rendering is retained, not raw HTML insertion.
+* An unrelated field edit does not normalise or recategorise the article.
+  Empty string remains empty. Null/missing categories are visibly distinguished
+  without silently replacing them: null remains null and undefined is omitted in
+  JSON. The existing required-string backend contract is not changed. Rejection
+  of these malformed cases is modelled in inert tests, not claimed as a live save.
+* Add Article, ordinary Edit, Manual Review and supported Archive editing continue
+  to share this editor. Existing handlers, selected IDs, endpoints, payload logic,
+  confirmation, loading and publication safeguards remain unchanged.
+* OpenAI draft prefilling retains exactly
+  `draft.category || article.category || 'Local News'`; preparing a draft does not
+  save or publish it. Admin-only draft/review authority remains binding.
+* Article-local wrapping keeps historical category text usable on narrow screens;
+  the shared Select component and affiliate selector are untouched.
+
+Added `frontend/src/components/AdminDashboardArticleCategories.test.jsx`:
+39 inert-fixture cases cover all five create mappings, Finance editing, exact
+historical values, legacy options, malformed missing values, Manual Review intent
+confirmation, supported Archive editing, existing OpenAI draft priority and the
+exact original affiliate option list. A pre-correction focused run reproduced the
+real Finance defect (expected Finance, received blank); after correction it passed.
+
+Consolidated directly relevant verification (exit 0):
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath
+  src/components/AdminDashboardArticleCategories.test.jsx
+  src/components/AdminDashboardManualReviewIntent.test.jsx
+  src/components/AdminDashboardMobileSafari.test.jsx
+  src/components/AdminDashboardAIReviewRefresh.test.jsx
+  src/components/AdminDashboardArticlesResponsive.test.jsx
+  src/components/AdminDashboardPresentation.test.jsx
+Result: 6 suites passed; 105 tests passed; zero failures; 12.426 seconds.
+```
+
+The initial new-module pass emitted act warnings from test focus outside act;
+moving that fixture focus into act resolved them. The consolidated test log has no
+console warnings/errors. No existing tests or assertions were weakened or changed.
+
+Production build (exit 0, compiled successfully):
+
+```text
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk
+  BUILD_PATH=/private/tmp/ct-admin-article-categories-20261202/build
+  npm --prefix frontend run build
+```
+
+Existing build notices: Node DEP0176 fs.F_OK deprecation and outdated Browserslist
+data. No dependency changes or browser-data updates were performed.
+
+Actual Mac Safari inspection used the saved Stage 3 baseline and candidate build
+through the existing inert loopback preview harness. Desktop 1195px before/after
+Finance/options, 1440px Add Article/AI & Tech and Finance, 390px Finance/options in
+light appearance, and 320px historical Tax/options in dark appearance were inspected.
+The corrected choices and helper text remained readable and contained. No real
+article, subscriber, customer or OpenAI operation was invoked. Preview audit:
+fixture-only, no production forwarding, GET-only reads and zero attempted mutations.
+These are Mac Safari responsive observations, not physical-iPhone acceptance.
+Actual screenshots and evidence are preserved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-article-categories-20261202`.
+Owner visual approval and any physical-device acceptance remain outstanding.
+
+Independent read-only reviewer Plato inspected the implementation and new test
+assertions and returned PASS with no blocking concern. It did not rerun tests or
+builds, operate the browser, change files or independently validate live backend
+mutation behaviour. Source review confirmed the existing required-string category
+model. The primary agent remains responsible for executed verification and evidence.
+
+Reviewed implementation SHA-256:
+`98af7a05f4149fddfe510019a3d478f0c84f44ae7df9b81008b18ec91f210b23`.
+New regression SHA-256:
+`c98759184176df38850740cb47698a46a4a89ac23ae94d1328a24001b85b7b5b`.
+
+Deferred separate concern, not corrected here: source-level category escaping gap
+in alternate `/api/seo/article/{id}` renderer metadata/body. Main public renderer
+already escapes categories. No exploit or live security mutation was tested; a
+separate bounded security assessment requires owner authorisation.
+
+All three accepted Admin stages, filters, backend validation/import behaviour,
+stored records, public taxonomy/routes/canonicals/sitemap, newsletter/analytics
+semantics, Hero selection, seven-day Top Stories, strict newest-first Latest,
+image alignment, advertising placements and 40/40/20 remain outside this delta.
+No production data writes, commits, pushes or deployments. Scheduler remains
+operationally ACTIVE as last verified, not newly inspected or reconfigured here.
+QA-OPS-001 remains HIGH OPEN. Preserve the unresolved 22 November batch-3 qualification,
+unproven historical RSS/OOM causation, original unfinished work and protected metadata.
+Suspended scheduler worktrees remain untouched. Local implementation acceptance is
+PASS, bounded by the stated inert-fixture and device limitations. Await owner review;
+no release or further taxonomy work is authorised by this checkpoint.

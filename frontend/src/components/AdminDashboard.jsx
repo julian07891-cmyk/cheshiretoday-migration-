@@ -19,7 +19,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { Switch } from './ui/switch';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from './ui/select';
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from './ui/dialog';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from './ui/dropdown-menu';
 import { Calendar } from './ui/calendar';
@@ -275,10 +275,22 @@ const AdminDashboard = ({ onBack }) => {
   });
   const [affiliateSubmitting, setAffiliateSubmitting] = useState(false);
 
-  const CATEGORIES = [
+  const AFFILIATE_CATEGORIES = [
     'Local News', 'UK News', 'Business', 'Tech', 'Sports', 
     'Health', 'Education'
   ];
+  const ARTICLE_CATEGORIES = [
+    { value: 'Local News', label: 'Local' },
+    { value: 'UK News', label: 'UK' },
+    { value: 'Business', label: 'Business' },
+    { value: 'Finance', label: 'Finance' },
+    { value: 'Tech', label: 'AI & Tech' },
+  ];
+  const LEGACY_ARTICLE_CATEGORIES = ['Sports', 'Health', 'Education'];
+  const hasHistoricalArticleCategory = typeof articleForm.category === 'string'
+    && articleForm.category !== ''
+    && !ARTICLE_CATEGORIES.some(option => option.value === articleForm.category)
+    && !LEGACY_ARTICLE_CATEGORIES.includes(articleForm.category);
 
   // Helper function to show confirmation dialog
   const showConfirmation = useCallback((options) => {
@@ -1579,7 +1591,7 @@ const AdminDashboard = ({ onBack }) => {
       title: article.title || '',
       summary: article.summary || '',
       content: article.content || '',
-      category: article.category || 'Local News',
+      category: article.category,
       image: article.image || '',
       image_dimensions: getArticleImageDimensions(article),
       author: article.author || 'Cheshire Today',
@@ -6377,21 +6389,38 @@ const handleDeleteArticle = async (articleId) => {
 
             {/* Category and Author Row */}
             <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2" data-testid="article-category-author-row">
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="category">Category *</Label>
                 <Select 
-                  value={articleForm.category} 
+                  value={typeof articleForm.category === 'string' ? articleForm.category : ''}
                   onValueChange={(value) => setArticleForm({...articleForm, category: value})}
                 >
-                  <SelectTrigger data-testid="article-category-select">
-                    <SelectValue placeholder="Select category" />
+                  <SelectTrigger data-testid="article-category-select" className="h-auto min-h-9 min-w-0 whitespace-normal text-left [&>span]:line-clamp-none [&>span]:break-words">
+                    <SelectValue placeholder={articleForm.category === '' ? 'Empty stored category' : 'No stored category'} />
                   </SelectTrigger>
-                  <SelectContent>
-                    {CATEGORIES.map(cat => (
-                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                  <SelectContent className="max-w-[calc(100vw-2rem)]">
+                    {hasHistoricalArticleCategory && (
+                      <SelectGroup>
+                        <SelectLabel>Current stored category</SelectLabel>
+                        <SelectItem value={articleForm.category} className="break-words">
+                          {JSON.stringify(articleForm.category)} (current stored value)
+                        </SelectItem>
+                      </SelectGroup>
+                    )}
+                    {ARTICLE_CATEGORIES.map(option => (
+                      <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
                     ))}
+                    <SelectGroup>
+                      <SelectLabel>Legacy editorial categories</SelectLabel>
+                      {LEGACY_ARTICLE_CATEGORIES.map(category => (
+                        <SelectItem key={category} value={category}>{category} (legacy)</SelectItem>
+                      ))}
+                    </SelectGroup>
                   </SelectContent>
                 </Select>
+                <p data-testid="article-category-value" className="break-words text-xs text-muted-foreground">
+                  Category value: {JSON.stringify(articleForm.category) ?? 'not recorded'}. Unchanged unless you select a different category.
+                </p>
               </div>
 
               <div className="space-y-2">
@@ -6634,7 +6663,7 @@ const handleDeleteArticle = async (articleId) => {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="default">Default (All Articles)</SelectItem>
-                  {CATEGORIES.map(cat => (
+                  {AFFILIATE_CATEGORIES.map(cat => (
                     <SelectItem key={cat} value={cat}>{cat}</SelectItem>
                   ))}
                 </SelectContent>
