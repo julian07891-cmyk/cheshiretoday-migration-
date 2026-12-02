@@ -6259,3 +6259,279 @@ remain unchanged; scheduler remains operationally ACTIVE as last verified, not
 newly probed or configured here. QA-OPS-001 remains HIGH OPEN. Preserve 40/40/20,
 all prior safeguards, the 22 November batch-3 qualification, original unfinished
 work, protected metadata and the untouched suspended scheduler worktrees.
+
+### 2 December 2026 — Public header release pre-flight HOLD; no push or deployment
+
+The owner confirmed final visual approval, authorised the bounded eight-file local
+commit and separately approved its production release. Local commit
+`edb73b25c82b7b7763358cfc4773918ef0fdd90a`, parent
+`4c875d9983230894d531839f768937d4209c50fa`, contains exactly the eight reviewed
+files. Before this attempt all committed/working-file hashes matched the approved
+manifest; detached worktree was clean and staging empty. Documentation SHA-256
+before this append was
+`b5c3aeac844c7b5c732eb098ff270257ab3cbfd3d81291e0d897dffb006fbf2e`.
+All existing bytes are preserved as this checkpoint's prefix.
+
+Fresh GitHub `full-scrape-prod` readback matched the expected production parent.
+Actual authenticated Safari Render inspection showed that exact full parent SHA
+Live / Deploy succeeded on `dep-dc86ig2jnfac73eqjcs0`, Auto-Deploy set to On Commit,
+and no competing queued/in-progress deployment in the refreshed deployment list.
+No Manual Deploy control was activated.
+
+The mandatory current-workload gate failed: an authenticated GET to the existing
+`/api/admin/active-operations`, using the Admin's existing authentication mechanism,
+returned HTTP 401. No valid current activity snapshot or counters were available.
+The previously displayed Admin workspace was not treated as proof of fresh
+authentication; refreshing it showed Login. The precise authentication failure
+cause was not investigated or bypassed. Whether a newsletter, article-generation
+or other covered operation is currently active remains UNKNOWN, not zero.
+The separate public `/api/scheduler-status` GET returned HTTP 200, running true,
+eight jobs: production scheduling remains operationally ACTIVE.
+
+Release was stopped before any push. A subsequent remote readback still matched
+`4c875d9983230894d531839f768937d4209c50fa`; there is no new deployment ID or Live
+acceptance claim for the approved header commit. This checkpoint was recorded
+at approximately 20:49 UTC on 2 December 2026. Sanitised aggregate activity/auth
+evidence and Render screenshots are preserved under the existing review directory
+in `release-20261202-preflight-hold`.
+
+The smallest next step is owner-local Admin sign-in, followed by refreshing all
+mandatory release gates before any push. No credential, permission or configuration
+change, operational control, content save, subscription or social action was
+performed. No tests or builds were repeated; the original 81-test and latest
+42-test records, builds, 52 screenshots and independent reviews remain intact.
+No article-sharing implementation began. The only uncommitted change after this
+HOLD is this authorised append, with empty staging; no documentation-only deployment.
+QA-OPS-001 remains HIGH OPEN. Preserve 40/40/20, all existing safeguards, the
+22 November batch-3 qualification, original unfinished work/protected metadata
+and untouched suspended scheduler worktrees. Verdict: HOLD, authentication/current
+workload evidence required; production remains unchanged.
+
+### 2 December 2026 — Public header/navigation released; qualified live Safari acceptance PASS
+
+The owner restored Admin authentication and explicitly resumed the approved release.
+This supersedes only the preceding authentication HOLD, which remains preserved.
+All prior documentation bytes, including the uncommitted HOLD append (SHA-256
+`e01bff89a8bbc8a66958e58359e37f37b52fa993ec928ed15efb56a94ed1b09f`), remain an
+exact prefix. The approved candidate was neither amended nor combined with a
+documentation-only commit.
+
+Live commit: `edb73b25c82b7b7763358cfc4773918ef0fdd90a`.
+Parent: `4c875d9983230894d531839f768937d4209c50fa`.
+Before release, all eight committed hashes and seven working runtime/test hashes
+matched the approved manifest; only the expected HOLD documentation append was
+uncommitted and staging was empty. Fresh remote `full-scrape-prod` matched the
+expected parent. Actual Safari Render verification showed that parent Live,
+Auto-Deploy On Commit, one configured service instance and no competing build.
+
+Restored authenticated activity GET returned HTTP 200, known/ok. The final
+pre-push snapshot at `2026-12-02T21:18:12.810855+00:00` showed zero for article
+generation, import, maintenance, Daily Brief, Weekly Roundup, manual newsletter,
+Admin AI and provider-evidence operations. Scope remains process-local and
+`all_instances_covered: false`: this is point-in-time evidence, not a distributed
+exclusion lock. Scheduler GET showed running true, eight jobs, next scheduled
+article generation 3 December at 06:00 UTC; no setting was changed.
+
+Executed exactly one normal fast-forward push of the full approved SHA to
+`full-scrape-prod`. Independent remote readbacks after push and after live
+verification matched the exact approved SHA. Render automatically started
+`dep-dc88mcuk1f9s73a0il6g`, triggered 2 December 2026 at 21:18:43 GMT+0, and
+explicitly displayed Deploy succeeded / Live for the full approved commit.
+The refreshed deployment list showed that deployment Live and no competing
+queued/in-progress deployment. No Manual Deploy control or duplicate deployment
+was triggered.
+
+Actual live Mac Safari acceptance:
+
+* Homepage header inspected at 320, 375, 390, 768, 1024 and 1440px; branding and
+  natural wrapping preserved. The accepted 320px two-row and 375/390px single-row
+  arrangements remain readable. Light and dark representatives were inspected;
+  no new visible clipping or horizontal overflow was established.
+* Finance and AI & Tech links reach their existing category hubs; Local, UK and
+  Business category navigation also works. Visible hub active indicators are
+  correct, without falsely highlighting Home on article, town or guide headers.
+  Newsletter reaches the existing newsletter page; no form was submitted.
+* Visible mobile search opens and focuses the existing field. Delamere search
+  returned its canonical article URL. Native Option-Tab focused that result;
+  Escape closed navigation, cleared results/status and restored the menu trigger.
+  Space reopened navigation without stale results; retained query text matches
+  the accepted dismissal contract. A subsequent search and Return activation
+  navigated successfully to the canonical published Delamere article.
+* Mobile menu naming/expanded state and touch-sized controls remain present.
+  Facebook follow remains accessible, theme switching works, and the existing
+  Cheshire towns selector opened Wilmslow. From that town Business reaches its
+  hub; from the published self-storage guide UK reaches its hub; from the
+  Delamere article Local reaches its hub. No affiliate destination was clicked.
+* Home's Local control still uses `/?category=Local`, not a substituted hub route;
+  Home restores the normal feed. Offline comparison of the actual before/after
+  public accessibility captures found the same Hero, four Top Stories labels
+  and first 12 rendered Latest titles in the same order. This is a point-in-time
+  comparison, not a freeze on future editorial changes. Selection/scoring,
+  seven-day freshness, newest-first ordering and deduplication code are unchanged.
+* Actual paired Latest/Business cards, portrait protection (including all four
+  Delamere subjects), article hero and existing house-guide/sidebar advertising
+  positions remained intact. No image-layout work or advertising change occurred.
+* Authenticated Admin reloaded successfully with all six management areas and
+  routine Articles, Manual Review, Newsletter management and Analytics shortcuts.
+  No article save, operational action or customer/subscriber mutation was executed.
+
+Independent read-only reviewer Gauss inspected eight actual release screenshots
+covering the six widths, dark mobile menu and article header, returning bounded
+visual PASS with no new branding, clipping, overflow or readability defect.
+No reviewer browser access, production request, test, build or edit was delegated;
+the primary agent performed interactions and deployment verification. Screenshot
+review does not independently certify exact hit areas or interaction behaviour.
+Prior functional/keyboard reviews and the original 81-test / latest 42-test
+evidence and successful local builds remain preserved; none were rerun.
+
+iPhone Mirroring was attempted and remained locally authentication-locked.
+Physical-iPhone acceptance is still outstanding; responsive Safari is not a
+physical-device acceptance claim. No exhaustive route/width/theme/text-size
+Cartesian product or production mutation test is claimed. The unrelated metadata
+fixture issue and other deferred concerns were not investigated.
+
+Actual screenshots, aggregate activity records, exact release identity, hashes and
+the before/after homepage-selection comparison are preserved at
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/public-header-navigation-sharing-20261202/release-20261202`.
+Post-release activity at `2026-12-02T21:32:12.397120+00:00` again returned HTTP 200,
+known/ok, all eight covered counters zero, process-local scope and
+`all_instances_covered: false`. Scheduler readback at `2026-12-02T21:32:12.726Z`
+confirmed running true with eight jobs. Production scheduling remains
+operationally ACTIVE, not paused.
+
+Release acceptance PASS within the stated Safari/device/observability limits.
+No additional implementation, article-sharing work, tests, local builds, content
+editing, newsletter submission, social publication or configuration changes.
+Only this append (including preserved HOLD history) remains uncommitted, with
+empty staging. No documentation-only deployment. Preserve Admin improvements,
+all image-alignment standards, advertising placements and £15/£29/£59 prices,
+public metadata, 40/40/20 and all editorial/operational safeguards. Original
+unfinished work/protected metadata remain unchanged and suspended scheduler
+worktrees were not accessed. QA-OPS-001 remains HIGH OPEN; retain the unresolved
+22 November batch-3 qualification and unproven historical RSS/OOM causation.
+
+### 2 December 2026 — bounded article-sharing candidate, awaiting owner visual approval
+
+Owner authorised an offline article-sharing improvement after accepting the public
+header release. Production remains `edb73b25c82b7b7763358cfc4773918ef0fdd90a`,
+Render deployment `dep-dc88mcuk1f9s73a0il6g`; a read-only Render refresh confirmed
+that release Live and remote `full-scrape-prod` matched it. No deployment or
+production configuration change was made. Detached release worktree remains
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Release-Worktrees/advertising-7e9f7ca`
+at the same commit, parent `4c875d9983230894d531839f768937d4209c50fa`.
+The existing uncommitted HOLD/release documentation is preserved byte-for-byte.
+Pre-task documentation: 426,481 bytes, SHA-256
+`b826faa1f29d9bcdda3deed3abcd6b5fc48f5ff20f7ab27e3ae9a79577090a28`.
+
+Reused the completed header/navigation/sharing review and its 29 Safari captures.
+Inspected the actual historical copy-handler change at `58c29d8`, canonical-share
+correction at `000fb94`, and accepted Share placement at `a529791`. The dormant
+`SocialShare.jsx` from `789e9c8` remains unmounted and untouched: its permanent icon
+row, ID-only destination and `/api/share` path were not revived. No historical
+review was restarted and no new sharing backend, SDK or dependency was added.
+
+Bounded four-file candidate:
+
+* New `frontend/src/components/ArticleShareMenu.jsx` reuses the already installed
+  Radix dropdown primitives, lucide icons and existing toast convention. One
+  existing-position Share trigger opens explicit Facebook, WhatsApp, Email and
+  Copy article link options. Share via device appears only when `navigator.share`
+  is available and an available `canShare` check accepts the exact payload.
+* `frontend/src/pages/ArticlePageV2.jsx` passes its existing `safeTitle` and
+  `canonicalUrl` to that leaf component, replacing only the old unawaited copy
+  handler/button. The trigger keeps the exact accepted classes and parent grid.
+  No article identity, metadata, header, content, image or layout logic changed.
+* New `frontend/src/pages/ArticlePageV2Sharing.test.jsx` adds 16 focused cases using
+  actual Radix behaviour and the real article-to-menu canonical handoff, with
+  scoped inert browser APIs and unrelated business dependencies mocked.
+* This append to `docs/PROJECT_STATE.md` preserves every previous byte.
+
+Native share is invoked directly during selection before awaiting; cancellation
+(`AbortError`) is silent, genuine failures offer an accurate fallback message,
+and OS handoff is not described as successful publication. Clipboard success
+feedback waits for the write promise; unavailable/rejected writes produce an
+error, never a false copied confirmation. External destinations use fixed HTTPS
+Facebook/WhatsApp hosts with encoded data and `noopener noreferrer`; email uses
+encoded title/URL. Existing canonical identity excludes stale route slugs, UTM
+queries and fragments. Radix supplies keyboard selection, Escape/outside dismissal
+and focus restoration, without a duplicate search/sharing state machine. Menu
+items are touch-sized and the portal has viewport collision/width constraints.
+
+Verification performed once on the unchanged implementation:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/pages/ArticlePageV2Sharing.test.jsx src/pages/ArticlePageV2MonetisationRestraint.test.jsx src/components/PublicHeaderNavigation.test.jsx
+90 passed; 3 suites; no failures or skips; exit 0.
+
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-article-sharing-20261202/build npm --prefix frontend run build
+Production build succeeded; exit 0.
+```
+
+The selected tests cover canonical/title handoff, capability rejection/absence,
+native cancellation/error, Facebook/WhatsApp/email encoding, awaited clipboard
+success/failure, real menu keyboard navigation/dismissal/focus, and existing
+article monetisation/layout and header navigation controls. This is a bounded
+selection, not whole-project acceptance. Existing DEP0176/Browserslist notices
+did not require or cause dependency changes. `git diff --check` passed.
+
+Source-map reconciliation of the preserved baseline and candidate build found
+108 baseline / 109 candidate application sources: only ArticlePageV2 changed and
+ArticleShareMenu was added; none removed. Every other application source content,
+including header/Admin, is identical. Generated webpack chunk routing and vendor
+source movement are not application changes. Reusing Radix on the public article
+path increases measured gzip main JavaScript from 177,675 to 195,836 bytes
+(18,161 bytes); no speculative optimisation or dependency change is bundled.
+
+Actual Mac Safari comparison used identical saved published Delamere content at
+320, 375, 390 and 1440px, light/dark, before/after and menu open/closed. All menu
+labels remain readable/contained, with one unchanged-position closed trigger and
+no permanent social-button clutter or visible article/header layout shift.
+Actual Safari Down/End/Return selection, Escape restoration and outside dismissal
+were checked. Inert intercepted Facebook/WhatsApp/email actions recorded encoded
+canonical payloads without external navigation. Intercepted copy success/failure
+displayed the correct feedback. Intercepted native cancellation recorded exact
+article title/URL, dismissed the menu, restored the trigger and showed no false
+success/error. Local canonical host is the preview origin; the real article
+integration regression separately verifies the production canonical host.
+
+The existing read-only fixture preview was reused outside the repository; mutation
+requests return 405 and external application fetch/XHR is blocked. Existing view
+and weather requests are attempted then blocked, not claimed absent. No Facebook
+post, WhatsApp message, email, real clipboard write, newsletter submission,
+affiliate click or production mutation was performed. The native OS share sheet
+and external-app handoff were not exercised. iPhone Mirroring was attempted and
+locally authentication-locked; physical-iPhone acceptance remains outstanding.
+Responsive Mac Safari is not physical-device acceptance.
+
+Independent read-only functional reviewer Peirce returned PASS: actual Radix and
+canonical handoff coverage, activation/cancellation, awaited feedback, destinations,
+focus and scope have no blocking issue. Independent visual reviewer Gauss inspected
+12 representative actual captures, including 320px, both themes, five native-mode
+options and copy failure, returning qualified PASS. The existing toast temporarily
+covers the header when shown; no change to the shared toast system is proposed.
+Reviewers did not edit, run tests/builds, control browsers or access production.
+Screenshots do not independently establish interactions or native OS behaviour.
+
+Twenty-eight actual Safari captures, comparison gallery, source/build hashes,
+intercept audit and final four-file manifest are preserved at
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/article-sharing-20261202`.
+Runtime/test SHA-256:
+
+```text
+0456ce7475897d3e056dbe46a85af7a25c937720bd340d8689e4a625742266b7  frontend/src/components/ArticleShareMenu.jsx
+b12c14d967ef7add73cd1f0acdf30067f30337e213794d8d3b216f8e0332d5a9  frontend/src/pages/ArticlePageV2.jsx
+4a07c62eba33d947f3fd9f8141a9da087d747fec238e86c56cc54a10edc34446  frontend/src/pages/ArticlePageV2Sharing.test.jsx
+```
+
+Local implementation PASS within these limits; owner visual approval is pending.
+No commit, push or deployment is authorised or performed. Staging remains empty.
+Original repository HEAD `b25bc92` and unfinished-work/status plus protected
+index/config hashes remain unchanged; suspended scheduler worktrees were not
+accessed. Preserve public metadata/previews, Admin Social Publishing, categories,
+Hero, seven-day Top Stories, newest-first Latest, image alignment/portrait
+protection, advertising positions/prices, newsletter and 40/40/20.
+Production scheduling remains operationally ACTIVE as last verified by the
+accepted release readback; this task did not alter or re-query its configuration.
+QA-OPS-001 remains HIGH OPEN. Preserve the unresolved 22 November batch-3
+qualification. Next step is owner inspection/approval of this exact local candidate,
+not automatic commit or release.

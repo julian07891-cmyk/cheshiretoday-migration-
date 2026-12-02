@@ -6,8 +6,8 @@ import NewsHeader, { getHeaderCategoryPath } from "../components/NewsHeader";
 import NewsFooter from "../components/NewsFooter";
 import FestiveTheme from "../components/FestiveTheme";
 import RelatedArticles from "../components/RelatedArticles";
+import ArticleShareMenu from "../components/ArticleShareMenu";
 import { Toaster } from "../components/ui/toaster";
-import { toast } from "../hooks/use-toast.js";
 
 import { Loader2 } from "lucide-react";
 import { getApiUrl } from "../utils/api";
@@ -1107,14 +1107,6 @@ export default function ArticlePageV2({ categories }) {
     };
   }, [articleId]);
 
-  const handleShare = () => {
-    const shareUrl = canonicalUrl;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(shareUrl);
-      toast({ title: "Link Copied!", description: "Article link copied to clipboard!" });
-    }
-  };
-
   if (loading) {
     return (
       <>
@@ -1289,13 +1281,7 @@ export default function ArticlePageV2({ categories }) {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 dark:border-gray-600 dark:text-slate-200 dark:hover:border-blue-300 dark:hover:text-blue-300 dark:focus-visible:ring-offset-gray-900"
-                  >
-                    Share
-                  </button>
+                  <ArticleShareMenu title={safeTitle} url={canonicalUrl} />
                 </div>
               </header>
 
