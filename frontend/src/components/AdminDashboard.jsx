@@ -25,6 +25,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Calendar } from './ui/calendar';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { getArticleImageDimensions } from '../utils/articleImageDimensions';
+import { CATEGORY_HUBS } from '../config/publicHubs';
 import { runBulkArchive } from '../services/adminBulkArchive';
 import {
   archiveSelectedArticles,
@@ -55,6 +56,14 @@ const StatCard = memo(({ title, value, icon: Icon, color }) => (
 StatCard.displayName = 'StatCard';
 // Token storage key
 const TOKEN_KEY = 'cheshire_admin_token';
+const ARTICLE_CATEGORY_FILTERS = [
+  { id: 'all', label: 'All' },
+  ...CATEGORY_HUBS.map(({ slug, label }) => ({ id: slug, label })),
+  { id: 'other', label: 'Legacy / Other' },
+];
+const articleCategoryFilterId = (category) => CATEGORY_HUBS.find(
+  ({ canonicalCategory, aliases }) => category === canonicalCategory || aliases.includes(category)
+)?.slug || 'other';
 const ADMIN_MANAGEMENT_AREAS = [
   { id: 'overview', label: 'Overview', tab: 'overview', testId: 'tab-overview', icon: BarChart3 },
   { id: 'editorial', label: 'Editorial', tab: 'articles', testId: 'tab-articles', icon: FileText },
@@ -153,6 +162,9 @@ const AdminDashboard = ({ onBack }) => {
   const [articleSearch, setArticleSearch] = useState('');
   const [subscriberSearch, setSubscriberSearch] = useState('');
   const [jobSearch, setJobSearch] = useState('');
+  const selectedLoadedArticleIds = new Set(articles.filter(article => selectedArticles.has(article.id)).map(article => article.id));
+  const selectedVisibleArticleIds = new Set(articles.filter(article => selectedArticles.has(article.id)
+    && (articleSubTab === 'all' || articleCategoryFilterId(article.category) === articleSubTab)).map(article => article.id));
   
   // Email history state
   const [emailHistory, setEmailHistory] = useState([]);
@@ -3236,29 +3248,31 @@ const handleDeleteArticle = async (articleId) => {
               <CardContent className="pt-4">
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                   {/* Sub-tabs */}
-                  <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
-                    {[
-                      { id: 'all', label: 'All', count: articles.length },
-                      { id: 'local', label: 'Local News', count: articles.filter(a => a.category === 'Local News').length },
-                      { id: 'uk', label: 'UK News', count: articles.filter(a => a.category === 'UK News').length },
-                      { id: 'sports', label: 'Sports', count: articles.filter(a => a.category === 'Sports').length },
-                    ].map(tab => (
+                  <div className="min-w-0 w-full flex-1">
+                    <p id="admin-category-count-scope" className="mb-2 text-xs text-muted-foreground dark:text-gray-400">
+                      Counts reflect loaded articles, not database totals.
+                    </p>
+                  <div role="group" aria-label="Filter loaded articles by category" aria-describedby="admin-category-count-scope" className="flex flex-wrap gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
+                    {ARTICLE_CATEGORY_FILTERS.map(tab => (
                       <button
                         key={tab.id}
+                        type="button"
                         onClick={() => setArticleSubTab(tab.id)}
-                        className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+                        aria-pressed={articleSubTab === tab.id}
+                        className={`min-h-[44px] px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
                           articleSubTab === tab.id 
                             ? 'bg-card dark:bg-gray-700 text-emerald-600 shadow-sm' 
                             : 'text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-white'
                         }`}
                       >
-                        {tab.label} ({tab.count})
+                        {tab.label} ({tab.id === 'all' ? articles.length : articles.filter(a => articleCategoryFilterId(a.category) === tab.id).length})
                       </button>
                     ))}
                   </div>
+                  </div>
                   
                   {/* Search and Bulk Actions */}
-                  <div className="flex gap-2 w-full md:w-auto">
+                  <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
                     <div className="relative flex-1 md:w-64">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                       <Input
@@ -3282,6 +3296,7 @@ const handleDeleteArticle = async (articleId) => {
                         variant="outline"
                         size="sm"
                         onClick={handleArchiveSelectedArticles}
+                        aria-describedby="article-selection-scope"
                         disabled={actionLoading === 'archive-selected'}
                         className="text-amber-600 border-amber-300"
                       >
@@ -3295,13 +3310,22 @@ const handleDeleteArticle = async (articleId) => {
                     )}
                   </div>
                 </div>
+                <div id="article-selection-scope" className="mt-3 space-y-1 text-xs text-muted-foreground dark:text-gray-400" data-testid="article-selection-scope" aria-live="polite">
+                  <p>Select all loaded replaces the selection with every loaded article, not just the visible articles.</p>
+                  <p>
+                      Selected: {selectedArticles.size} total; {selectedVisibleArticleIds.size} visible.
+                      {selectedLoadedArticleIds.size > selectedVisibleArticleIds.size && ` ${selectedLoadedArticleIds.size - selectedVisibleArticleIds.size} hidden by the category filter.`}
+                      {selectedArticles.size > selectedLoadedArticleIds.size && ` ${selectedArticles.size - selectedLoadedArticleIds.size} outside the loaded results.`}
+                  </p>
+                  {selectedArticles.size > 0 && <p>Archive Selected applies to the full selection, including selected articles not visible here.</p>}
+                </div>
               </CardContent>
             </Card>
 
             {/* Articles List */}
             <Card>
               <CardHeader className="pb-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <CardTitle>Articles</CardTitle>
                     <CardDescription>Manage your news articles</CardDescription>
@@ -3317,11 +3341,12 @@ const handleDeleteArticle = async (articleId) => {
                       }
                     }}
                     className="text-muted-foreground"
+                    aria-describedby="article-selection-scope"
                   >
                     {selectedArticles.size === articles.length ? (
-                      <><Square className="h-4 w-4 mr-1" /> Deselect All</>
+                      <><Square className="h-4 w-4 mr-1" /> Clear selection ({selectedArticles.size})</>
                     ) : (
-                      <><CheckSquare className="h-4 w-4 mr-1" /> Select All</>
+                      <><CheckSquare className="h-4 w-4 mr-1" /> Select all loaded ({articles.length})</>
                     )}
                   </Button>
                 </div>
@@ -3330,11 +3355,7 @@ const handleDeleteArticle = async (articleId) => {
                 <div className="space-y-3 max-h-[600px] overflow-x-hidden overflow-y-auto">
                   {articles
                     .filter(article => {
-                      // Filter by sub-tab
-                      if (articleSubTab === 'local' && article.category !== 'Local News') return false;
-                      if (articleSubTab === 'uk' && article.category !== 'UK News') return false;
-                      if (articleSubTab === 'sports' && article.category !== 'Sports') return false;
-                      return true;
+                      return articleSubTab === 'all' || articleCategoryFilterId(article.category) === articleSubTab;
                     })
                     .map((article) => (
                     <div 

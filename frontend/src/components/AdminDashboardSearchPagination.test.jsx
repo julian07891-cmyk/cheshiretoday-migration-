@@ -161,14 +161,14 @@ describe('Admin search and loaded-page request lifecycle', () => {
     expect(rowIds()).toEqual(expected(inventory.slice(61)));
   });
 
-  test('a pending search cannot append page one to old rows, and old exact category filters remain unchanged', async () => {
+  test('a pending search cannot append page one to old rows, and loaded category filters do not request another page', async () => {
     await render(); const count = reads.length;
     await search('Local'); await click(button('Load More Articles'));
     expect(reads).toHaveLength(count);
     await tick();
-    await click(button('Local News (50)'));
+    await click(button('Local (50)'));
     expect(rowIds()).toEqual(expected(inventory.slice(61, 111)));
-    await click(button('Sports (0)')); expect(rowIds()).toEqual([]);
+    await click(button('Legacy / Other (0)')); expect(rowIds()).toEqual([]);
     await click(button('All (50)'));
     expect(rowIds()).toEqual(expected(inventory.slice(61, 111)));
     expect(reads).toHaveLength(count + 1);

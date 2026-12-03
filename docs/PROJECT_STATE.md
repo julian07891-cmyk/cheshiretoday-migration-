@@ -6883,3 +6883,302 @@ Hero, seven-day Top Stories, newest-first Latest, image alignment, advertising,
 newsletter, 40/40/20 and QA-OPS-001 HIGH OPEN. Preserve the unresolved 22 November
 batch-3 qualification. Next step is owner review of this exact local correction;
 separate approval is required for commit/release or resuming category filters.
+
+## 3 December 2026 — Admin search-pagination production release
+
+Owner authorised release of exact commit
+`c03290178b3e837e3ce8edb547040336a72ac518`, parent
+`5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2`. Before release, all four approved
+file hashes matched the accepted manifest, the detached release worktree and
+staging were clean, and GitHub `full-scrape-prod` and Render Live both matched
+the expected parent. Original unfinished work and protected metadata matched
+their recorded checkpoints. Suspended scheduler worktrees were not accessed.
+
+Authenticated Admin read returned HTTP 200. Final pre-push activity snapshot at
+2026-12-03T00:52:09.492338+00:00 was known/ok, with all eight operation counters
+zero. Render had one configured instance, Auto-Deploy On Commit and no observed
+conflicting deployment. The activity endpoint explicitly reports process-local
+scope and all_instances_covered=false; this is a bounded observation, not a
+distributed lock or a guarantee against activity beginning after the snapshot.
+
+One normal fast-forward push advanced `full-scrape-prod` from 5afa16f to c032901;
+fresh remote verification returned the full approved SHA. Render created
+`dep-dc8bqmivcj2c73bqjpfg` automatically at 3 December 2026 00:52:42 UTC.
+The deployment displayed Deploy succeeded|Live, duration 2m 21s, source exactly
+`c03290178b3e837e3ce8edb547040336a72ac518`. Final Deploys list showed the same
+commit Live and no Building/Queued deployment. No manual or duplicate deployment.
+
+Actual authenticated production Mac Safari acceptance used normal existing
+read-only controls and DOM observations. Safari accessibility stopped exposing
+the page controls after navigation, so existing input events/button clicks were
+invoked through Safari Inspector. No request interception, delay, mocked response,
+React-state replacement or production-data write was used. Observed outcomes:
+
+* Initial 50 articles -> Load More -> 100 unique rows after the debounce; the
+  original 50 remained in the same order. Article reads were limit=50 then
+  skip=50&limit=50, without an unchanged-query page-zero replacement.
+* Genuine Finance text search reset to page zero and 50 results through the
+  existing search parameter. This is text search, not a new Finance category filter.
+* Refresh preserved Finance input and the same 50 ordered results; its article
+  request remained limit=50&search=Finance.
+* Clearing search restored the initial 50 rows in identical order through
+  skip=0&limit=50. All five observed article reads retained limit=50.
+* Existing filters remained All / Local News / UK News / Sports. Local News showed
+  38 exact matches within the loaded 50, without another article request; All
+  restored the loaded list. These are loaded-list counts, not database totals.
+* All 50 displayed dates parsed and were non-increasing. Six management-area
+  navigation, Published articles/Add Article/Manual Review/Archive access, and
+  50 Edit / 50 Social / 50 More controls remained present. No article-changing,
+  publication, archive, maintenance or visibility action was activated.
+* The deployed AdminDashboard source extracted from its served source map has
+  SHA-256 fe72e71d8cfe274d0563646a522ea9a0bf715700d633788f8f5a62c28350aca2,
+  exactly matching the approved runtime file. Render bundle names differ from
+  the accepted local build; source identity, not bundle naming, was verified.
+
+The final Editorial screenshot shows the actual live interface. Initial/retained
+count screenshots are actual Safari Inspector observations, not full-page visual
+captures. Programmatic More-menu checks did not establish a persistently expanded
+menu; an optional coordinate-click retry was blocked because its production target
+was uncertain. It was not bypassed. Existing action evidence is retained; this
+release does not claim fresh expanded-menu or mutation-handler acceptance.
+
+Post-release activity snapshot at 2026-12-03T01:02:30.512417+00:00 was HTTP 200,
+known/ok, process-local, with all eight counters zero. Scheduler status freshly
+reported running=true and eight jobs: operationally ACTIVE, not paused. No scheduler
+configuration changed. No physical-iPhone acceptance was performed or claimed.
+
+The existing 60 passing tests, successful production build, byte-identical original
+RED regression, final inert Safari race evidence and Peirce review remain preserved.
+Tests/builds were not repeated. Stale-response races were not artificially exercised
+against production; their acceptance remains the recorded offline regressions.
+Release evidence is preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-search-pagination-20261203/release-20261203`.
+Only this append-only release documentation remains uncommitted; no documentation-only
+deployment is authorised or triggered. No implementation change or new category-filter
+work was performed. Preserve 40/40/20, all existing editorial/public/commercial safeguards,
+QA-OPS-001 HIGH OPEN and the unresolved 22 November batch-3 qualification.
+
+## 3 December 2026 — bounded Admin category-filter alignment, local candidate
+
+Owner authorised resuming the loaded-article filters after accepting the pagination
+release. Detached release worktree remains at
+`c03290178b3e837e3ce8edb547040336a72ac518`, parent
+`5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2`. Fresh GitHub branch read matched
+c032901; refreshed Render showed the accepted deployment
+`dep-dc8bqmivcj2c73bqjpfg` Live. Production was not changed. The existing release
+documentation append was the only dirty file before implementation; staging was
+empty. All 463,189 previous documentation bytes, SHA-256
+`e4334369c0a5336bb94e3995e5eba1da31df73d08b17270480a0989aceab46aa`, are
+preserved as the exact prefix and in the saved before-image. Completed taxonomy
+and Admin reviews were reused, not repeated.
+
+Runtime scope is only `frontend/src/components/AdminDashboard.jsx`:
+
+* Import the unchanged existing CATEGORY_HUBS from config/publicHubs.js. Derive
+  All, Local, UK, Business, Finance, AI & Tech, Legacy / Other from this mapping.
+* Use the same exact canonical/alias classifier for both loaded counts and row
+  filtering. Local News/Local; UK News/UK; Business/Economy/Economic;
+  Finance/Tax/Property/Property & Tax/Money; and AI & Tech/AI/Tech/Technology
+  retain their existing group membership. No stored value is changed or normalised.
+* Legacy / Other includes Sports, Health, Education, other historical or unknown
+  values, null, missing and empty categories. Historical articles remain reachable
+  within the existing eligible loaded population; no archive eligibility is bypassed.
+* Counts visibly state: "Counts reflect loaded articles, not database totals."
+  They partition the currently loaded search results, not the complete database.
+  Seven native buttons wrap, expose aria-pressed and have a 44px minimum height.
+* Category switching changes only existing local filter state. Search, debounce,
+  latest-query/request guards, Refresh, page size 50, Load More, ordering, stored
+  records, article identities and action handlers were not modified. Existing
+  Select All still operates over all loaded articles, not just filtered visible
+  rows; this pre-existing selection scope is preserved, not redesigned here.
+
+New actual-component inert regression file:
+`frontend/src/components/AdminDashboardCategoryFilters.test.jsx` (five tests).
+It covers every specified alias, historical/missing/unknown values, exclusive
+loaded-count partitioning, no extra reads on category changes, 50 -> 100 -> 123
+filtered pagination, retained order, search/Refresh/clear composition, selection
+identity and honest empty counts. The existing search-pagination suite changes
+only one test name and its Local / Legacy / Other button-label expectations; all
+request/lifecycle/row assertions remain. The original historical RED file remains
+byte-identical, SHA-256
+`97421f0c62b9a824e3e2d72f07697c1dd7dbcd81c31f64fb10d0adfe14ae903c`.
+
+Directly affected verification, one consolidated invocation:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/AdminDashboardCategoryFilters.test.jsx src/components/AdminDashboardCategoryFilterPagination.red.test.jsx src/components/AdminDashboardSearchPagination.test.jsx src/components/AdminDashboardAIReviewRefresh.test.jsx src/components/AdminDashboardArticleCategories.test.jsx
+65 passed; 5 suites; no failures/skips; 11.236s; exit 0.
+
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-admin-category-filters-20261203/build npm --prefix frontend run build
+Compiled successfully; exit 0. Main main.49664234.js; Admin 342.deb46972.chunk.js.
+```
+
+Existing DEP0176/Browserslist notices were retained without dependency updates.
+`git diff --check` passes. Build source-map reconciliation of 108 non-vendor,
+non-webpack application entries in both builds found no additions/removals and
+only AdminDashboard.jsx changed. Its built source exactly matches the candidate.
+Public/header/sharing/image/metadata and other application sources remain unchanged.
+No unrelated tests, backend changes or production-data query was required.
+
+Actual Safari before/after used the accepted loopback static-build preview with
+the same 123 synthetic articles, including every alias and historical/missing
+category. Baseline is the accepted pagination build; candidate is the new build.
+All mutations and production forwarding are blocked. No subscriber/customer data
+or real article edits were used. Twelve matched actual screenshots were saved at
+configured 320, 390 and 1440 widths in light/dark, plus three focused captures.
+At Safari's 75% responsive scaling, measured inner widths were 319/390/1439 for
+configured 320/390/1440 respectively; root width equalled inner width, filters and
+search stayed contained, and minimum button height measured 44px. This is Mac
+Safari responsive evidence, not physical-iPhone acceptance.
+
+Actual inert Safari controls demonstrated:
+
+* Initial loaded 50: Local 6, UK 4, Business 6, Finance 10, AI & Tech 8,
+  Legacy / Other 16; the exclusive categories sum to All 50.
+* Finance 10 -> 20 after Load More to 100; the original matching prefix remained.
+* Legacy / Other then showed 32 at loaded 100, with no new read or page reset.
+* Planning search reset to loaded 50 and 16 Legacy / Other matches. Refresh kept
+  the query, selected category and its 16 matches. Clear/All restored loaded 50.
+* Preview audit: fixture-only true, external forwarding false, blocked mutations
+  zero, and every article read retained limit 50. Existing DOM input events and
+  control clicks were used through Safari Inspector when AX controls were absent;
+  no React state or desired results were injected.
+
+Independent read-only functional reviewer Peirce returned PASS, no concrete
+blocker: shared aliases, historical access, honest counts, latest-query lifecycle
+and selection preserved. Gauss reviewed all 12 matched screenshots and three
+focus views and returned qualified visual PASS, no new defect. Seven filters fit
+one desktop row, three rows at 390 and four at configured 320, without overlap.
+Both reviewers made no edits, test/build reruns, browser or production requests;
+their findings do not substitute for owner visual approval or physical-device
+acceptance. Existing accepted pagination race evidence remains preserved.
+
+Durable evidence:
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-category-filters-20261203/resumed-20261203`.
+Final runtime SHA-256:
+`3e543fb95e95fed3ab0eb05ce41322f35448aaa469acab8440c33f8e845041fd`.
+New test SHA-256:
+`d07b6e6955b273e0ff7d7c8395790db87cecb04b1c32e5bb0fbd09b5625a95e1`.
+Updated-label-only pagination test SHA-256:
+`ea46491b484a492e6d640d34408511cb939c535a6fe055edaacf6fa12b4cf2ce`.
+The existing public-hub map remains SHA-256
+`c8e995ed7f1ddbe58ed03ad60391d1cf7a076642b80f2d811532e37d5f97169e`.
+
+Local implementation PASS; owner visual approval remains required. Exact pending
+scope is this documentation, AdminDashboard.jsx, the new filter test, and the
+pagination test's label expectations. No commit, push, deployment, real article
+mutation, category migration, increased retrieval limit, dependency or broader
+redesign. Remaining public category-label changes are not implemented. Preserve
+Admin Stages 1–3, article editor/affiliate categories, Manual Review/Archive/OpenAI
+safeguards, newsletter/analytics semantics, public routes/SEO, header/sharing,
+Hero, seven-day Top Stories, newest-first Latest, accepted image alignment,
+advertising and 40/40/20. Original unfinished work/protected metadata and previous
+evidence remain preserved; suspended scheduler worktrees were not accessed.
+Scheduler remains operationally ACTIVE as last verified, not freshly re-queried
+for this offline change. QA-OPS-001 remains HIGH OPEN. Preserve the unresolved
+22 November batch-3 qualification. Next action: owner visual review only.
+
+### 3 December 2026 — selected-article scope clarified, presentation only
+
+Owner accepted the category-filter implementation and its 65-test evidence, then
+required clarity before final visual approval. Detached HEAD remains c032901;
+production remains at its last accepted release. The exact accepted 471,127-byte
+documentation, SHA-256
+`38d824f976036a75c9658e9f7e110da2fbeb88c0b103c71271ad134d5836a0ea`,
+including the uncommitted release/filter appends, is preserved as this append's
+byte-identical prefix and in the new before-image. Previous evidence was not edited.
+
+Review established that the existing selection spans all loaded article IDs,
+not only category-visible rows, and survives search replacement and Refresh.
+Select All replaces selection with loaded IDs; its existing equal-cardinality
+branch clears every selected ID, including unloaded ones. That size-equality
+condition is preserved, not changed to membership equality. The archive helper
+already snapshots the full selected-ID list, confirms its exact count and does
+not start any request until confirmation. No operational correction was necessary.
+
+Additional runtime changes remain presentation-only in AdminDashboard.jsx:
+
+* The selection button explicitly says `Select all loaded (N)` or `Clear selection
+  (N)` according to its original condition. Its original callback is unchanged.
+* A persistent explanation states that selecting all loaded replaces selection
+  with every loaded article, not just visible articles. Total and visible selected
+  counts are always shown, including zero. Distinct existing article.id intersections
+  separately identify selected loaded IDs hidden by the category filter and selected
+  IDs outside the loaded results. The latter is not mislabelled as definitely outside
+  the search. No new selection state or identity normalisation.
+* Archive Selected explicitly applies to the full selection, including selected
+  articles not visible here. Buttons reference this explanation accessibly.
+* Only the relevant layout classes changed: search/selected-archive controls stack
+  below sm, and the article-list header wraps the longer loaded-selection label.
+
+The mutation handler, archive service, showConfirmation helper and confirmation
+dialog render are byte-identical to the accepted filter candidate. The existing
+full-count title/description remain accurate: 50 selected with only 10 visible
+still confirms `Archive 50 Selected Articles`, not ten. Confirmation, cancellation,
+request payloads, endpoints, authentication, loading states, partial-success handling,
+selection removal and publication/archive safeguards were not altered.
+
+Four focused actual-component inert controls were added to the existing new
+AdminDashboardCategoryFilters.test.jsx. They cover filtered all-loaded selection,
+full-count confirmation/cancellation without requests, category-hidden versus
+unloaded IDs after search and Refresh, the equal-cardinality/different-ID clearing
+branch, entirely unloaded selection, and expanded-page replacement selection.
+Existing helper tests preserve authenticated POST identity, cancellation and
+partial-success safeguards. No assertion or original RED regression was weakened.
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/AdminDashboardCategoryFilters.test.jsx src/components/AdminDashboardCategoryFilterPagination.red.test.jsx src/services/adminArticleActions.test.js
+26 passed; 3 suites; no failures/skips; 3.662s; exit 0.
+
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-admin-category-selection-20261203/build npm --prefix frontend run build
+Compiled successfully; exit 0. Main main.d9422da1.js; Admin 342.4ac29291.chunk.js.
+```
+
+The previously accepted 65-test result remains separate preserved evidence, not
+a rerun or a total added to these 26. Previous build artifacts and 15 screenshots
+retain their recorded hashes. Source-map comparison of 108 application entries
+against that build found only AdminDashboard.jsx changed; its embedded content
+matches the current runtime. Existing dependency notices remain, no updates.
+
+Actual Safari reused the same inert 123-article preview. Before/after selected-50
+captures, candidate light/dark 320/390/1440 views, 50-count confirmation captures,
+an unloaded-selection example and clear-state views were saved. Intermediate
+wrong-width captures caused by Find targeting Safari's responsive width field
+were replaced before acceptance. Final dimensions were set directly and checked;
+page position used Inspector scrolling, not injected styles or React state.
+Responsive Mac Safari does not establish physical-iPhone acceptance.
+
+Actual browser evidence: Finance view shows 50 total selected, 10 visible and
+40 category-hidden. The unchanged confirmation displays all 50; only Cancel was
+activated. Town search retains 50 selected: six visible, 19 category-hidden and
+25 outside loaded results. Clear selection retains the search/category and shows
+zero selected with Select all loaded (50). Preview audit reports fixture-only true,
+production forwarding false, zero blocked mutation attempts, and article limits 50.
+No real article or subscriber was accessed or changed.
+
+Peirce's focused independent read-only review returned PASS, no operational-scope
+expansion. Gauss inspected the 12 initial final screenshots and returned qualified
+visual PASS: full-selection totals and confirmations readable, hidden/unloaded
+counts distinct, no new clipping, and mobile controls stack without overlap. A
+three-image clear-state addendum returned PASS: Select all loaded (50) is readable
+at all three widths, resolving the previously unpictured-button qualification.
+Reviewers made no edits, tests/builds, browser or production operations.
+
+Updated durable evidence:
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-category-filters-20261203/selection-scope-20261203`.
+Runtime SHA-256:
+`bc6b6cada5f72610f452c34b11f593cece889f3e1c420c8a481dbd1165590dea`.
+Filter/selection test SHA-256:
+`37ea1e1fa732bdeb8542d366a59f5ec20646351f8d618efc95a0791120704beb`.
+The pagination test's accepted label-only hash remains ea46491b484a492e6d640d34408511cb939c535a6fe055edaacf6fa12b4cf2ce.
+The original RED remains 97421f0c62b9a824e3e2d72f07697c1dd7dbcd81c31f64fb10d0adfe14ae903c.
+
+Local PASS; final owner visual approval remains outstanding. File scope remains
+four: AdminDashboard.jsx, AdminDashboardCategoryFilters.test.jsx, the previously
+accepted label-only AdminDashboardSearchPagination.test.jsx change, and this
+append-only documentation. Staging remains empty. No commit, push, deployment,
+real bulk operation, backend change, new request, retrieval-limit increase,
+dependency or redesign. Preserve all accepted safeguards, original unfinished
+work/protected metadata and 40/40/20. Suspended scheduler worktrees were not
+accessed. Scheduler remains operationally ACTIVE as last verified. QA-OPS-001
+remains HIGH OPEN; preserve the unresolved 22 November batch-3 qualification.
