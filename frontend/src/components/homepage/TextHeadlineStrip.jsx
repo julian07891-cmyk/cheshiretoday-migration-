@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Clock, BookOpen } from "lucide-react";
 import { buildArticleUrl } from "../../utils/articleUrl";
+import { getCategoryDisplayLabel } from "../../config/publicHubs";
 
 const formatDate = (dateString) => {
   if (!dateString) return "";
@@ -53,7 +54,7 @@ export default function TextHeadlineStrip({ title = "More headlines", articles =
               className="group block rounded-lg border border-slate-200/70 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 hover:border-emerald-300 dark:hover:border-emerald-500 transition-colors"
             >
               <div className="text-[11px] font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-400 mb-1">
-                {a?.category || "Story"}
+                {getCategoryDisplayLabel(a?.category, "Story")}
               </div>
               <h4 className="text-sm font-semibold leading-snug text-slate-900 dark:text-white group-hover:underline underline-offset-2">
                 {a?.title || "Untitled"}

@@ -7182,3 +7182,196 @@ dependency or redesign. Preserve all accepted safeguards, original unfinished
 work/protected metadata and 40/40/20. Suspended scheduler worktrees were not
 accessed. Scheduler remains operationally ACTIVE as last verified. QA-OPS-001
 remains HIGH OPEN; preserve the unresolved 22 November batch-3 qualification.
+
+### 3 December 2026 — Admin category filters and selection-scope production release
+
+Owner visually approved and authorised release of exact commit
+`e12949a648c980f3d86555b2562fef7759bf2e45`, parent
+`c03290178b3e837e3ce8edb547040336a72ac518`. All four approved working and
+committed file hashes matched the accepted selection-scope manifest. Release
+worktree and staging were clean; GitHub and Render Live matched the expected
+parent. Existing 65-test/26-test evidence, both builds, screenshots, independent
+reviews, original RED, unfinished work and protected metadata matched their
+recorded hashes. No tests or builds were rerun. Suspended worktrees were not accessed.
+
+Authenticated Admin verification returned HTTP 200. The final pre-push activity
+snapshot at 2026-12-03T07:14:26.150224+00:00 was known/ok with all eight covered
+counters zero. Render showed one configured instance, Auto-Deploy On Commit and
+no conflicting deployment. Activity scope remains explicitly process_local with
+all_instances_covered=false: this is a bounded snapshot, not a distributed lock
+or a guarantee against later work starting. The scheduler was running with eight
+jobs; its next Daily Brief was scheduled for 07:30 UTC. No scheduler change.
+
+One normal fast-forward push advanced full-scrape-prod from c032901 to e12949a.
+Fresh remote verification returned the full approved SHA. Render automatically
+created `dep-dc8hdrcipgvc73c10vsg`, starting 3 December 2026 07:14:53 UTC. It
+displayed Deploy succeeded|Live, duration 2m 23s, source exactly
+`e12949a648c980f3d86555b2562fef7759bf2e45`. Final Deploys list showed this commit
+Live with no Building/Queued conflict. No manual or duplicate deployment.
+
+Actual authenticated live Safari acceptance used only normal read-only navigation,
+category/search/Load More/Refresh controls and local selection/clearing. When AX
+page controls were unavailable, existing DOM input events and button clicks were
+invoked through Safari Inspector. No production request interception, delay,
+mocked result, React-state injection, article edit or real bulk operation was used.
+Archive Selected, publication and maintenance controls were never activated.
+
+Live results:
+
+* Initial loaded 50: Local 38, UK 2, Business 7, Finance 1, AI & Tech 2,
+  Legacy / Other 0. Every one of the seven filters matched its ordered actual
+  loaded rows and displayed count, with correct pressed state. Switching all seven
+  caused zero additional article requests. Counts explicitly describe loaded
+  articles, not full database totals.
+* Load More retained 100 unique rows and the initial 50 in identical order beyond
+  the debounce. Expanded counts: Local 76, UK 5, Business 10, Finance 6,
+  AI & Tech 3, Legacy / Other 0. The three stored Tech articles correctly map to
+  AI & Tech. Other recognised aliases and missing/unexpected historical values
+  were not observed in this bounded production sample; their exhaustive acceptance
+  remains the preserved inert regressions, not a claimed live-data observation.
+* Select all loaded (100) while Finance was active showed 100 total selected,
+  six visible and 94 hidden by category. Clear selection (100) produced zero.
+  Re-selection and Cheshire search produced loaded 50 while preserving selection:
+  100 total = zero visible + 45 category-hidden + 55 outside loaded results.
+  Those counts were independently reconciled with observed public article IDs.
+* Refresh kept Cheshire search, Finance filter and the same selected-count
+  decomposition. Its read retained search=Cheshire and limit=50. No category state
+  or selection was silently normalised or constrained to visible rows.
+* A bounded ordinary Sports search returned 27 eligible articles: 23 Local News
+  and four Business, no legacy values. Legacy / Other remained accessible and
+  correctly empty; no additional production-wide or archive query was attempted.
+* Search was restored to empty, All to loaded 50, and local selection to zero.
+  Initial row order was restored. All six observed article reads retained limit=50.
+  Overview/routine shortcuts and return to Editorial worked with no additional
+  article request; all seven filters, 50 rows and 50 each Edit/Social/More controls
+  remained present. No mutation-handler acceptance against real data is claimed.
+
+Actual Safari screenshots were saved at configured 1440, 390 and 320 widths,
+including selected/outside-loaded and cleared states. Filters/search/selected
+action controls remained readable and contained; narrow controls stack normally.
+At configured 320 the measured inner/root widths were both 319 at Safari's 75%
+responsive scaling, and all filter buttons were within the viewport. Native
+scroll targeting failed once; Inspector scrolling supplied the focused captures,
+without modifying styling. This is responsive Mac Safari, not physical-iPhone
+acceptance. Physical-device acceptance remains outstanding.
+
+Deployed Admin source extracted from its served source map exactly matched the
+approved SHA-256
+`bc6b6cada5f72610f452c34b11f593cece889f3e1c420c8a481dbd1165590dea`.
+Render bundle names differ from the local build; source identity was verified.
+The post-release activity snapshot at 2026-12-03T07:26:09.727436+00:00 was HTTP 200,
+known/ok, process_local, all counters zero. Scheduler freshly reported running=true,
+eight jobs: operationally ACTIVE, not paused. No operational configuration changed.
+
+All previous 478,188 documentation bytes, SHA-256
+`9dce98e62f8504e0d04ad8190dce36da51f8c930d985fcf8b3d7a5c187933a71`,
+are preserved as this release append's exact prefix and in the release before-image.
+Evidence is preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-category-filters-20261203/selection-scope-20261203/release-20261203`.
+Release verdict qualified PASS: requested live checks passed within bounded loaded
+data; unobserved alias/history cases retain fixture acceptance and physical-iPhone
+acceptance is not claimed. The existing 65-test and 26-test results remain separate
+unchanged evidence, with successful build, original RED and Peirce/Gauss reviews.
+
+Only this append-only release checkpoint remains uncommitted; staging is empty.
+No documentation-only deployment. No further category-label implementation,
+new dependency, backend change, article/subscriber mutation, send, replay, cursor
+repair or suspended scheduler work. Preserve 40/40/20, Admin/editorial/public
+safeguards, image alignment, Top Stories freshness, Latest order, advertising and
+newsletter behaviour. QA-OPS-001 remains HIGH OPEN. Preserve the unresolved
+22 November batch-3 qualification. Stop after this release report.
+
+### 2026-12-03 — Final category display-label alignment: local candidate
+
+Owner authorised this display-only correction after accepting the category-filter
+release. Release worktree remains detached at
+`e12949a648c980f3d86555b2562fef7759bf2e45`, parent
+`c03290178b3e837e3ce8edb547040336a72ac518`. Fresh remote production verification
+matched that HEAD; actual Safari Render showed the same full source commit Live
+at `dep-dc8hdrcipgvc73c10vsg`. No release or production mutation occurred here.
+The complete pre-task documentation, including its uncommitted release append,
+is preserved as an exact 484,832-byte prefix, SHA-256
+`82844a90649d2a63be6bb1d5a3321eee2febb5b3582bf50325eb1b6b1ed9f5fa`.
+
+The existing public-hub aliases now supply one pure presentation formatter in
+`frontend/src/config/publicHubs.js`. Preferred labels are Local, UK, Business,
+Finance and AI & Tech. Existing canonical values/aliases and hub destinations are
+unchanged. Unknown nonempty strings remain verbatim; missing or nonstring values
+use each caller's existing fallback. Existing per-component trimming and the
+authority-guide sentinel suppression remain in place.
+
+Confirmed raw-label surfaces corrected: published Admin rows, Manual Review,
+Archive, the selected-article Social Publishing badge, desktop/mobile header
+search results, public article badge, category/town article cards, authority-guide
+category badge and shared CompactArticleCard/HeroStoryCard/TopStoriesGrid/
+TextHeadlineStrip presentation (including their existing More Stories uses).
+Runtime scope is 12 existing files; seven relevant test files plus this document
+make a 20-file candidate. No styling, card arrangement or image code changed.
+
+Preservation was checked against the actual runtime diff and inert tests:
+article category state, editor options/raw-value diagnostics and save payloads,
+API/query/filter identities, category destinations, callbacks and original article
+objects, retrieval/related-story logic, sorting, selection, pagination, 50-item
+Admin limit, count scopes and bulk safeguards remain unchanged. Analytics/raw
+category groupings, commercial targeting, social caption builders, newsletter
+semantics, backend/importers and persistence are untouched. Section/pillar branding
+and allocation remain distinct: Business & Finance and AI Pulse were not renamed.
+No category was migrated and no stored article was edited.
+
+RelatedArticles renders no category badge, so none was added. Dormant legacy
+ArticleCard/HeroArticle/ArticlePageV3/MobileSearch/SidebarMoreStories/AuthorBox paths
+were left unchanged after checking active consumers. Historical/unknown strings
+remain recognisable instead of being collapsed into a new stored taxonomy. Town
+cards retain their separate Local scope badge; it can coexist with category Local.
+
+Verification: the recorded 17-suite focused selection passed 340/340 tests.
+After adding one explicit read-only Manual Review/Archive alias assertion, its
+Admin category suite passed 46/46. These results overlap and must not be added.
+Coverage includes all 16 recognised identities/aliases; legacy, missing and unknown
+values; inert unrelated edits preserving raw categories; canonical queries/links;
+original-object callback identity; existing pagination/selection, image, homepage,
+sharing and Social Publishing safeguards. Original category-filter pagination RED
+file remains byte-identical, SHA-256
+`97421f0c62b9a824e3e2d72f07697c1dd7dbcd81c31f64fb10d0adfe14ae903c`.
+The frontend production build compiled successfully to the isolated review build.
+Only intentional display-text expectations/new fixture assertions were adjusted;
+initial test-expectation failures and final logs are preserved in the evidence.
+No unrelated metadata fixture investigation or extra infrastructure was added.
+
+Actual Mac Safari baseline/candidate screenshots used identical inert Admin
+fixtures and existing captured public article/image data. Configured 1440/390
+comparisons cover Admin rows, article, category, town, search, homepage and guide
+headers, with light/dark coverage. Additional 320 search, legacy/unknown and
+review/archive evidence confirms readable preferred and historical labels.
+At configured 320 the measured inner/root widths were both 319, and at 390 both
+were 390; no new horizontal overflow was observed. These are responsive Mac Safari
+checks, not physical-iPhone acceptance. Some inherited fixture images are absent
+or blocked by the preview CSP in both builds; the captured guide is a summary
+record without its body, so guide visual acceptance is limited to the header.
+No claim of fresh live-content or physical-device acceptance is made.
+
+The reused loopback preview denied non-GET operations and did not forward to
+production. Admin audit showed GET-only reads and zero blocked mutations. Public
+preview intercepted eight automatic non-GET requests; none reached production.
+No mutation, publication, subscription, commercial or operational control was
+activated. No affiliate merchant link was followed.
+
+Peirce's independent source review: PASS, no blocker; display-only boundaries,
+raw identities/queries/callbacks, analytics and branding preserved. Gauss's
+independent screenshot review: qualified visual PASS, no new clipping/overlap;
+preferred and legacy labels remain readable. Its qualifications match the guide,
+fixture-image and responsive-only limitations above. Primary review reconciled
+these with the actual diff and saved Safari captures.
+
+Evidence and final hashes are preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/category-display-labels-20261203`.
+Original repository HEAD/status, unfinished work and protected Git index/config
+hashes remain unchanged. Suspended scheduler worktrees were not accessed. Staging
+remains empty. Await owner visual approval; no commit, push or deployment.
+
+Preserve all completed Admin, header/search/sharing, SEO/canonical/social metadata,
+Hero/Top Stories/Latest, image-alignment, advertising and newsletter safeguards.
+Maintain seven-day Top Stories freshness, strict newest-first Latest and 40/40/20.
+Production scheduler remains operationally ACTIVE as last verified, not freshly
+requeried during this offline task. QA-OPS-001 remains HIGH OPEN. Preserve the
+unresolved 22 November batch-3 qualification. Stop after the candidate report.

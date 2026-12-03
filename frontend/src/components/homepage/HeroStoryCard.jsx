@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { getCategoryDisplayLabel } from "../../config/publicHubs";
 
 const formatPublishedTime = (value) => {
   if (!value) return "";
@@ -92,7 +93,7 @@ export default function HeroStoryCard({
         <div className={showImage ? "mt-5 lg:order-first lg:mt-0 lg:mb-5" : "lg:order-first"}>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.12em]">
             <span className="text-emerald-700 dark:text-emerald-400">
-              {category}
+              {getCategoryDisplayLabel(category)}
             </span>
             {town && (
               <>

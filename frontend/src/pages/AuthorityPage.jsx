@@ -7,6 +7,7 @@ import HomepageLayout from "../components/homepage/HomepageLayout";
 import NewsHeader, { getHeaderCategoryPath } from "../components/NewsHeader";
 import NewsFooter from "../components/NewsFooter";
 import { categories } from "../mockData";
+import { getCategoryDisplayLabel } from "../config/publicHubs";
 
 function safeText(v) {
   if (v == null) return "";
@@ -418,7 +419,7 @@ export default function AuthorityPage() {
   const displayCategory = (() => {
     const value = String(category || "").trim();
     if (!value || /^(none|null|undefined|n\/a|unknown)$/i.test(value)) return "";
-    return value;
+    return getCategoryDisplayLabel(value);
   })();
   const sections = Array.isArray(page?.sections) ? page.sections : [];
 

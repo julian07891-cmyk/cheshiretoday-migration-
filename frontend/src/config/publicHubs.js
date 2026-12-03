@@ -55,5 +55,13 @@ export const LOCATION_HUBS = [
 export const findCategoryHub = (slug) =>
   CATEGORY_HUBS.find((hub) => hub.slug === String(slug || "").toLowerCase());
 
+// Presentation only: never use this label as a stored category or query value.
+export const getCategoryDisplayLabel = (category, fallback = "") => {
+  const hub = CATEGORY_HUBS.find(({ canonicalCategory, aliases }) =>
+    category === canonicalCategory || aliases.includes(category)
+  );
+  return hub?.label || (typeof category === "string" ? category || fallback : fallback);
+};
+
 export const findLocationHub = (slug) =>
   LOCATION_HUBS.find((hub) => hub.slug === String(slug || "").toLowerCase());

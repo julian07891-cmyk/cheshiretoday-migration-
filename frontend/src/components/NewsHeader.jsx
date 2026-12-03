@@ -8,7 +8,7 @@ import DarkModeToggle from './DarkModeToggle';
 import { articleService } from '../services/api';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { trackEvent } from '../utils/trackEvent';
-import { CATEGORY_HUBS, LOCATION_HUBS } from "../config/publicHubs";
+import { CATEGORY_HUBS, LOCATION_HUBS, getCategoryDisplayLabel } from "../config/publicHubs";
 
 const FACEBOOK_PAGE_URL = 'https://www.facebook.com/865430919994962';
 
@@ -300,7 +300,7 @@ const NewsHeader = ({ onMenuClick, categories, activeCategory, onCategoryChange,
                             {article.title}
                           </h4>
                           <span className="text-xs text-[#1E3A8A] dark:text-blue-400">
-                            {article.category}
+                            {getCategoryDisplayLabel(article.category)}
                           </span>
                         </div>
                       </a>
@@ -448,7 +448,7 @@ const NewsHeader = ({ onMenuClick, categories, activeCategory, onCategoryChange,
                             {article.title}
                           </h4>
                           <span className="text-xs text-[#1E3A8A] dark:text-blue-400">
-                            {article.category}
+                            {getCategoryDisplayLabel(article.category)}
                           </span>
                         </div>
                       </a>

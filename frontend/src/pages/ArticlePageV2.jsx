@@ -12,6 +12,7 @@ import { Toaster } from "../components/ui/toaster";
 import { Loader2 } from "lucide-react";
 import { getApiUrl } from "../utils/api";
 import { buildArticleUrl } from "../utils/articleUrl";
+import { getCategoryDisplayLabel } from "../config/publicHubs";
 import SubscribeSection from "../components/SubscribeSection";
 import { SubscribeInlineBanner } from "../components/JobsWidget";
 import CompactArticleCard from "../components/CompactArticleCard";
@@ -1248,7 +1249,7 @@ export default function ArticlePageV2({ categories }) {
               <header className="border-b border-slate-300 pb-6 dark:border-gray-700">
                 <div className="mb-3 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
                   <span className="text-emerald-700 dark:text-emerald-400">
-                    {String(article?.category || "Article")}
+                    {getCategoryDisplayLabel(article?.category, "Article")}
                   </span>
                   {article?.location ? (
                     <>

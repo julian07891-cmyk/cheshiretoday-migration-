@@ -25,7 +25,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Calendar } from './ui/calendar';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { getArticleImageDimensions } from '../utils/articleImageDimensions';
-import { CATEGORY_HUBS } from '../config/publicHubs';
+import { CATEGORY_HUBS, getCategoryDisplayLabel } from '../config/publicHubs';
 import { runBulkArchive } from '../services/adminBulkArchive';
 import {
   archiveSelectedArticles,
@@ -3409,7 +3409,7 @@ const handleDeleteArticle = async (articleId) => {
                             className="max-w-full whitespace-normal break-words text-xs"
                             data-testid={`article-row-category-${article.id}`}
                           >
-                            {article.category}
+                            {getCategoryDisplayLabel(article.category)}
                           </Badge>
                           <span className="text-xs text-muted-foreground dark:text-gray-400">
                             {formatDate(article.publishedDate)}
@@ -4483,7 +4483,7 @@ const handleDeleteArticle = async (articleId) => {
                               data-testid={`manual-review-category-${article.id}`}
                               className="min-w-0 max-w-full break-words whitespace-normal"
                             >
-                              {article.category || 'Uncategorised'}
+                              {getCategoryDisplayLabel(article.category, 'Uncategorised')}
                             </span>
                             <span className="shrink-0">•</span>
                             <span
@@ -4790,7 +4790,7 @@ const handleDeleteArticle = async (articleId) => {
                             {article.archive_reason === 'needs_manual_review' && (
                               <Badge variant="destructive" className="text-xs">Needs manual review</Badge>
                             )}
-                            <Badge variant="secondary" className="text-xs">{article.category}</Badge>
+                            <Badge variant="secondary" className="text-xs">{getCategoryDisplayLabel(article.category)}</Badge>
                             <span className="text-xs text-gray-400">{article.publishedDate?.substring(0, 10)}</span>
                             {article.archive_reason && article.archive_reason !== 'needs_manual_review' && (
                               <span className="text-xs text-gray-400">• {article.archive_reason}</span>

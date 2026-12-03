@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Clock, BookOpen } from "lucide-react";
 import { buildArticleUrl } from "../../utils/articleUrl";
 import ArticleCardImage from "../ArticleCardImage";
+import { getCategoryDisplayLabel } from "../../config/publicHubs";
 
 const safeText = (value) => (typeof value === "string" ? value : "");
 
@@ -43,10 +44,10 @@ export default function TopStoriesGrid({ stories = [] }) {
       {stories.slice(0, 4).map((story, index) => {
         const href = story.url || buildArticleUrl(story);
         const title = safeText(story.title) || "Untitled";
-        const category =
+        const category = getCategoryDisplayLabel(
           safeText(story.displayCategory).trim() ||
           safeText(story.category).trim() ||
-          "Top story";
+          "Top story");
         const location = safeText(story.location).trim();
         const published = formatDate(story.publishedDate);
         const readTime = calculateReadTime(story.content || story.summary || "");

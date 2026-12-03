@@ -106,6 +106,26 @@ test("supported location renders articles and self-canonical metadata", async ()
   );
 });
 
+test('category cards display an alias label without changing the canonical query or article destination', async () => {
+  const article = Object.freeze({ ...publicArticle, category: 'Property & Tax' });
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ articles: [article], total: 1 }) });
+  await renderRoute('/category/finance', '/category/finance', <CategoryPage categorySlug="finance" />);
+  expect(global.fetch.mock.calls[0][0]).toContain('category=Finance&limit=30');
+  expect(container.querySelector('article').textContent).toContain('Finance');
+  expect(container.querySelector('article').textContent).not.toContain('Property & Tax');
+  expect(article.category).toBe('Property & Tax');
+  expect(container.querySelector('link[rel="canonical"]').href).toBe('https://cheshiretoday.co.uk/category/finance');
+});
+
+test('town cards change only the category text, not their source data or town query', async () => {
+  const article = Object.freeze({ ...publicArticle, category: 'Technology' });
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ articles: [article], total: 1 }) });
+  await renderRoute('/chester', '/:location', <LocationPage />);
+  expect(container.querySelector('[data-testid="location-article-' + article.id + '"]').textContent).toContain('AI & Tech');
+  expect(article.category).toBe('Technology');
+  expect(global.fetch.mock.calls[0][0]).toContain('/api/articles/location/chester?limit=30');
+});
+
 test("empty supported category renders an explicit empty state", async () => {
   global.fetch = jest.fn().mockResolvedValue({
     ok: true,

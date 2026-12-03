@@ -5,7 +5,7 @@ import { ArrowLeft, BookOpen, Loader2 } from "lucide-react";
 import { getApiUrl } from "../utils/api";
 import { buildArticleUrl } from "../utils/articleUrl";
 import { filterEditorialPool } from "../utils/editorialPolicy";
-import { CATEGORY_HUBS, findCategoryHub } from "../config/publicHubs";
+import { CATEGORY_HUBS, findCategoryHub, getCategoryDisplayLabel } from "../config/publicHubs";
 import NewsHeader from "./NewsHeader";
 import NewsFooter from "./NewsFooter";
 import { Button } from "./ui/button";
@@ -152,7 +152,7 @@ const CategoryPage = ({ categorySlug }) => {
                   )}
                   <div className="p-4">
                     <Badge className="mb-2 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
-                      {article.category}
+                      {getCategoryDisplayLabel(article.category)}
                     </Badge>
                     <h2 className="text-lg md:text-xl font-semibold text-gray-900 dark:text-white line-clamp-2 mb-2">
                       {article.title}

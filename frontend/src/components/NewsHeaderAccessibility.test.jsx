@@ -227,7 +227,7 @@ test('results are limited native links with correct desktop and mobile destinati
 
 test('ordinary activation supports SPA callbacks while modified clicks preserve browser semantics', async () => {
   const onArticleClick = jest.fn();
-  const article = makeArticle(1);
+  const article = makeArticle(1, { category: 'Tech' });
   articleService.searchArticles.mockResolvedValue([article]);
   await renderHeader({ onArticleClick });
   const input = container.querySelector('input[aria-label="Search news"]');
@@ -237,6 +237,8 @@ test('ordinary activation supports SPA callbacks while modified clicks preserve 
   await runDebounce();
   const link = container.querySelector('a[href^="/article/"]');
   expect(link.getAttribute('href')).toBe(buildArticleUrl(article));
+  expect(link.textContent).toContain('AI & Tech');
+  expect(article.category).toBe('Tech');
 
   link.addEventListener('click', (event) => event.preventDefault(), { once: true });
   await act(async () => {

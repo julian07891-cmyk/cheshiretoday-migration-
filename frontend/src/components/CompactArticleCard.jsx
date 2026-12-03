@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ArticleCardImage from './ArticleCardImage';
+import { getCategoryDisplayLabel } from '../config/publicHubs';
 
 const CompactArticleCard = ({
   article,
@@ -64,7 +65,7 @@ const formatDate = (dateString) => {
   if (variant === "editorial") {
     const Wrapper = mobileCompact ? Link : 'article';
     const category =
-      String(article?.displayCategory || article?.category || "").trim();
+      getCategoryDisplayLabel(String(article?.displayCategory || article?.category || "").trim());
     const location =
       String(article?.town || article?.location || "").trim();
 

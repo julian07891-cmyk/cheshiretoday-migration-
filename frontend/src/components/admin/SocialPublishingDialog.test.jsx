@@ -160,7 +160,8 @@ describe('SocialPublishingDialog', () => {
     renderDialog();
     expect(container.textContent).toContain('Social Publishing');
     expect(container.textContent).toContain(ARTICLE.title);
-    expect(container.textContent).toContain('Local News');
+    expect(container.textContent).toContain('Local');
+    expect(ARTICLE.category).toBe('Local News');
     expect(container.querySelector('[aria-label="Canonical article URL"]').value).toBe(
       CANONICAL_URL
     );

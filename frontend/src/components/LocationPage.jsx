@@ -11,7 +11,7 @@ import { Badge } from './ui/badge';
 import { Toaster } from './ui/toaster';
 import { categories } from '../mockData';
 import { filterEditorialPool } from "../utils/editorialPolicy";
-import { LOCATION_HUBS, findLocationHub } from "../config/publicHubs";
+import { LOCATION_HUBS, findLocationHub, getCategoryDisplayLabel } from "../config/publicHubs";
 
 // Runtime URL detection - must work at runtime, not build time
 const LocationPage = () => {
@@ -209,7 +209,7 @@ const LocationPage = () => {
                   <div className="p-4">
                     <div className="flex items-center gap-2 mb-2">
                       <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200 text-sm">
-                        {article.category}
+                        {getCategoryDisplayLabel(article.category)}
                       </Badge>
                       {article.is_local_source && (
                         <Badge variant="outline" className="text-blue-600 border-blue-600 text-sm">

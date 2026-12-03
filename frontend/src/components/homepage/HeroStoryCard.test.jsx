@@ -42,7 +42,7 @@ test("retains one link, one headline and unchanged editorial metadata", () => {
   expect(container.querySelector("a").getAttribute("href")).toBe(props.url);
   expect(container.querySelectorAll("h1")).toHaveLength(1);
   expect(container.querySelector("h1").textContent).toBe(props.headline);
-  for (const text of ["Local News", "Wilmslow", "28 September 2026", "3 min read"]) {
+  for (const text of ["Local", "Wilmslow", "28 September 2026", "3 min read"]) {
     expect(container.textContent).toContain(text);
   }
 });

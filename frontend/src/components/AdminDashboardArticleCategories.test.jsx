@@ -144,6 +144,21 @@ describe('Admin article category selection and exact-value preservation', () => 
     expect(trigger().textContent).toBe('Finance');
   });
 
+  test.each([['Local News', 'Local'], ['UK News', 'UK'], ['Tech', 'AI & Tech'],
+    ['Property & Tax', 'Finance'], ['Sports', 'Sports'], ['Unexpected category', 'Unexpected category']])(
+    'published label %s displays %s while editor and save preserve raw identity', async (stored, label) => {
+      publicArticle.category = stored;
+      await render(); await click(container.querySelector('[data-testid="tab-articles"]'));
+      expect(container.querySelector('[data-testid="article-row-category-public-fixture"]').textContent).toBe(label);
+      await click(container.querySelector('[data-testid="edit-article-public-fixture"]'));
+      expect(valueText().textContent).toContain(JSON.stringify(stored));
+      await act(async () => setInput(editor().querySelector('[data-testid="article-title-input"]'), 'Unrelated title correction'));
+      await submit();
+      expect(JSON.parse(saves()[0][1].body).category).toBe(stored);
+      expect(publicArticle.category).toBe(stored);
+    }
+  );
+
   test.each([
     ['Local', 'Local News'], ['UK', 'UK News'], ['Business', 'Business'],
     ['Finance', 'Finance'], ['AI & Tech', 'Tech'],
@@ -244,6 +259,19 @@ describe('Admin article category selection and exact-value preservation', () => 
       expect(JSON.parse(saves()[0][1].body).category).toBe(category);
     }
   );
+
+  test('review and archive labels format aliases without changing their raw records', async () => {
+    reviewArticle.category = 'Tech';
+    archivedArticle.category = 'Property & Tax';
+    await render();
+    await click(container.querySelector('[data-testid="tab-archive"]'));
+    expect(container.querySelector('[data-testid="manual-review-category-review-fixture"]').textContent).toBe('AI & Tech');
+    expect(container.textContent).toContain('Finance');
+    expect(container.textContent).not.toContain('Property & Tax');
+    expect(reviewArticle.category).toBe('Tech');
+    expect(archivedArticle.category).toBe('Property & Tax');
+    expect(mutations()).toHaveLength(0);
+  });
 
   test.each([['AI & Tech', 'Finance', 'AI & Tech'], ['', 'Finance', 'Finance'], ['', '', 'Local News']])(
     'OpenAI draft prefilling retains the existing priority %p / %p → %p', async (draft, stored, expected) => {

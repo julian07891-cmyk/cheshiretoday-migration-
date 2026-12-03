@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Copy, Download, ExternalLink, Image as ImageIcon, Loader2, RefreshCw } from 'lucide-react';
 
 import { buildArticleUrl } from '../../utils/articleUrl';
+import { getCategoryDisplayLabel } from '../../config/publicHubs';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import {
@@ -518,7 +519,7 @@ const SocialPublishingDialog = ({ open, article, apiUrl, token, onOpenChange }) 
                 <img src={article.image} alt="" className="h-20 w-20 flex-shrink-0 rounded-md object-cover" />
                 <div className="min-w-0 space-y-2">
                   <h3 className="font-semibold text-gray-950 dark:text-white">{article.title}</h3>
-                  <Badge variant="secondary">{article.category}</Badge>
+                  <Badge variant="secondary">{getCategoryDisplayLabel(article.category)}</Badge>
                   <input
                     aria-label="Canonical article URL"
                     readOnly
