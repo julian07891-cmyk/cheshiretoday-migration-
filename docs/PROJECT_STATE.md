@@ -6535,3 +6535,351 @@ accepted release readback; this task did not alter or re-query its configuration
 QA-OPS-001 remains HIGH OPEN. Preserve the unresolved 22 November batch-3
 qualification. Next step is owner inspection/approval of this exact local candidate,
 not automatic commit or release.
+
+### 2 December 2026 — article-sharing release Live, bounded Safari acceptance
+
+Owner visually approved the exact four-file candidate and separately authorised
+its bounded local commit and production release. Commit
+`5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2` has the exact parent
+`edb73b25c82b7b7763358cfc4773918ef0fdd90a` and subject
+`Improve article sharing with native and social sharing options`.
+Exactly ArticleShareMenu.jsx, ArticlePageV2.jsx, ArticlePageV2Sharing.test.jsx and
+PROJECT_STATE.md were committed. All four approved SHA-256 values matched the
+accepted evidence manifest; the release worktree and staging were clean before
+push. The prior candidate/release documentation remains historical evidence,
+including its then-pending approval wording; no previous byte was changed.
+Pre-release PROJECT_STATE.md: 434,847 bytes, SHA-256
+`85977821d3db68cd26f73f925721758379a0ce7d4bcc17ae649cc70e7de723b6`.
+
+Release gates refreshed through actual authenticated Mac Safari:
+
+* GitHub `full-scrape-prod` matched the expected parent. Render showed that parent
+  Live at `dep-dc88mcuk1f9s73a0il6g`, Auto-Deploy `On Commit`, one configured
+  instance and no conflicting build/queued deployment.
+* Admin authentication verification returned HTTP 200 and existing dashboard
+  data loaded. The final authenticated `/api/admin/active-operations` snapshot
+  at `2026-12-02T22:11:51.646985+00:00` returned HTTP 200, known/ok and zero for
+  all eight covered operation counters, including generation/import/maintenance
+  and Daily Brief/Weekly Roundup/manual newsletter. Scheduler readback was
+  running true with eight jobs; next scheduled generation was 3 December 06:00 UTC.
+* Diagnostics are process-local, `all_instances_covered: false`, not a lock or
+  distributed clearance guarantee. The one-instance Render check and absence of
+  conflicting deployments are recorded alongside that limitation. No zero count
+  is represented as proof that future work cannot begin after observation.
+
+One normal fast-forward push was performed:
+
+```text
+git push origin 5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2:refs/heads/full-scrape-prod
+edb73b2..5afa16f  -> full-scrape-prod
+```
+
+GitHub readback matched the exact approved SHA. Render automatically created
+`dep-dc89fg2jnfac73f013vg`, source SHA
+`5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2`, trigger `Auto-Deploy`, displayed
+start 2 December 2026 22:12:16 GMT. Deployment completed `Deploy succeeded | Live`
+in 2m 20s; service-live log timestamp was 22:14:37 GMT. Final Deploys readback
+shows the exact approved commit Live and no competing build/queued deployment.
+No force push, manual deployment, duplicate deployment or source change occurred.
+
+Actual Live Safari acceptance used the published Delamere Manor article:
+`https://cheshiretoday.co.uk/article/6b070b75f10cd6fc7f2d488b/delamere-manor-lunch-raises-2-500-for-cheshire-specialist-education-charity`.
+
+* Existing Share position and appearance are preserved. Its compact menu fits
+  at 320, 375, 390 and 1440px in both light/dark appearance; closed/open captures
+  were saved at all eight combinations. No new visible clipping, overflow or
+  article-layout shift was established. The 1440px DOM width control read
+  innerWidth/root scrollWidth 1439/1439, without horizontal overflow.
+* Before interception, real Safari exposed `navigator.share` as a function and
+  `canShare` returned true for the exact canonical title/URL; Share via device
+  appeared alongside all four explicit fallback choices. Canonical and og:url
+  matched, with exactly one of each. Article title was the correct Delamere title.
+* Native Down/End/Return navigation, Escape dismissal and focus restoration to
+  Share passed. Intercepted native cancellation dismissed silently without a
+  false success or failure notification. It used the exact canonical URL/title.
+* Intercepted Facebook destination was HTTPS `www.facebook.com/sharer/sharer.php`
+  with canonical `u`; WhatsApp was HTTPS `wa.me/` with the exact encoded title,
+  newline and canonical URL; email was `mailto:` with the exact subject/body.
+  All identity comparisons passed. No external sharing window was opened.
+* Intercepted clipboard resolution displayed Link Copied; subsequent rejection
+  displayed Unable to copy link, never false success. Audit recorded two write
+  requests and only one completion. The actual OS clipboard was not written.
+* Interceptions existed only in this inspection tab and were removed by reload.
+  No social post, message or email was sent. Native OS share-sheet behaviour,
+  target-app handoff and actual OS clipboard permission outcomes were not tested.
+* Header Finance/AI & Tech/Newsletter links and branding remained intact. A live
+  Delamere header search returned the canonical article link and Escape dismissed
+  its results. Existing article metadata implementation was untouched. Homepage
+  feature/paired cards, natural image presentation and existing house-guide/
+  advertising positions remained visually intact; no advert/affiliate was clicked.
+* Authenticated Admin reloaded after deployment. Actual Editorial screenshot
+  retains six grouped areas, Add Article/Manual Review/Archive access and existing
+  Edit / Social / More controls and Social Publishing preparation signpost.
+  No article save, publishing, archive, maintenance or newsletter control ran.
+  No end-to-end social publication is claimed; that workflow's code is unchanged.
+
+iPhone Mirroring was attempted and remained authentication-locked. Physical-iPhone
+acceptance remains outstanding; responsive Mac Safari is not physical-device
+acceptance. Accepted local tests/reviews cover capability-unavailable branches;
+the real live Safari capability in this session was available. No broader route
+matrix, real social handoff, new performance benchmark or exhaustive regression
+run is claimed. The accepted local 90 tests and successful production build were
+not repeated. Preserve Peirce/Gauss candidate reviews and the 28 prior captures.
+Retain measured main-JavaScript gzip increase of 18,161 bytes (177,675 to 195,836)
+for future performance monitoring; no additional optimisation was performed.
+
+Post-release authenticated activity snapshot at
+`2026-12-02T22:20:47.776443+00:00` returned HTTP 200, known/ok and all eight counters
+zero, with the same process-local limitation. Scheduler readback at
+`2026-12-02T22:20:47.744Z` confirmed running true, eight jobs; deployment logs also
+record scheduler startup. Production scheduling remains operationally ACTIVE.
+No scheduler setting or operational state was changed by this task beyond the
+normal separately authorised deployment restart.
+
+Actual screenshots, aggregate gates, identity/destination audits, Render state
+and release manifest are preserved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/article-sharing-20261202/release-20261202`.
+Release PASS within the stated Safari/device/observability limitations. Only this
+append remains uncommitted; staging is empty. No documentation-only commit or
+deployment. Original unfinished work/protected metadata remain preserved; no
+suspended scheduler worktree access. No category-filter implementation began.
+Preserve the accepted header, all metadata, image-alignment/portrait safeguards,
+Hero, seven-day Top Stories, strict newest-first Latest, existing advertising
+positions and prices, newsletter and Admin functionality, and 40/40/20.
+QA-OPS-001 remains HIGH OPEN. Preserve the unresolved 22 November batch-3
+qualification and unproven historical RSS/OOM causation.
+
+Independent read-only release screenshot reviewer Gauss inspected six actual Live
+captures covering desktop light/dark, 320/375/390px, closed/open sharing states and
+homepage cards. Qualified PASS: menus contained/readable, coherent themes, preserved
+Share/article/header position and orderly existing cards. Review was screenshot-only;
+no browser, production requests, edits, tests or builds, and no independent claim
+about actions, native OS behaviour, hit areas or physical-iPhone acceptance.
+
+### 3 December 2026 — Admin category-filter alignment HOLD: existing pagination prerequisite
+
+Owner accepted the article-sharing release and authorised bounded Admin article
+filter alignment, with an explicit HOLD if correct filtering requires pagination
+changes outside that scope. Release worktree remains detached at
+`5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2`, parent
+`edb73b25c82b7b7763358cfc4773918ef0fdd90a`; GitHub `full-scrape-prod` freshly
+matched the exact HEAD. Last accepted Render Live is `dep-dc89fg2jnfac73f013vg`.
+No new production/browser acceptance or operational re-query is claimed here.
+Only the existing release documentation append was dirty; staging was empty.
+The complete 442,889-byte pre-task documentation, SHA-256
+`4e8ddf0380798e6c317c070128d121ed8163ad9385a9305eba4fe90e1eb652ba`,
+is preserved byte-for-byte as this append's prefix and in the private review copy.
+
+Reused the completed taxonomy and article-selector review, without restarting the
+Admin audit or public-taxonomy investigation. Actual existing `config/publicHubs.js`
+from `608ed7b` already provides exactly the requested Local/UK/Business/Finance/
+AI & Tech canonical values and aliases. No mapping duplication, stored-value
+normalisation or database migration is necessary. The accepted article editor
+already separates article/affiliate categories and preserves historical values.
+
+Current published-article filters are All, exact Local News, exact UK News and
+exact Sports. They filter the loaded `articles` array and count that array, not
+the complete database. Search is the existing authenticated server search and
+pagination is skip/limit 50. Backend `/api/admin/articles` owns publication/archive
+eligibility and publication ordering; it has no category-filter parameter.
+The proposed bounded UI could reuse the hub aliases and label counts as loaded
+results, with Legacy / Other covering unrecognised, missing and historical values.
+No category-filter implementation was made because the prerequisite below failed.
+
+Confirmed baseline blocker, not a new filter regression:
+
+* `fetchAdminArticlesPage` appends a successful loaded page and sets `articlesPage`
+  to that page. `loadMoreArticles` passes the existing search and next page.
+* The article-search effect also depends on articles length/page. Its no-refetch
+  guard requires `articlesPage === 0`, even when the trimmed search is unchanged.
+  After a page is appended it therefore schedules a page-zero replacement in
+  300ms, discarding loaded candidates and their category counts.
+* The same guard is present in actual Git object `35dbcc95`; this is inherited
+  behaviour, not introduced by Admin Stages 1–3, the selector correction or sharing.
+  The prior accepted AI-review pagination test asserts immediate accumulated-page
+  and review-state preservation but does not advance this timer after appending.
+  No accepted test was altered or weakened, and its earlier PASS is not reclassified
+  as coverage of this newly demonstrated timer sequence.
+
+One focused inert regression was added and run once:
+
+```text
+frontend/src/components/AdminDashboardCategoryFilterPagination.red.test.jsx
+SHA-256 97421f0c62b9a824e3e2d72f07697c1dd7dbcd81c31f64fb10d0adfe14ae903c
+
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/AdminDashboardCategoryFilterPagination.red.test.jsx
+1 failed / 1 test; 1 suite; no setup errors; 1.582s; exit 1.
+```
+
+The actual unchanged Admin component rendered an inert 101-article population:
+first page 50 Local News, next page 50 Finance, final page one Finance. Existing
+Load More initially produced 100 rows including 50 Finance. Advancing only the
+existing 300ms timer reduced this to 50 rows and zero Finance. Read skip sequence
+was 0, 0, 50, 0, each limit 50, search unchanged/empty. The failure is the assertion
+that 100 loaded rows remain. No real subscriber/customer data, API or database
+access was used; fixture mutations are rejected. This demonstrates lost loaded
+candidates, not completed alias/search/status/selection acceptance.
+
+Independent read-only functional reviewer Peirce confirmed the actual control
+flow and regression are valid, with no substituted component logic or changed
+search/category state. Reviewer returned HOLD: stable loaded-count/multi-page
+acceptance needs separate authority or an explicitly accepted limitation; do not
+silently repair pagination. No reviewer edits, test runs or browser/production
+operations occurred. No visual reviewer was assigned because no candidate UI was
+implemented; Safari before/after and the production build were not started after
+the explicit scope gate failed. Do not claim visual acceptance or a GREEN candidate.
+
+Runtime `AdminDashboard.jsx` remains byte-identical at SHA-256
+`98af7a05f4149fddfe510019a3d478f0c84f44ae7df9b81008b18ec91f210b23`;
+`publicHubs.js` remains
+`c8e995ed7f1ddbe58ed03ad60391d1cf7a076642b80f2d811532e37d5f97169e`.
+All existing implementation/tests remain unchanged. New work is only this
+append and the focused RED regression; staging remains empty. Original unfinished
+work and protected metadata are preserved; suspended scheduler worktrees were
+not accessed. No backend/pagination fix, broader redesign, public label change,
+additional API request policy, dependency, build, commit, push or deployment.
+
+Evidence and the before-image documentation/source are preserved at
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-category-filters-20261203`.
+Task verdict HOLD. Smallest next action: separately authorise the narrow existing
+search-debounce/pagination correction against this RED evidence, then resume the
+already bounded alias-filter alignment. Do not implement that correction under
+this checkpoint. Preserve 40/40/20, Admin editor/affiliate categories and safeguards,
+public header/sharing/metadata, Hero, seven-day Top Stories, newest-first Latest,
+image alignment, advertising, newsletter and analytics semantics.
+Scheduler remains operationally ACTIVE as last verified; this diagnostic did not
+change or refresh its state. QA-OPS-001 remains HIGH OPEN. Preserve the unresolved
+22 November batch-3 qualification and existing accepted release evidence.
+
+### 3 December 2026 — bounded Admin search/pagination correction, local PASS
+
+Owner separately authorised the narrow request-lifecycle correction against the
+preserved RED evidence, including genuine/cleared searches and stale responses.
+This supersedes only the preceding HOLD's prohibition on that correction; it does
+not authorise new category filters, commit, push or deployment. Detached release
+HEAD remains `5afa16f53c8b6aa9ae3979f98d95f251e3ec85e2`. Fresh GitHub readback
+matched it and read-only refreshed Render still showed the accepted sharing
+release Live at `dep-dc89fg2jnfac73f013vg`. No production record or configuration
+was changed. The complete 449,112-byte pre-task documentation, SHA-256
+`c0f4df6f52004b2d078c81c91909666a80709751e89a0fe28bcb1683ddfa8e44`,
+including the earlier release/HOLD appends, is preserved as this append's exact
+prefix and in the saved before-image. Staging was and remains empty.
+
+Runtime changes are confined to `frontend/src/components/AdminDashboard.jsx`:
+
+* The existing debounced search effect now recognises a completed unchanged query
+  regardless of loaded row count/page. Appending a page no longer schedules a
+  page-zero replacement. Existing effect dependencies and 300ms debounce remain.
+* A small request sequence follows the existing Analytics request-identity pattern.
+  Superseded article responses are ignored before status/JSON handling and again
+  after JSON decoding; genuine input changes invalidate older requests immediately,
+  including during the debounce interval. Whitespace-equivalent trimmed queries
+  retain loaded pages without another read.
+* Existing Load More cannot append a new query's later page into an old query's
+  rows while page zero is pending. Its existing button is disabled for that
+  unsettled-query interval. No new loading component, state machine or layout.
+* The article leg of existing `fetchAllData` participates in the same sequence,
+  uses the current trimmed search through the existing `search` parameter and
+  commits that query identity with page zero/results/hasMore. Statistics,
+  subscribers, jobs and their existing request policy are unchanged.
+* The latest input query is kept in a synchronously updated scalar ref. Existing
+  asynchronous actions that finish after the owner changes search therefore use
+  the latest query when invoking their captured refresh callback, rather than a
+  superseded render closure. No existing action handler or endpoint was rewritten.
+
+Independent read-only reviewer Peirce identified the two related shared-writer
+cases during implementation: Refresh could lose query identity despite equal
+row count/page, and an older completed action could refresh its captured query.
+Both were addressed within this same article-read lifecycle and given focused
+regressions. Final review returned PASS, no remaining blocking finding. Reviewer
+did not edit, run tests/builds, control Safari or access production. Earlier 57/
+59-pass candidates and their builds were intermediate, not final acceptance.
+
+The original RED file remains byte-identical:
+`frontend/src/components/AdminDashboardCategoryFilterPagination.red.test.jsx`,
+SHA-256 `97421f0c62b9a824e3e2d72f07697c1dd7dbcd81c31f64fb10d0adfe14ae903c`.
+It is now GREEN without weakening an assertion: 100 loaded rows, including 50
+Finance records, remain 100/50 after the debounce. Its read skip sequence is now
+0, 50 rather than 0, 0, 50, 0; the initial shared loader records its completed
+query identity, eliminating the redundant initial article read too.
+
+New `frontend/src/components/AdminDashboardSearchPagination.test.jsx` adds 11
+inert actual-component controls: accumulated ordered pages/unique IDs/no reset,
+genuine search/page-zero reset, search-specific pagination, clearing, equivalent
+trimmed input, slow earlier search, JSON-decoding race, clear-during-pending read,
+old Load More response against a newer query, unsettled-query append prevention,
+unchanged old category filters, both Refresh cases and delayed existing-action
+refresh. The last test exercises the real More/Force handler with only a deferred
+mock response; no real publication/visibility operation is performed. All other
+unexpected mutations are rejected by the fixture. Existing accepted tests were
+not edited, including editor/legacy category and saved-review controls.
+
+Final directly affected verification:
+
+```text
+env CI=true npm --prefix frontend test -- --watchAll=false --runInBand --runTestsByPath src/components/AdminDashboardCategoryFilterPagination.red.test.jsx src/components/AdminDashboardSearchPagination.test.jsx src/components/AdminDashboardAIReviewRefresh.test.jsx src/components/AdminDashboardArticleCategories.test.jsx
+60 passed; 4 suites; no failures/skips; 9.161s; exit 0.
+
+env REACT_APP_BACKEND_URL=https://cheshiretoday.co.uk BUILD_PATH=/private/tmp/ct-admin-search-pagination-20261203/build npm --prefix frontend run build
+Compiled successfully; exit 0. Final main.c0ef2fb0.js and Admin chunk 342.2ebda977.chunk.js.
+```
+
+Existing DEP0176/Browserslist notices did not require dependency changes.
+`git diff --check` passes. Final source-map reconciliation with the accepted
+sharing build found 109 application sources in each: only AdminDashboard.jsx
+changed, no added/removed application module, and its embedded content matches
+the current source. All public/header/sharing/image/metadata and other application
+sources remain identical. Generated webpack routing/vendor placement are not
+treated as application changes. No unrelated suite or backend test was run.
+
+Actual Mac Safari used the established loopback-only static-build fixture preview,
+adapted only for deterministic paginated/search responses. It has 101 synthetic
+articles, no subscriber/customer identities, blocks mutations and external API
+forwarding, and retains the existing limit 50. No real Admin action was activated.
+Native Load More produced a stable 100-row array; subsequent exact final-build
+verification used existing DOM input events/control clicks through Safari's
+Inspector when native accessibility stopped exposing the page controls. It did
+not replace React state, inject desired results or alter application algorithms.
+Final actual browser outcomes:
+
+* Initial 50 -> retained 100, including 50 Finance, beyond the debounce.
+* Finance search -> page zero 50 -> final 51, all Finance.
+* Clear -> initial 50 Local fixture rows.
+* Slow fixture request deliberately took eight seconds; a newer fast search was
+  entered after 700ms. After the old response, fast input and its 50 correct Local
+  rows remained. The first manual race attempt did not overtake the old response
+  and is not claimed as that acceptance evidence; controlled final sequencing did.
+* Refresh retained fast query and its correct 50 rows. Audit reported fixture-only
+  true, production forwarding false, zero blocked/attempted mutations, all article
+  reads limit 50. Delayed action-closure behaviour is unit evidence, not a real
+  operational browser action. Earlier browser captures precede the final query-ref
+  addition; final-named screenshots/audit use the exact final build.
+
+Final 390px and 1440px actual Safari screenshots were saved alongside the initial
+and intermediate captures; no visual redesign was made. This is responsive Mac
+Safari, not physical-iPhone acceptance. No live-data mutation test, broad Admin
+workflow acceptance or new category-filter acceptance is claimed.
+
+Evidence, reviewer findings, final test result, build hashes, before-images and
+screenshots are preserved at
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/admin-search-pagination-20261203`.
+Final runtime SHA-256:
+`fe72e71d8cfe274d0563646a522ea9a0bf715700d633788f8f5a62c28350aca2`.
+New lifecycle test SHA-256:
+`03bec9b4fe319e361a81a6a0346a22d83bbee6ea2cc1b5d9aaa3985eb499fdd0`.
+
+Local correction PASS; the evidenced pagination blocker is removed. New category
+filters remain unimplemented and are not resumed automatically. Pending file scope
+is AdminDashboard.jsx, the unchanged preserved RED test, the new lifecycle test and
+this append-only documentation. No backend/API contract, request limit, stored
+record/category, public taxonomy label, editor/affiliate option, Manual Review/
+Archive/publication safeguard or existing action changed. Existing API ordering
+and append order remain; no broader deduplication system was introduced.
+Original unfinished work/protected metadata are preserved and suspended scheduler
+worktrees were not accessed. No commit, push or deployment. Scheduler remains
+operationally ACTIVE as last verified; no operational change or fresh scheduler
+query was needed for this offline correction. Maintain public navigation/sharing,
+Hero, seven-day Top Stories, newest-first Latest, image alignment, advertising,
+newsletter, 40/40/20 and QA-OPS-001 HIGH OPEN. Preserve the unresolved 22 November
+batch-3 qualification. Next step is owner review of this exact local correction;
+separate approval is required for commit/release or resuming category filters.

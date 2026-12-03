@@ -116,6 +116,8 @@ const AdminDashboard = ({ onBack }) => {
   const [subscribers, setSubscribers] = useState([]);
   const [articles, setArticles] = useState([]);
   const currentAdminArticleSearchRef = useRef(null);
+  const adminArticleRequestRef = useRef(0);
+  const adminArticleQueryRef = useRef('');
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
@@ -938,17 +940,21 @@ const AdminDashboard = ({ onBack }) => {
     const skip = page * 50;
     const params = new URLSearchParams({ skip: String(skip), limit: '50' });
     const trimmedSearch = String(search || '').trim();
+    if (append && currentAdminArticleSearchRef.current !== trimmedSearch) return;
+    const requestId = ++adminArticleRequestRef.current;
 
     if (trimmedSearch) {
       params.set('search', trimmedSearch);
     }
 
     const response = await fetch(`${getApiUrl()}/api/admin/articles?${params.toString()}`, { headers: authHeaders });
+    if (requestId !== adminArticleRequestRef.current) return;
     if (!response.ok) {
       throw new Error(`Failed to fetch admin articles (${response.status})`);
     }
 
     const data = await response.json();
+    if (requestId !== adminArticleRequestRef.current) return;
     const newArticles = data.articles || [];
     const total = Number(data.total || 0);
 
@@ -962,7 +968,7 @@ const AdminDashboard = ({ onBack }) => {
     if (!isAuthenticated || activeTab !== 'articles') return;
 
     const trimmedSearch = String(articleSearch || '').trim();
-    if (articles.length > 0 && articlesPage === 0 && currentAdminArticleSearchRef.current === trimmedSearch) return;
+    if (currentAdminArticleSearchRef.current === trimmedSearch) return;
 
     const timer = setTimeout(() => {
       fetchAdminArticlesPage({ page: 0, search: trimmedSearch }).catch((error) => {
@@ -981,6 +987,10 @@ const AdminDashboard = ({ onBack }) => {
     }
     
     console.log('[Admin] fetchAllData starting with token length:', authToken.length);
+    const articleRequestId = ++adminArticleRequestRef.current;
+    const articleQuery = adminArticleQueryRef.current;
+    const articleParams = new URLSearchParams({ limit: '50' });
+    if (articleQuery) articleParams.set('search', articleQuery);
     setLoading(true);
     const authHeaders = { 'Authorization': `Bearer ${authToken}` };
     const apiUrl = getApiUrl();
@@ -997,7 +1007,7 @@ const AdminDashboard = ({ onBack }) => {
           headers: authHeaders,
           signal: AbortSignal.timeout(15000)
         }),
-        fetch(`${apiUrl}/api/admin/articles?limit=50`, { 
+        fetch(`${apiUrl}/api/admin/articles?${articleParams.toString()}`, {
           headers: authHeaders,
           signal: AbortSignal.timeout(15000)
         })
@@ -1025,9 +1035,12 @@ const AdminDashboard = ({ onBack }) => {
 
       setStats(statsData);
       setSubscribers(subscribersData.subscribers || []);
-      setArticles(articlesData.articles || []);
-      setArticlesPage(0);
-      setHasMoreArticles(((articlesData.total || 0) > ((articlesData.articles || []).length)));
+      if (articleRequestId === adminArticleRequestRef.current) {
+        currentAdminArticleSearchRef.current = articleQuery;
+        setArticles(articlesData.articles || []);
+        setArticlesPage(0);
+        setHasMoreArticles(((articlesData.total || 0) > ((articlesData.articles || []).length)));
+      }
       
       // Fetch jobs
       try {
@@ -3251,7 +3264,15 @@ const handleDeleteArticle = async (articleId) => {
                       <Input
                         placeholder="Search articles..."
                         value={articleSearch}
-                        onChange={(e) => setArticleSearch(e.target.value)}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          if (adminArticleQueryRef.current !== value.trim()) {
+                            adminArticleRequestRef.current += 1;
+                            currentAdminArticleSearchRef.current = null;
+                          }
+                          adminArticleQueryRef.current = value.trim();
+                          setArticleSearch(value);
+                        }}
                         className="pl-9 bg-card dark:bg-gray-700"
                         data-testid="admin-article-search"
                       />
@@ -3545,6 +3566,7 @@ const handleDeleteArticle = async (articleId) => {
                     <Button 
                       variant="outline" 
                       onClick={loadMoreArticles}
+                      disabled={currentAdminArticleSearchRef.current !== String(articleSearch || '').trim()}
                       className="w-full"
                     >
                       <ChevronDown className="h-4 w-4 mr-2" />
