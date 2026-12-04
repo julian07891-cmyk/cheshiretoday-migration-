@@ -6,6 +6,8 @@ import logging
 import requests
 from bs4 import BeautifulSoup
 import re
+from .perplexity_service import (GEOGRAPHY_SUFFIX_PROMPT, split_geography_suffix,
+                                 validate_geography_assessment, bind_geography_assessment)
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +52,7 @@ class RSSService:
             logger.error(f"Error extracting text from HTML: {str(e)}")
             return html_content
     
-    def summarize_with_perplexity(self, title: str, content: str, max_words: int = 300) -> Dict[str, str]:
+    def summarize_with_perplexity(self, title: str, content: str, max_words: int = 300, source_url: str = "") -> Dict[str, str]:
         """Use Perplexity to rewrite and summarize article with Cheshire context"""
         try:
             # Create prompt for Perplexity
@@ -69,6 +71,7 @@ class RSSService:
             HEADLINE: [your headline here]
             CONTENT: [your rewritten content here]"""
             
+            prompt += f"\nSource URL: {source_url}\n" + GEOGRAPHY_SUFFIX_PROMPT
             # Call Perplexity API
             response = self.session.post(
                 'https://api.perplexity.ai/chat/completions',
@@ -97,6 +100,7 @@ class RSSService:
             if response.status_code == 200:
                 result = response.json()
                 ai_text = result['choices'][0]['message']['content']
+                ai_text, geography_raw = split_geography_suffix(ai_text)
                 
                 # Parse the response
                 headline_match = re.search(r'HEADLINE:\s*(.+?)(?=\n|CONTENT:|$)', ai_text, re.IGNORECASE)
@@ -113,9 +117,16 @@ class RSSService:
                 new_title = re.sub(r'\s+', ' ', new_title).strip()
                 new_content = re.sub(r'\s+', ' ', new_content).strip()
                 
+                assessed = dict(title=new_title, summary='', content=new_content, source_url=source_url)
                 return {
                     'title': new_title,
-                    'content': new_content
+                    'content': new_content,
+                    'geography_assessment': validate_geography_assessment(
+                        geography_raw, assessed, model='llama-3.1-sonar-small-128k-online',
+                        input_truncated=len(content) > 2000,
+                        output_truncated=result['choices'][0].get('finish_reason') == 'length',
+                        output_completion_known=result['choices'][0].get('finish_reason') in {'stop', 'length'}),
+                    'geography_basis': assessed,
                 }
             else:
                 logger.error(f"Perplexity API error: {response.status_code} - {response.text}")
@@ -153,13 +164,14 @@ class RSSService:
             else:
                 published_date = datetime.now(timezone.utc)
             
+            ai_result = {}
             # Use AI to rewrite if enabled
             if use_ai and content:
-                ai_result = self.summarize_with_perplexity(title, content)
+                ai_result = self.summarize_with_perplexity(title, content, source_url=link)
                 title = ai_result['title']
                 content = ai_result['content']
             
-            return {
+            article = {
                 'title': title,
                 'content': content,
                 'category': category,
@@ -169,6 +181,10 @@ class RSSService:
                 'imported': True,
                 'ai_processed': use_ai
             }
+            if ai_result.get('geography_assessment'):
+                article['geography_assessment'] = bind_geography_assessment(
+                    ai_result['geography_assessment'], ai_result['geography_basis'], article)
+            return article
             
         except Exception as e:
             logger.error(f"Error processing feed entry: {str(e)}")

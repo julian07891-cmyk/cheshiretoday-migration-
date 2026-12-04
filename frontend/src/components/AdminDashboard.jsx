@@ -25,7 +25,8 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Calendar } from './ui/calendar';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { getArticleImageDimensions } from '../utils/articleImageDimensions';
-import { getPrimaryLocationLabel, primaryLocationEditorState, primaryLocationConfirmationBasis } from '../utils/articlePrimaryLocation';
+import { getPrimaryLocationLabel, primaryLocationEditorState, primaryLocationConfirmationBasis,
+  geographyReviewBasis, geographyReviewBudgetError, geographyReviewDigest, getGeographySuggestion } from '../utils/articlePrimaryLocation';
 import { CATEGORY_HUBS, getCategoryDisplayLabel } from '../config/publicHubs';
 import { runBulkArchive } from '../services/adminBulkArchive';
 import {
@@ -276,6 +277,51 @@ const AdminDashboard = ({ onBack }) => {
   const [primaryLocationEditor, setPrimaryLocationEditor] = useState(() => primaryLocationEditorState(null));
   const primaryLocationBasis = primaryLocationConfirmationBasis(articleForm, primaryLocationEditor.kind, primaryLocationEditor.label);
   const primaryLocationConfirmed = primaryLocationEditor.action === 'confirm' && primaryLocationEditor.basis === primaryLocationBasis;
+  const [editorGeography, setEditorGeography] = useState(null);
+  const geographyRequestRef = useRef(0);
+  const geographyContextRef = useRef({ value: '', version: 0 });
+  const geographyBasis = geographyReviewBasis(articleForm);
+  const geographyContext = JSON.stringify([showAddArticle, editingArticle?.id, geographyBasis, primaryLocationEditor]);
+  if (geographyContextRef.current.value !== geographyContext) {
+    geographyContextRef.current = { value: geographyContext, version: geographyContextRef.current.version + 1 };
+  }
+  const visibleGeography = editorGeography?.basis === geographyBasis &&
+    (editorGeography.context === undefined || editorGeography.context === geographyContextRef.current.version) ? editorGeography : null;
+  const [geographyBinding, setGeographyBinding] = useState(null);
+  const geographyAssessment = visibleGeography?.assessment;
+  useEffect(() => {
+    let current = true;
+    setGeographyBinding(null);
+    if (geographyAssessment) geographyReviewDigest(geographyBasis).then(digest => {
+      if (current) setGeographyBinding({ assessment: geographyAssessment, basis: geographyBasis, digest });
+    }).catch(() => { if (current) setGeographyBinding({ assessment: geographyAssessment, basis: geographyBasis, digest: '' }); });
+    return () => { current = false; };
+  }, [geographyAssessment, geographyBasis]);
+  const geographyDigest = geographyBinding?.assessment === geographyAssessment && geographyBinding?.basis === geographyBasis ? geographyBinding.digest : '';
+  const boundGeographyAssessment = geographyDigest && geographyAssessment?.metadata?.content_digest === geographyDigest ? geographyAssessment : null;
+  const geographySuggestion = getGeographySuggestion(boundGeographyAssessment, geographyDigest);
+
+  const handleEditorAIReview = async () => {
+    const request = ++geographyRequestRef.current;
+    const context = geographyContextRef.current.version;
+    const basis = geographyBasis;
+    const error = geographyReviewBudgetError(articleForm);
+    if (error) { setEditorGeography({ basis, context, error }); return; }
+    setEditorGeography({ basis, context, loading: true });
+    const current = () => geographyRequestRef.current === request && geographyContextRef.current.version === context;
+    try {
+      const payload = Object.fromEntries(['title', 'summary', 'content', 'source_url', 'source', 'category'].map(key => [key, articleForm[key] || '']));
+      const response = await fetch(`${getApiUrl()}/api/admin/articles/ai-review-preview`, {
+        method: 'POST', headers: { ...getAuthHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!current()) return;
+      if (!response.ok || !data.success) throw new Error(typeof data.detail === 'string' ? data.detail : 'Review unavailable. No article or location was changed.');
+      setEditorGeography({ basis, context, assessment: data.review?.geography_assessment });
+    } catch (failure) {
+      if (current()) setEditorGeography({ basis, context, error: failure.message || 'Review failed. No article or location was changed.' });
+    }
+  };
 
   // Affiliate Product Management state
   const [affiliateProducts, setAffiliateProducts] = useState([]);
@@ -1404,6 +1450,7 @@ const AdminDashboard = ({ onBack }) => {
             ai_review_risk_level: data.review.risk_level,
             ai_review_recommended_action: data.review.recommended_action,
             ai_review_safe_to_keep_live: data.review.safe_to_keep_live,
+            geography_assessment: data.review.geography_assessment,
           } : article
         ));
         setArticles(updateReview);
@@ -1442,6 +1489,8 @@ const AdminDashboard = ({ onBack }) => {
     }
 
     setOpenAIRewriteDiagnostics(null);
+    const draftContext = geographyContextRef.current.version;
+    const draftRequest = ++geographyRequestRef.current;
     setActionLoading(`openai-rewrite-${articleId}`);
     try {
       const response = await fetch(`${getApiUrl()}/api/admin/articles/${articleId}/openai-rewrite-draft`, {
@@ -1450,9 +1499,11 @@ const AdminDashboard = ({ onBack }) => {
       });
       const data = await response.json();
 
+      if (draftRequest !== geographyRequestRef.current || draftContext !== geographyContextRef.current.version) return;
       if (response.ok && data.success && data.draft) {
         const draft = data.draft;
         setOpenAIRewriteDiagnostics(data);
+        setEditorGeography({ basis: geographyReviewBasis({ ...article, ...draft }), assessment: draft.geography_assessment });
         setPrimaryLocationEditor(primaryLocationEditorState(article));
         setArticleForm({
           title: draft.title || article.title || '',
@@ -1483,13 +1534,13 @@ const AdminDashboard = ({ onBack }) => {
         });
       }
     } catch (error) {
-      toast({
-        title: "❌ OpenAI rewrite failed",
-        description: error.message,
-        variant: "destructive"
-      });
+      if (draftRequest === geographyRequestRef.current && draftContext === geographyContextRef.current.version) {
+        toast({ title: "❌ OpenAI rewrite failed", description: error.message, variant: "destructive" });
+      }
     } finally {
-      setActionLoading(null);
+      if (draftRequest === geographyRequestRef.current) {
+        setActionLoading(current => current === `openai-rewrite-${articleId}` ? null : current);
+      }
     }
   };
 
@@ -1590,6 +1641,8 @@ const AdminDashboard = ({ onBack }) => {
 
   // Manual Article Creation/Edit functions
   const resetArticleForm = () => {
+    geographyRequestRef.current += 1;
+    setEditorGeography(null);
     setPrimaryLocationEditor(primaryLocationEditorState(null));
     setArticleForm({
       title: '',
@@ -1617,6 +1670,8 @@ const AdminDashboard = ({ onBack }) => {
   };
 
   const handleEditArticle = (article, origin = 'articles') => {
+    geographyRequestRef.current += 1;
+    setEditorGeography({ basis: geographyReviewBasis(article), assessment: article.geography_assessment });
     setOpenAIRewriteDiagnostics(null);
     setPrimaryLocationEditor(primaryLocationEditorState(article));
     setArticleForm({
@@ -6527,6 +6582,29 @@ const handleDeleteArticle = async (articleId) => {
                 <Button type="button" variant="outline" size="sm" onClick={() => setPrimaryLocationEditor({ kind: 'place', label: '', action: 'clear', basis: '' })}>Clear verified location</Button>
               </div>
               <p className="text-xs text-muted-foreground">Unknown geography has no public location label. Use Cheshire-wide only for verified wider-area coverage. Saving does not change town-hub routing.</p>
+              <div className="min-w-0 space-y-2 border-t pt-3" data-testid="article-geography-assessment">
+                <p className="text-sm font-medium">AI geographical suggestion — not confirmed</p>
+                <p className="text-xs text-muted-foreground">Check with ChatGPT reviews the complete current editor text without rewriting or saving it. This explicit AI review incurs a cost. No AI request runs while typing or saving. A source URL alone is not source verification.</p>
+                <Button type="button" variant="outline" size="sm" className="min-h-11 h-auto whitespace-normal text-left"
+                  disabled={visibleGeography?.loading || articleSubmitting} onClick={handleEditorAIReview}>
+                  {visibleGeography?.loading ? 'Reviewing current article…' : 'Check with ChatGPT — current editor'}
+                </Button>
+                <div className="min-w-0 space-y-2 break-words text-xs" role="status" aria-live="polite">
+                  {visibleGeography?.error && <p className="text-destructive dark:text-red-300">{visibleGeography.error}</p>}
+                  {geographyAssessment && !boundGeographyAssessment && <p className="text-muted-foreground">Assessment binding is unavailable or does not match this final content. Request a fresh review or assign the location manually.</p>}
+                  {boundGeographyAssessment && <>
+                    <p>{geographySuggestion ? `Suggested: ${geographySuggestion.label}.` : `Assessment: ${boundGeographyAssessment.outcome || 'unavailable'} — no applicable suggestion.`} Owner confirmation is still required.</p>
+                    <p className="text-muted-foreground">Article coverage: {visibleGeography.assessment.metadata?.coverage?.article === 'complete_available_text' ? 'complete available text' : 'incomplete or changed'}; source evidence: {visibleGeography.assessment.metadata?.coverage?.source === 'available_extract' ? 'available extract; publisher completeness unknown' : 'not independently verified'}.</p>
+                    {(visibleGeography.assessment.support || []).map((item, index) => <p key={`support-${index}`}>Evidence ({item.basis}): “{item.quote}”</p>)}
+                    {(visibleGeography.assessment.limitations || []).map((item, index) => <p key={`limit-${index}`} className="text-muted-foreground">{item}</p>)}
+                    {geographySuggestion && <Button type="button" size="sm" variant="outline" className="min-h-11 h-auto whitespace-normal"
+                      onClick={() => {
+                        setPrimaryLocationEditor({ ...geographySuggestion, action: 'edit', basis: '' });
+                        setEditorGeography({ basis: geographyBasis, assessment: visibleGeography.assessment });
+                      }}>Use suggestion — still unconfirmed</Button>}
+                  </>}
+                </div>
+              </div>
             </fieldset>
 
             {/* Source and Source URL */}

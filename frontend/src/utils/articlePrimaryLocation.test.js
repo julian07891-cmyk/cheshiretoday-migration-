@@ -1,4 +1,5 @@
-import { getPrimaryLocationLabel, primaryLocationConfirmationBasis, primaryLocationEditorState } from './articlePrimaryLocation';
+import { getPrimaryLocationLabel, primaryLocationConfirmationBasis, primaryLocationEditorState,
+  geographyReviewBasis, geographyReviewBudgetError, geographyReviewDigest, getGeographySuggestion } from './articlePrimaryLocation';
 const confirmed = label => ({ kind: 'place', label, confirmation: 'manual', status: 'confirmed' });
 
 test.each(['Astbury', 'Alsager', 'Nantwich', 'Handforth', 'Small village'])('verified precise geography %s wins over catchment', label => {
@@ -27,4 +28,33 @@ test('editor loads without manufacturing change intent', () => {
 });
 test('plain-text limits count Unicode code points consistently with server', () => {
   expect(getPrimaryLocationLabel({primary_location: confirmed('𐐀'.repeat(80))})).toBe('𐐀'.repeat(80));
+});
+
+test('review budget rejects complete over-budget text without silent prefix assessment', () => {
+  const form = { title: 'Astbury report', summary: 'Full introduction', content: 'x'.repeat(9000) };
+  expect(geographyReviewBudgetError(form)).toBe('');
+  expect(geographyReviewBudgetError({ ...form, content: `${form.content}Astbury` })).toContain('No AI request was made');
+  expect(geographyReviewBasis(form)).not.toBe(geographyReviewBasis({ ...form, source_url: 'https://example.test' }));
+});
+test.each(['Astbury', 'Alsager', 'Nantwich', 'Cheshire-wide'])('AI %s is never public manual confirmation', label => {
+  const assessment = { outcome: 'suggested', suggestion: { kind: 'place', label },
+    metadata: { producer: 'ai', content_digest: 'a'.repeat(64), coverage: { article: 'complete_available_text', input_truncated: false, output_truncated: false } } };
+  expect(getGeographySuggestion(assessment, 'a'.repeat(64))).toEqual({ kind: 'place', label });
+  expect(getGeographySuggestion(assessment, 'b'.repeat(64))).toBeNull();
+  expect(getGeographySuggestion(assessment)).toBeNull();
+  expect(getPrimaryLocationLabel({ primary_location: assessment })).toBe('');
+  for (const status of ['partial', 'changed_after_assessment']) {
+    expect(getGeographySuggestion({ ...assessment, metadata: { producer: 'ai', content_digest: 'a'.repeat(64), coverage: { article: status } } }, 'a'.repeat(64))).toBeNull();
+  }
+});
+
+test('browser digest uses the exact server JSON contract including Unicode and whitespace', async () => {
+  const oldCrypto = Object.getOwnPropertyDescriptor(globalThis, 'crypto'), oldEncoder = global.TextEncoder;
+  Object.defineProperty(globalThis, 'crypto', { configurable: true, value: require('crypto').webcrypto });
+  global.TextEncoder = require('util').TextEncoder;
+  const form = { title: 'Astbury — report', summary: ' Intro ', content: 'Complete\nbody', source_url: 'https://example.test' };
+  const expected = require('crypto').createHash('sha256').update(JSON.stringify({ content: form.content, source_url: form.source_url, summary: form.summary, title: form.title })).digest('hex');
+  expect(await geographyReviewDigest(geographyReviewBasis(form))).toBe(expected);
+  if (oldCrypto) Object.defineProperty(globalThis, 'crypto', oldCrypto); else delete globalThis.crypto;
+  global.TextEncoder = oldEncoder;
 });

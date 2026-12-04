@@ -8187,3 +8187,352 @@ accepted website/Admin/SEO/commercial safeguards and the unresolved 22 November
 batch-3 qualification. Scheduler remains operationally ACTIVE as last verified,
 not freshly inspected or changed. Physical-iPhone acceptance remains outstanding.
 QA-OPS-001 remains HIGH OPEN. Discretionary development otherwise remains frozen.
+
+## 4 December 2026 — primary-location release pre-flight HOLD; no push
+
+Owner visually approved the primary-location candidate and authorised its bounded
+18-file local commit and subsequent release. Local commit is
+12812dc641925dd14c9792fe61f36c3e147334bf, parent
+6b424518810daf147ac18ea7f779af13f0649638, subject
+"Separate verified article locations from geographical routing". This is the
+new primary-location implementation, not a repeat category-consistency release.
+
+At the 11:49 UTC release pre-flight, exact HEAD/parent and all 18 committed and
+working candidate SHA-256 hashes matched the accepted evidence manifest. Worktree
+was clean and staging empty before this documentation append. Origin remained
+git@github.com:julian07891-cmyk/cheshiretoday-migration-.git. A fresh authenticated
+git ls-remote confirmed full-scrape-prod still at the expected production parent
+6b424518810daf147ac18ea7f779af13f0649638. The sandbox DNS failure was resolved by
+the authorised network-capable read; no remote mutation was attempted.
+
+Actual Safari reacquisition failed twice with cgWindowNotFound. Consequently
+current Render Live source/deployment, Auto-Deploy, conflicting deployment status,
+Admin authentication and mandatory active newsletter/article-generation evidence
+remain UNKNOWN for this release attempt. No authenticated activity request or
+live acceptance was possible. The previously accepted production observation was
+6b424518810daf147ac18ea7f779af13f0649638 on dep-dc8j814s728c73882l10; it was NOT
+freshly verified here. No current operational-idle or scheduler-state claim is made.
+
+Release verdict: HOLD before push. No push, manual/automatic deployment trigger,
+rollback, production article confirmation/clearing/save, AI call or implementation
+change. Resume only after Safari is accessible and all mandatory production gates
+are refreshed. If they pass, the approved release remains one normal fast-forward
+push of 12812dc641925dd14c9792fe61f36c3e147334bf to full-scrape-prod, followed by
+its existing automatic deployment and read-only live acceptance. Do not amend the
+approved candidate or require a documentation-only commit/deployment for this HOLD.
+
+All 50 screenshot hashes, gallery/manifest/review evidence, 219-backend-PASS and
+191-frontend-PASS logs and successful saved-build identity remain verified intact.
+No tests or builds were repeated. Preserve the two obsolete-baseline deselections
+and independent reviews, physical-iPhone limitation, offline Astbury/Alsager/
+Nantwich/Cheshire-wide fixtures, original unfinished work and protected metadata.
+No suspended scheduler-development worktree was accessed. Automatic geographical
+assessment and historical article corrections remain unauthorised.
+
+All 545,335 pre-existing documentation bytes remain an exact prefix, SHA-256
+4a44016c5c0b2e004430c0cd3bb02c4f5aa996c2d227e97fbfd01c586deed3eb;
+before-image: /private/tmp/ct-primary-location-release-20261204-PROJECT_STATE.before.md.
+Only this authorised append is uncommitted; staging remains empty. Preserve all
+accepted public/Admin/routing/SEO/advertising safeguards and 40/40/20. Scheduler
+remains operationally ACTIVE as last verified, not freshly checked or reconfigured
+here. Preserve the unresolved 22 November batch-3 qualification and all outstanding
+operational/security findings. QA-OPS-001 remains HIGH OPEN.
+
+### 4 December 2026, 11:54 UTC — primary-location release resume; HOLD retained
+
+Owner resumed the approved release without authorising changes to the candidate.
+Refreshed local checks confirm HEAD 12812dc641925dd14c9792fe61f36c3e147334bf,
+expected parent 6b424518810daf147ac18ea7f779af13f0649638, all 18 approved committed
+hashes and 17 working implementation/test hashes unchanged, and empty staging.
+Fresh git ls-remote again confirms full-scrape-prod at the expected parent.
+The previous HOLD append remains byte-identical and is not amended into HEAD.
+
+Safari again returned cgWindowNotFound. Current Render/deployment/Auto-Deploy,
+Admin authentication and production-activity gates remain UNKNOWN, not idle or
+passed. Retain HOLD before push; no new deployment or live acceptance claimed.
+No push, test/build rerun, implementation, production article change or automatic
+geographical assessment. Existing accepted evidence and safeguards remain intact.
+
+All 548,689 previous bytes remain the exact prefix, SHA-256
+078103d7b84aeb97a707cb34b7d7fd20b8d62df20702548e2af449819b284be6;
+before-copy is /private/tmp/ct-primary-location-release-resume-1154-20261204-PROJECT_STATE.before.md.
+Only documentation is uncommitted; staging remains empty. No documentation-only
+commit or deployment. Scheduler remains operationally ACTIVE as last verified,
+not freshly checked. QA-OPS-001 remains HIGH OPEN; all prior qualifications remain.
+
+### 4 December 2026, 12:10 UTC — Safari restored; Admin authentication HOLD
+
+Actual Safari access is restored. Refreshed Render Deploys verifies expected
+production parent 6b424518810daf147ac18ea7f779af13f0649638 Live on
+dep-dc8j814s728c73882l10, with no visible competing queued/building deployment.
+Settings shows full-scrape-prod and Auto-Deploy On Commit. Compute shows one
+configured instance. No deployment, scaling or other setting was changed.
+
+The refreshed existing Admin tab and a fresh /admin tab both show Admin Login,
+with no authenticated dashboard. No password was entered or login attempted.
+Mandatory current authenticated newsletter/article-generation activity remains
+UNKNOWN, not zero or idle. Owner sign-in directly on the Mac is required before
+refreshing these gates and proceeding. Do not infer activity from stale records.
+
+Fresh GitHub ls-remote still matches the expected parent. Candidate HEAD remains
+12812dc641925dd14c9792fe61f36c3e147334bf; all 18 committed approved hashes and 17
+working runtime/test hashes match, with empty staging and only preserved HOLD
+documentation uncommitted. No candidate amendment, push, manual/duplicate deploy,
+test/build rerun, production article edit or automatic geographical assessment.
+Release remains HOLD before push. Prior accepted fixture/visual/review evidence
+is preserved; physical-iPhone and other qualifications remain outstanding.
+
+All 550,123 previous documentation bytes remain the exact prefix, SHA-256
+7f18aeb007cd35682f75c7a18c8c3b0c6867af93cadb01061cc903a0461ef07a;
+before-copy: /private/tmp/ct-primary-location-release-resume-1210-20261204-PROJECT_STATE.before.md.
+No documentation-only commit or deployment. Scheduler remains operationally
+ACTIVE as last verified, not freshly checked or changed. Preserve the unresolved
+22 November batch-3 qualification and all operational/security findings.
+QA-OPS-001 remains HIGH OPEN.
+
+## 4 December 2026 — primary-location release Live; qualified Safari acceptance PASS
+
+Owner restored Admin authentication and resumed the already approved primary-
+location release. This resolves the preceding access/authentication HOLDs without
+removing them, amending the approved commit or repeating the category programme.
+Released exact commit 12812dc641925dd14c9792fe61f36c3e147334bf, parent
+6b424518810daf147ac18ea7f779af13f0649638, subject
+"Separate verified article locations from geographical routing".
+
+Pre-flight refreshed all 18 approved committed hashes and 17 working runtime/test
+hashes against the accepted manifest. Only the authorised HOLD documentation was
+uncommitted, with empty staging. GitHub full-scrape-prod matched the expected
+parent immediately before push. Actual refreshed Safari Render showed that parent
+Live, Auto-Deploy On Commit, one configured instance and no competing deployment.
+An ordinary Admin reload verified its existing token and reporting reads HTTP 200.
+
+The final authenticated activity snapshot at
+2026-12-04T12:27:54.006313+00:00 was HTTP 200, known/ok, active_operations_v1:
+article generation, import, maintenance, Daily Brief, Weekly Roundup, manual
+newsletter, Admin AI and provider-evidence counters were all zero. Scope remains
+process_local/all_instances_covered=false: this is bounded point-in-time evidence,
+not a distributed exclusion lock or guarantee that later activity cannot start.
+Scheduler read showed running=true, eight jobs, next generation at 18:00 UTC.
+No scheduler or other setting was changed.
+
+Executed exactly one normal fast-forward push from 6b424518 to 12812dc on
+full-scrape-prod. GitHub post-push and final readbacks both match the full approved
+SHA. No force push, second push, manual deployment or duplicate deployment.
+Render automatically created dep-dc9b3slg1s2s73af25h0, trigger Auto-Deploy at
+4 December 2026 12:28:34 UTC, duration 2m 42s. Its detail page explicitly displayed
+Deploy succeeded|Live and exact source 12812dc641925dd14c9792fe61f36c3e147334bf.
+The refreshed final deployment list still showed it Live with no conflicting
+queued/building deployment. This is a verified Live release, not a build-only claim.
+
+Actual live Safari acceptance used normal desktop plus configured 1440px and
+390px responsive views, light/dark appearance. Safari's 75% responsive display
+rounding is not physical-device evidence. Bounded checks confirmed:
+
+* Shared Add and Edit dialogs expose the verified primary-story-location fieldset,
+  coverage, plain-text label, confirmation, Keep and Clear controls and explicit
+  distinction from catchment/town-hub routing. The existing Finance article opened
+  with its category unchanged and Stored: not assessed. Controls were readable and
+  contained on desktop and 390px; no label or confirmation was changed. Dialogs
+  were dismissed without saving. No production confirmation, clearing or update.
+* An existing limit=50 Admin read returned 50 records with missing primary_location,
+  zero cleared, confirmed or needs_review values. This is a bounded loaded sample,
+  not a database census. Confirmed/review-required/clearing states and the Astbury,
+  Alsager, Nantwich and Cheshire-wide acceptance examples retain the accepted
+  offline technical and 50-image fixture evidence; no record was manufactured
+  or modified to create a live example.
+* Homepage Hero, four Top Stories, Latest, paired secondary cards and More Stories,
+  plus the historical Home Bargains article badge and expanded article More Stories,
+  show category-only metadata without an inferred catchment/Cheshire location,
+  orphaned geographical separator or empty geography row. Existing category names,
+  source labels, county weather and town-page context retain their separate meanings.
+* Previously recorded detail-response geography/tag evidence for the four examples
+  remains unchanged: Little Daydreamers and Manor View omit routing keys; Nantwich
+  lettings has null location/priority_location; Home Bargains retains location=chester.
+  All four still lack primary_location. These are bounded API observations, not a
+  new direct-database or original-source investigation. No historic correction.
+* The existing Cheshire towns control opened /chester. Its first visible article
+  remains Home Bargains; the existing page reported 68 matching articles. A separate
+  existing limit=20 hub GET was HTTP 200, all 20 routing values were chester and
+  included Home Bargains. This demonstrates display/routing separation in the live
+  sample, not an all-hub distribution census. Accepted unchanged routing-predicate
+  source/regression evidence remains the broader preservation basis.
+* Existing seven Admin category filters, loaded-count/selection wording and
+  Edit/Social/More presentation remained. Public header, category destinations,
+  town navigation, newsletter positions and advertising/from-GBP15 presentation
+  remain. The article Share menu exposed device, Facebook, WhatsApp, email and copy
+  options; none was executed. Existing image frames, accepted natural-height/
+  portrait/horizontal-cropping trade-offs, typography and paired arrangement were
+  not changed. No new visible clipping, overlap or horizontal overflow was found.
+  Existing Hero/freshness/Latest logic and 40/40/20 were not altered; live publication
+  changes are not attributed to this display/confirmation contract release.
+
+Safari accessibility omitted some non-modal article-list controls. Inspector was
+used only for read-only DOM observation/scrolling, invoking the existing Add/Edit
+buttons, and authorised existing GET diagnostics. No production request interception,
+React-state replacement, temporary styling, persistence or operational action.
+An unsuccessful Find framing and smooth-scroll framing were replaced by the actual
+sections before preserving final captures. Viewport-edge clipping is not claimed
+as image-frame cropping or a new defect. Original light appearance was restored.
+
+Gauss independently inspected eight named actual live JPEGs and returned qualified
+visual PASS: no orphaned geographical separators, empty rows, newly clipped labels
+or malformed layout; fields readable/contained and visible cards/headlines aligned.
+The review does not establish functional or physical-iPhone acceptance. The accepted
+Peirce/Gauss technical and offline visual reviews remain preserved without reruns.
+
+Post-release authenticated activity at 2026-12-04T12:48:35.137207+00:00 was HTTP 200,
+known/ok with all eight covered counters zero and the same process-local limitation.
+Scheduler freshly reported running=true with eight jobs: operationally ACTIVE after
+deployment, not paused and not reconfigured. Observed /chester desktop root/client/
+viewport widths were equal at 1439px in the configured 1440px responsive preview.
+
+Durable release evidence is under
+/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/primary-location-20261204/release-20261204.
+It contains 23 actual unmodified Safari JPEG captures, seven observation records,
+a gallery and release-evidence-manifest.json. The 30 captured/observed files match
+their temporary originals byte-for-byte; evidence tree SHA-256
+61b5e874e7ee01132371b11ed471d1c5fb0fc76240f06ce7aa2474ec9a5086ea.
+The original approved 50 screenshots, their manifest, 219 backend PASS/two obsolete-
+baseline deselections, 191 frontend PASS and successful saved build remain intact.
+No tests or local builds were repeated; no runtime/test file changed.
+
+All 552,035 prior documentation bytes, including every HOLD, remain the exact prefix,
+SHA-256 edeb51809b246fe812f8e380928dc13c02cac2f4df9621aa546891730720d072.
+Before-copy: /private/tmp/ct-primary-location-release-success-20261204-PROJECT_STATE.before.md.
+Only append-only documentation remains uncommitted; staging is empty. No documentation-
+only commit/deployment. Original unfinished-work status and protected index/config
+hashes remain unchanged. No suspended scheduler-development worktree was accessed.
+
+Release verdict: qualified PASS for the bounded manual primary-location contract.
+Physical-iPhone acceptance remains outstanding. Old editor sessions must reload for
+the existing revision precondition; separate archived_articles-only saving remains
+the documented unsupported limitation. No automatic geographical assessment, historical
+backfill/correction, new AI call, dependency or migration was initiated. Discretionary
+development otherwise remains frozen. Preserve all public/Admin/routing/editorial/
+commercial safeguards, 40/40/20, the unresolved 22 November batch-3 qualification,
+deferred security findings and QA-OPS-001 HIGH OPEN. Stop after reporting this release.
+
+## 4 December 2026 — bounded AI geographical assessment candidate; local, visual approval pending
+
+Owner authorised the advisory-only extension following the completed geographical
+design review. Work remains in the detached advertising-7e9f7ca release worktree
+at 12812dc641925dd14c9792fe61f36c3e147334bf. Fresh read-only Safari Render evidence
+showed that exact source Live at dep-dc9b3slg1s2s73af25h0. No deployment was initiated.
+The sandboxed GitHub read could not resolve github.com; no fresh remote comparison
+is claimed for this offline task. A future release must refresh its own remote gates.
+
+Exactly five authorised runtime files are changed: backend/server.py,
+backend/app/perplexity_service.py, backend/app/rss_service.py,
+frontend/src/components/AdminDashboard.jsx and
+frontend/src/utils/articlePrimaryLocation.js. Five directly relevant test files
+and this append-only document complete the eleven-file candidate. No public card,
+layout, category, hub, newsletter, affiliate, advertising or scheduler runtime changes.
+
+Optional geography_assessment is separate Admin-only advice: outcome, nullable
+kind/label suggestion, bounded support excerpts/references, incidental locations
+and limitations. The server adds producer/model, content digest, coverage,
+truncation flags and estimated incremental token range. It cannot create manual
+confirmation, change primary_location, routing identities/tags or publication authority.
+Public detail excludes both the sidecar and nested review evidence; existing public
+inclusion projections/selected-field serializers do not expose it. Manual Review
+and Archive Admin projections explicitly retain the optional sidecar.
+
+Existing Sonar article attempts request an OPTIONAL structured suffix after complete
+prose. Reporting takes priority; output caps remain 2,000/2,400 tokens. The parser
+strips complete or truncated metadata markers before prose cleanup, bounds metadata
+to 8,192 characters and handles invalid/deep JSON without discarding usable prose.
+The exact legacy string return contract remains unchanged; relevant writers use
+the existing structured-result interface instead. No geography-only automatic
+request, retry, provider or model change. Main hybrid category/local imports,
+short-rewrite Manual Review, regeneration and RSS sync carry results to final writes.
+Existing non-AI/search-summary fallbacks remain unassessed. Legacy RSS retains its
+2,000-character input and 1,000-token output caps and existing model, explicitly
+marking partial coverage rather than implying complete publisher assessment.
+
+Existing OpenAI review/draft/correction responses carry optional assessment metadata.
+Saved review retains its 1,200-summary/9,000-body input caps, with honest partial
+coverage and no applicable suggestion on truncated input. Draft keeps 1,800/12,000
+input and 18,000-source-extract caps and existing correction behaviour. Existing
+model/output budgets are not increased. Publisher completeness remains unknown;
+URL/citation matches are not evidence that a whole publisher article was read.
+Source excerpts can be attributed only to the actual available publisher extract.
+URL-only and citation-only article evidence is rejected.
+
+The shared Add/Edit/Manual Review editor provides an explicit cost-labelled
+Check with ChatGPT current-editor review, using a thin authenticated preview
+endpoint and the existing review helper. It performs no database lookup/write,
+source scrape, fact-research chain, rewrite or automatic retry. Complete entered
+title/summary/body/source URL is sent within the existing review envelope, or
+rejected before calling AI (including body over 9,000 characters). There are no
+calls while opening, typing, switching articles or saving. Existing archive-only
+saving limitations are not repaired or concealed.
+
+AI suggestions are visibly unconfirmed. Applying only prefills coverage/label;
+the manual confirmation checkbox remains unchecked and the existing confirmation/
+Keep/Clear save gate remains. Browser SHA-256 must match the server digest for the
+exact editor title, summary, body and source URL before display/application.
+Preview and draft response ownership covers changed text, newer requests,
+switching, close/reopen, manual confirmation and clearing; stale success/error
+responses cannot overwrite current work or clear another request's loading state.
+The original Admin revision remains unchanged. Material content/source changes
+clear old advice atomically, even if a concurrent review inserted it after the
+writer's read. Saved reviews carrying assessments use the existing snapshot CAS.
+Final binding checks retained article support against the actual final fields;
+material cleanup or removed supporting excerpts makes advice unavailable rather
+than merely assigning a new digest. Routing and manual confirmation safeguards remain.
+
+Verification used inert fixtures/mocked providers with socket connections blocked:
+300 backend tests PASS across the eleven directly affected suites. Frontend six-
+suite regression: 142 PASS. After the isolated dark-error contrast correction,
+the two affected suites pass 42 cases; this is overlapping, not 184 unique tests.
+The four acceptance fixtures are Astbury/Little Daydreamers, Alsager/Manor View,
+Nantwich/commercial lettings and Cheshire-wide/Home Bargains. Additional coverage
+includes conflict/uncertainty, incidental publisher places, long/partial input,
+malformed/recursive/truncated output, missing metadata, stale results, manual
+confirmation/clear intent, routing/publication preservation and public privacy.
+Two existing maintenance test doubles now expose the structured interface. One
+identity-only assertion was corrected to require the already accepted snapshot CAS;
+no safeguard was weakened or historical assertion deselected in this candidate.
+
+Necessary production build PASS, output /private/tmp/ct-ai-geography-20261204/build.
+Final main JS main.c695d72d.js and Admin chunk 342.1916bfe7.chunk.js; their source maps
+match the exact current frontend runtime files. Existing fs.F_OK/Browserslist and
+backend framework/gzip warning debt remains; no dependency update attempted.
+Estimated incremental metadata overhead remains 300–600 input plus 150–350 output
+tokens per existing attempt. These are planning estimates, not measured invoices.
+No paid AI request was made. Explicit future manual reviews incur their full call
+cost; source retrieval completeness and current Sonar billing remain qualified.
+
+Actual Mac Safari inert before/after captures cover 1440px and 390px light plus
+320px dark, explicit review, application with unchecked manual confirmation,
+conflicting evidence, unsaved Add Article and pre-call empty-input validation.
+Text/buttons wrap within the inspected widths without new horizontal clipping.
+Peirce's independent functional source review is PASS after parser, evidence,
+binding/race and privacy findings were corrected. Gauss's visual review initially
+held the new dark-red validation text; only its dark colour was corrected, with
+focused regression/build and actual replacement capture 09. Gauss then returned
+qualified visual PASS. Capture 08 is preserved as the superseded contrast-HOLD
+comparison, not current acceptance evidence. Other captures are unchanged by the
+isolated error-colour correction. This is responsive Mac Safari, not physical-iPhone
+acceptance or live-provider geographical accuracy acceptance.
+
+Durable evidence: /Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/ai-geography-20261204.
+Nine actual byte-preserved JPEGs, gallery, source/test hashes, build evidence and
+review summaries are recorded in evidence-manifest.json. Temporary fixture is
+loopback-only on 8178/8179 with external connections CSP-blocked and all real
+mutations intercepted. Audit after initial captures: 42 reads, three inert preview
+responses, zero blocked real mutation attempts, zero paid calls, zero production writes.
+No real article, location, subscription, source record or provider setting changed.
+
+All 560,731 previous documentation bytes remain the exact prefix, SHA-256
+85d7be4302933aac60be22f486787ee412ad712627a85df57e64a9c59a35bc34;
+before-image is preserved in the durable evidence directory. Original b25bc92
+unfinished work remains untouched; index/config hashes are preserved. No suspended
+scheduler worktree was accessed. No commit, push, deployment, database mutation,
+AI backfill, new dependency, migration or additional infrastructure. Scheduler
+remains operationally ACTIVE as last verified, not reconfigured or freshly audited
+in this offline implementation. Preserve 40/40/20, the unresolved 22 November
+batch-3 qualification and all security/operational findings. QA-OPS-001 HIGH OPEN.
+
+Candidate verdict: technically verified, independent functional and qualified
+visual PASS; await owner visual approval. No release authority is inferred.

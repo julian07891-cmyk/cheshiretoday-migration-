@@ -148,6 +148,9 @@ from app.resend_delivery_evidence import (
     verify_resend_webhook,
 )
 from app.perplexity_service import (
+    GEOGRAPHY_PROMPT,
+    bind_geography_assessment,
+    validate_geography_assessment,
     ai_budget_available,
     log_source_evidence_diagnostic,
     perplexity_service,
@@ -675,14 +678,16 @@ def article_snapshot_filter(article, identity):
 
 
 def apply_primary_location_transition(existing, update, requested=_PRIMARY_LOCATION_OMITTED):
+    changed = any(key in update and update[key] != existing.get(key)
+                  for key in ("title", "summary", "content", "source_url"))
+    if changed and "geography_assessment" not in update:
+        update["geography_assessment"] = None
     if requested is not _PRIMARY_LOCATION_OMITTED:
         update["primary_location"] = None if requested is None else {
             "kind": requested.kind, "label": requested.label,
             "confirmation": "manual", "status": "confirmed",
         }
         return
-    changed = any(key in update and update[key] != existing.get(key)
-                  for key in ("title", "summary", "content", "source_url"))
     previous = existing.get("primary_location")
     if changed and isinstance(previous, dict) and previous.get("confirmation") == "manual":
         update["primary_location"] = {**previous, "status": "needs_review"}
@@ -695,6 +700,17 @@ async def persist_article_content_update(existing, update):
         article_snapshot_filter(existing, {"_id": existing["_id"]}), {"$set": update}
     )
     return result.matched_count == 1
+
+
+def attach_generated_geography(article, candidate):
+    """Carry a provider result through existing cleanup to the atomic final write."""
+    result = candidate
+    assessment = getattr(result, "geography_assessment", None)
+    article.pop("geography_assessment", None)
+    if assessment is not None:
+        article["geography_assessment"] = bind_geography_assessment(
+            assessment, result.assessed_article, article)
+    return article
 
 SUPPORTED_ARTICLE_LOCATIONS = {
     "chester",
@@ -2605,7 +2621,8 @@ async def _import_hybrid_news_internal(
                 await _load_editorial_similarity_shadow_evaluator()
             )
 
-        async def insert_hybrid_article(article: dict, context: str):
+        async def insert_hybrid_article(article: dict, context: str, geography_result=None):
+            attach_generated_geography(article, geography_result)
             return await insert_with_editorial_similarity_shadow(
                 db.articles,
                 article,
@@ -2845,6 +2862,7 @@ async def _import_hybrid_news_internal(
 
                     # Get content - either generate via Perplexity or use RSS content
                     original_content = article.get('content', '')
+                    rewrite_result = None
                     if is_guardian_politics_liveblog(article.get('source_url', '')):
                         # Existing source/image, hard-reject, duplicate and freshness
                         # checks retain precedence. Format review never invokes AI.
@@ -2983,7 +3001,7 @@ async def _import_hybrid_news_internal(
                     # only the stored/displayed excerpt changes after routing.
                     article['summary'] = select_rss_excerpt(original_content, article['content'], article.get('source_url', ''))
                     try:
-                        await insert_hybrid_article(article, "category_rss")
+                        await insert_hybrid_article(article, "category_rss", rewrite_result)
                     except DuplicateKeyError:
                         logger.info(f"⏭️ Duplicate skipped (DB unique index): {title[:60]}...")
                         continue
@@ -3123,7 +3141,7 @@ async def _import_hybrid_news_internal(
                 )
             )
 
-        async def queue_local_rss_manual_review(article: dict, title: str, reason: str, detailed_content: str = "") -> bool:
+        async def queue_local_rss_manual_review(article: dict, title: str, reason: str, detailed_content: str = "", geography_result=None) -> bool:
             """Queue suitable non-public local RSS candidates for human review."""
             safety_candidate = dict(article)
             if detailed_content:
@@ -3165,6 +3183,7 @@ async def _import_hybrid_news_internal(
                 await insert_hybrid_article(
                     review_doc,
                     "local_rss_manual_review",
+                    geography_result,
                 )
             except DuplicateKeyError:
                 if is_nub_news_candidate(review_doc):
@@ -3383,6 +3402,7 @@ async def _import_hybrid_news_internal(
 
             # Get content - either generate via Perplexity or use RSS content
             original_content = article.get('content', '')
+            rewrite_result = None
             ai_rewrite_used = False
             public_cap_reached = (
                 public_import_limit is not None
@@ -3463,7 +3483,7 @@ async def _import_hybrid_news_internal(
 
             # Strict quality gate: publish only full-length rewritten content.
             if not manual_review_without_ai and len((detailed_content or "").strip()) < 1000:
-                if await queue_local_rss_manual_review(article, title, "Local RSS article needs manual review: AI/RSS content remained below public length threshold", detailed_content):
+                if await queue_local_rss_manual_review(article, title, "Local RSS article needs manual review: AI/RSS content remained below public length threshold", detailed_content, rewrite_result):
                     continue
                 logger.info(f"Skipping short-content local article after rewrite attempt: {title[:60]}...")
                 continue
@@ -3502,7 +3522,7 @@ async def _import_hybrid_news_internal(
                 article.get('source_url', ''),
             )
             try:
-                await insert_hybrid_article(article, "local_rss")
+                await insert_hybrid_article(article, "local_rss", rewrite_result)
             except DuplicateKeyError:
                 if is_nub_candidate:
                     nub_pipeline_counters.increment("duplicate_insert_skipped")
@@ -4004,12 +4024,13 @@ async def regenerate_recent_article_content(authorized: bool = Depends(get_admin
             logger.info(f"Regenerating recent content for: {title[:60]}...")
 
             try:
-                detailed_content = await perplexity_service.generate_article_content(
+                rewrite_result = await perplexity_service.generate_article_content_with_evidence(
                     title=title,
                     summary=original_content,
                     source=source,
                     source_url=source_url
                 )
+                detailed_content = rewrite_result.content
                 cost_estimate += 0.005
 
                 if not (detailed_content or "").strip():
@@ -4065,6 +4086,9 @@ async def regenerate_recent_article_content(authorized: bool = Depends(get_admin
                     ):
                         update_fields[field] = guarded_article[field]
 
+                final_article = attach_generated_geography({**article, **update_fields}, rewrite_result)
+                if "geography_assessment" in final_article:
+                    update_fields["geography_assessment"] = final_article["geography_assessment"]
                 if not await persist_article_content_update(article, update_fields):
                     logger.warning("Skipped changed article during recent-content maintenance")
                     continue
@@ -4136,20 +4160,25 @@ async def regenerate_article_content(authorized: bool = Depends(get_admin_auth))
             
             logger.info(f"Regenerating content for: {title[:40]}...")
             
-            detailed_content = await perplexity_service.generate_article_content(
+            rewrite_result = await perplexity_service.generate_article_content_with_evidence(
                 title=title,
                 summary=original_content,
                 source=source,
                 source_url=source_url
             )
+            detailed_content = rewrite_result.content
             cost_estimate += 0.005
             
             if detailed_content and len(detailed_content) > len(original_content):
-                if not await persist_article_content_update(article, {
+                update_fields = {
                         'content': detailed_content,
                         'original_summary': original_content,
                         'content_generated': True
-                    }):
+                    }
+                final_article = attach_generated_geography({**article, **update_fields}, rewrite_result)
+                if "geography_assessment" in final_article:
+                    update_fields["geography_assessment"] = final_article["geography_assessment"]
+                if not await persist_article_content_update(article, update_fields):
                     logger.warning("Skipped changed article during content maintenance")
                     continue
                 regenerated += 1
@@ -6060,6 +6089,7 @@ async def get_article(article_id: str):
         # Keep public JSON clean. Admin-only review/rewrite metadata should not
         # be exposed through the public article endpoint.
         for internal_field in [
+            "geography_assessment",
             "manual_review_hidden_from_public",
             "manual_review_reason",
             "manual_review_created_at",
@@ -6069,6 +6099,9 @@ async def get_article(article_id: str):
             "rewrite_status",
         ]:
             article.pop(internal_field, None)
+        if isinstance(article.get("ai_review_result"), dict):
+            article["ai_review_result"] = {key: value for key, value in article["ai_review_result"].items()
+                                           if key != "geography_assessment"}
         
         return article
     except HTTPException:
@@ -9462,7 +9495,9 @@ Use archive only for weak, sensational, irrelevant, celebrity/entertainment, cri
 If recommending archive for Business, Finance, Tech or AI, editor_notes must explain the real weakness beyond lack of Cheshire locality.
 """
 
+    system_prompt += GEOGRAPHY_PROMPT + "\nReturn geography_assessment as an additional JSON field, not prose."
     user_prompt = "Review this article for Cheshire Today admin:\n" + json.dumps(review_payload, ensure_ascii=False)
+    finish_reasons = []
 
     def _call_openai():
         client = OpenAI(api_key=api_key)
@@ -9475,6 +9510,7 @@ If recommending archive for Business, Finance, Tech or AI, editor_notes must exp
                 {"role": "user", "content": user_prompt},
             ],
         )
+        finish_reasons.append(getattr(response.choices[0], "finish_reason", None))
         return response.choices[0].message.content
 
     raw = await asyncio.to_thread(_call_openai)
@@ -9497,6 +9533,14 @@ If recommending archive for Business, Finance, Tech or AI, editor_notes must exp
             "editor_notes": str(raw or "")[:500],
         }
 
+    if not isinstance(review, dict):
+        review = {"editor_notes": "Invalid review response; manual review required."}
+    review["geography_assessment"] = validate_geography_assessment(
+        review.get("geography_assessment"), article, model=model,
+        input_truncated=len(summary) > 1200 or len(content) > 9000,
+        output_truncated="length" in finish_reasons,
+        output_completion_known=bool(finish_reasons) and finish_reasons[-1] in {"stop", "length"},
+    )
     return review
 
 
@@ -9603,6 +9647,7 @@ async def run_openai_article_rewrite_draft(article: dict) -> dict:
     # title/summary/content when the publisher blocks extraction.
     source_page_content = ""
     source_fetch_status = "not_attempted"
+    source_text_truncated = False
 
     if source_url.startswith(("http://", "https://")):
         try:
@@ -9621,6 +9666,7 @@ async def run_openai_article_rewrite_draft(article: dict) -> dict:
 
             extracted_content = str(scrape_result.get("content") or "").strip()
             if extracted_content:
+                source_text_truncated = len(extracted_content) > 18000
                 source_page_content = extracted_content[:18000]
 
         except Exception as scrape_error:
@@ -9777,7 +9823,9 @@ Return this exact JSON shape:
 }
 """
 
+    system_prompt += GEOGRAPHY_PROMPT + "\nAdd geography_assessment to the JSON after the complete draft."
     user_prompt = "Rewrite this article into an admin-review draft for Cheshire Today:\n" + json.dumps(rewrite_payload, ensure_ascii=False)
+    draft_finish_reasons = []
 
     def _call_openai():
         client = OpenAI(api_key=api_key)
@@ -9790,6 +9838,7 @@ Return this exact JSON shape:
                 {"role": "user", "content": user_prompt},
             ],
         )
+        draft_finish_reasons.append(getattr(response.choices[0], "finish_reason", None))
         return response.choices[0].message.content
 
     raw = await asyncio.to_thread(_call_openai)
@@ -9810,6 +9859,8 @@ Return this exact JSON shape:
     draft_content = str(draft.get("content") or content).strip()
     draft_category = str(draft.get("category") or category or "Local News").strip()
     draft_notes = str(draft.get("editor_notes") or "").strip()
+    geography_raw = draft.get("geography_assessment")
+    geography_draft_basis = dict(title=draft_title, summary=draft_summary, content=draft_content, source_url=source_url)
 
     editorial_guard_violations = find_openai_rewrite_editorial_violations(draft_content)
 
@@ -9858,6 +9909,8 @@ Rules:
             "research_fact_pack": research_fact_pack,
         }
 
+        correction_system_prompt += GEOGRAPHY_PROMPT + "\nAdd geography_assessment to the JSON after the complete corrected draft."
+
         def _call_openai_correction():
             client = OpenAI(api_key=api_key)
             response = client.chat.completions.create(
@@ -9872,6 +9925,7 @@ Rules:
                     },
                 ],
             )
+            draft_finish_reasons.append(getattr(response.choices[0], "finish_reason", None))
             return response.choices[0].message.content
 
         try:
@@ -9883,6 +9937,8 @@ Rules:
             draft_content = str(corrected.get("content") or draft_content).strip()
             draft_category = str(corrected.get("category") or draft_category).strip()
             draft_notes = str(corrected.get("editor_notes") or draft_notes).strip()
+            geography_raw = corrected.get("geography_assessment")
+            geography_draft_basis = dict(title=draft_title, summary=draft_summary, content=draft_content, source_url=source_url)
         except Exception:
             guard_failure_note = (
                 "The automatic editorial correction pass could not be applied. "
@@ -9904,7 +9960,17 @@ Rules:
             part for part in (draft_notes, remaining_note) if part
         )
 
+    geography_assessment = validate_geography_assessment(
+        geography_raw, geography_draft_basis, model=model,
+        source_text=source_page_content,
+        source_urls=[source_url, *research_fact_pack.get("source_urls", [])],
+        input_truncated=len(summary) > 1800 or len(content) > 12000,
+        source_truncated=source_text_truncated,
+        output_truncated="length" in draft_finish_reasons,
+        output_completion_known=bool(draft_finish_reasons) and draft_finish_reasons[-1] in {"stop", "length"},
+    )
     return {
+        "geography_assessment": geography_assessment,
         "title": draft_title,
         "summary": draft_summary,
         "content": draft_content,
@@ -9926,6 +9992,26 @@ Rules:
     }
 
 
+class ArticleReviewPreview(BaseModel):
+    """Explicit paid review only; preserve the existing review input envelope."""
+    title: str = Field(min_length=1, max_length=500)
+    summary: str = Field(default="", max_length=1200)
+    content: str = Field(min_length=1, max_length=9000)
+    source_url: str = Field(default="", max_length=4096)
+    source: str = Field(default="", max_length=200)
+    category: str = Field(default="", max_length=80)
+
+
+@api_router.post("/admin/articles/ai-review-preview")
+@_observe_active_operation("admin_ai")
+async def admin_ai_review_preview(article: ArticleReviewPreview, authorized: bool = Depends(get_admin_auth)):
+    # No lookup, write, scrape, research chain, rewrite or automatic retry.
+    if not article.title.strip() or not article.content.strip():
+        raise HTTPException(status_code=422, detail="Enter the complete title and article before requesting a review.")
+    review = await run_openai_article_review(article.model_dump())
+    return {"success": True, "preview": True, "review": review}
+
+
 @api_router.post("/admin/articles/{article_id}/ai-review")
 @_observe_active_operation("admin_ai")
 async def admin_ai_review_article(article_id: str, authorized: bool = Depends(get_admin_auth)):
@@ -9942,19 +10028,23 @@ async def admin_ai_review_article(article_id: str, authorized: bool = Depends(ge
             "ai_review_status": "reviewed",
             "ai_review_checked_at": now_iso,
             "ai_review_model": os.environ.get("OPENAI_REVIEW_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini",
-            "ai_review_result": review,
+            "ai_review_result": {key: value for key, value in review.items() if key != "geography_assessment"},
             "ai_review_risk_level": review.get("risk_level"),
             "ai_review_recommended_action": review.get("recommended_action"),
             "ai_review_safe_to_keep_live": review.get("safe_to_keep_live"),
         }
+        if "geography_assessment" in review:
+            review_doc["geography_assessment"] = review["geography_assessment"]
 
         collection = db.archived_articles if from_archived_collection else db.articles
         if article.get("_id"):
-            result = await collection.update_one({"_id": article["_id"]}, {"$set": review_doc})
+            identity = {"_id": article["_id"]}
         elif article.get("id"):
-            result = await collection.update_one({"id": article["id"]}, {"$set": review_doc})
+            identity = {"id": article["id"]}
         else:
             raise HTTPException(status_code=404, detail="Article not found")
+        condition = article_snapshot_filter(article, identity) if "geography_assessment" in review else identity
+        result = await collection.update_one(condition, {"$set": review_doc})
 
         if not result.acknowledged:
             raise HTTPException(status_code=500, detail="Could not confirm AI review persistence")
@@ -10577,6 +10667,7 @@ async def get_manual_review_articles(
         }
 
         projection.update({field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS})
+        projection["geography_assessment"] = 1
         total = await db.articles.count_documents(query)
         articles = await db.articles.find(query, projection).sort([
             ("publishedDate", -1),
@@ -10655,7 +10746,7 @@ async def get_archived_articles(
         # Get articles from main collection with archived flag (legacy system)
         legacy_archived = await db.articles.find(
             legacy_query,
-            {**{field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS}, "created_at": 1, "archived_at": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_created_at": 1}
+            {**{field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS}, "geography_assessment": 1, "created_at": 1, "archived_at": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_created_at": 1}
         ).sort([("archived_at", -1), ("publishedDate", -1)]).limit(fetch_cap).to_list(fetch_cap)
         
         for article in legacy_archived:
@@ -10669,7 +10760,7 @@ async def get_archived_articles(
         # Get articles from archived_articles collection (new system)
         new_archived = await db.archived_articles.find(
             collection_query,
-            {**{field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS}, "created_at": 1, "archived_at": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_created_at": 1}
+            {**{field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS}, "geography_assessment": 1, "created_at": 1, "archived_at": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_created_at": 1}
         ).sort([("archived_at", -1), ("publishedDate", -1)]).limit(fetch_cap).to_list(fetch_cap)
         
         for article in new_archived:
@@ -18289,12 +18380,13 @@ async def sync_rss_now(authorized: bool = Depends(get_admin_auth)):
                 
                 # Generate detailed content using Perplexity
                 logger.info(f"Generating content for: {title[:50]}...")
-                detailed_content = await perplexity_service.generate_article_content(
+                rewrite_result = await perplexity_service.generate_article_content_with_evidence(
                     title=title,
                     summary=original_content,
                     source=source,
                     source_url=source_url
                 )
+                detailed_content = rewrite_result.content
                 
                 # Strict quality gate: publish only full-length rewritten content
                 if len((detailed_content or "").strip()) < 1000:
@@ -18340,7 +18432,7 @@ async def sync_rss_now(authorized: bool = Depends(get_admin_auth)):
                     title=title,
                 )
                 article_doc = attach_manual_review_editorial_metadata(article_doc)
-                
+                attach_generated_geography(article_doc, rewrite_result)
                 await db.articles.insert_one(article_doc)
                 imported_count += 1
                 imported_titles.append(title[:60] + "...")

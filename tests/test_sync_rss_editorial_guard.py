@@ -2,6 +2,7 @@ import asyncio
 import inspect
 import os
 from copy import deepcopy
+from types import SimpleNamespace
 
 import pytest
 
@@ -55,6 +56,9 @@ class FakePerplexityService:
     async def generate_article_content(self, **kwargs):
         self.calls.append(kwargs)
         return self.content
+
+    async def generate_article_content_with_evidence(self, **kwargs):
+        return SimpleNamespace(content=await self.generate_article_content(**kwargs), geography_assessment=None)
 
 
 def candidate(**overrides):

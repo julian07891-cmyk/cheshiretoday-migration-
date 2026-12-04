@@ -156,6 +156,9 @@ class FakePerplexity:
             raise output
         return output
 
+    async def generate_article_content_with_evidence(self, **kwargs):
+        return SimpleNamespace(content=await self.generate_article_content(**kwargs), geography_assessment=None)
+
 
 def run_regeneration(monkeypatch, documents, outputs):
     articles = FakeArticles(documents)
@@ -244,7 +247,7 @@ def test_safe_long_rewrite_is_sanitized_and_saved_once(monkeypatch):
     assert len(perplexity.calls) == 1
     assert len(articles.updates) == 1
     query, update = articles.updates[0]
-    assert query == {"_id": "mongo-article-id"}
+    assert query == server.article_snapshot_filter(article(), {"_id": "mongo-article-id"})
     assert set(update) == {"$set"}
     saved = update["$set"]
     assert saved["content"] == safe_long_content(source_tail=False)
