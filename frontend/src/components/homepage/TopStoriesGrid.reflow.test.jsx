@@ -11,6 +11,7 @@ test.each(['', '/fixture.jpg'])('Top Stories keeps its four ordered links with i
     id: `fixed-${i}`, url: `/article/fixed-${i}/report`,
     title: `Story ${i}: ${'A long Cheshire business headline '.repeat(5)}`,
     category: 'Business', location: 'Chester', publishedDate: '2026-10-30T06:00:00Z', image,
+    primary_location: { kind: 'place', label: 'Chester', confirmation: 'manual', status: 'confirmed' },
   }));
   try {
     act(() => root.render(<MemoryRouter><TopStoriesGrid stories={stories} /></MemoryRouter>));

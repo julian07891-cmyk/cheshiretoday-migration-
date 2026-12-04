@@ -25,6 +25,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Calendar } from './ui/calendar';
 import { buildArticleUrl } from '../utils/articleUrl';
 import { getArticleImageDimensions } from '../utils/articleImageDimensions';
+import { getPrimaryLocationLabel, primaryLocationEditorState, primaryLocationConfirmationBasis } from '../utils/articlePrimaryLocation';
 import { CATEGORY_HUBS, getCategoryDisplayLabel } from '../config/publicHubs';
 import { runBulkArchive } from '../services/adminBulkArchive';
 import {
@@ -272,6 +273,9 @@ const AdminDashboard = ({ onBack }) => {
     scope: 'cheshire'
   });
   const [articleSubmitting, setArticleSubmitting] = useState(false);
+  const [primaryLocationEditor, setPrimaryLocationEditor] = useState(() => primaryLocationEditorState(null));
+  const primaryLocationBasis = primaryLocationConfirmationBasis(articleForm, primaryLocationEditor.kind, primaryLocationEditor.label);
+  const primaryLocationConfirmed = primaryLocationEditor.action === 'confirm' && primaryLocationEditor.basis === primaryLocationBasis;
 
   // Affiliate Product Management state
   const [affiliateProducts, setAffiliateProducts] = useState([]);
@@ -1449,6 +1453,7 @@ const AdminDashboard = ({ onBack }) => {
       if (response.ok && data.success && data.draft) {
         const draft = data.draft;
         setOpenAIRewriteDiagnostics(data);
+        setPrimaryLocationEditor(primaryLocationEditorState(article));
         setArticleForm({
           title: draft.title || article.title || '',
           summary: draft.summary || article.summary || '',
@@ -1585,6 +1590,7 @@ const AdminDashboard = ({ onBack }) => {
 
   // Manual Article Creation/Edit functions
   const resetArticleForm = () => {
+    setPrimaryLocationEditor(primaryLocationEditorState(null));
     setArticleForm({
       title: '',
       summary: '',
@@ -1612,6 +1618,7 @@ const AdminDashboard = ({ onBack }) => {
 
   const handleEditArticle = (article, origin = 'articles') => {
     setOpenAIRewriteDiagnostics(null);
+    setPrimaryLocationEditor(primaryLocationEditorState(article));
     setArticleForm({
       title: article.title || '',
       summary: article.summary || '',
@@ -1634,6 +1641,10 @@ const AdminDashboard = ({ onBack }) => {
   const handleSubmitArticle = async (e) => {
     e.preventDefault();
     if (articleSubmitting) return;
+    if (['edit', 'confirm'].includes(primaryLocationEditor.action) && !primaryLocationConfirmed) {
+      toast({ title: 'Confirm primary location', description: 'Review the complete final article and original source, then confirm the location, keep the stored value or explicitly clear it.', variant: 'destructive' });
+      return;
+    }
     setArticleSubmitting(true);
 
     if (articleEditorOrigin === 'manual_review') {
@@ -1662,6 +1673,11 @@ const AdminDashboard = ({ onBack }) => {
         ...articleForm,
         tags: articleForm.tags.split(',').map(t => t.trim()).filter(t => t)
       };
+      if (editingArticle) payload.expected_revision = editingArticle.admin_edit_revision;
+      if (primaryLocationEditor.action === 'clear') payload.primary_location = null;
+      if (primaryLocationConfirmed) payload.primary_location = {
+        kind: primaryLocationEditor.kind, label: primaryLocationEditor.label, confirm: true,
+      };
       const dimensions = getArticleImageDimensions(articleForm);
       if (dimensions) payload.image_dimensions = dimensions;
       else delete payload.image_dimensions;
@@ -1683,10 +1699,12 @@ const AdminDashboard = ({ onBack }) => {
           description: editingArticle ? "Your changes have been saved" : "New article published successfully"
         });
         setShowAddArticle(false);
+        const savedPayload = { ...payload };
+        delete savedPayload.expected_revision;
         const savedArticle = {
           ...(editingArticle || {}),
+          ...savedPayload,
           ...(data.article || {}),
-          ...payload,
           id: data.article?.id || editingArticle?.id,
           mongo_id: data.mongo_id || data.article?.mongo_id || editingArticle?.mongo_id,
           publishedDate: data.article?.publishedDate || editingArticle?.publishedDate || new Date().toISOString(),
@@ -1697,7 +1715,7 @@ const AdminDashboard = ({ onBack }) => {
         setArticles(prev => [savedArticle, ...prev.filter(a => a.id !== savedArticle.id)]);
         fetchManualReviewArticles({ queueAfterCurrent: true });
         if (data.restored_from_manual_review) {
-          setManualReviewArticles(prev => prev.filter(a => a.id !== savedArticle.id));
+          setManualReviewArticles(prev => prev.filter(a => a.id !== savedArticle.id && a.id !== editingArticle?.id));
           fetchArchivedArticles();
           fetchArticleStats();
           toast({
@@ -4492,14 +4510,14 @@ const handleDeleteArticle = async (articleId) => {
                             >
                               {article.source || 'Unknown source'}
                             </span>
-                            {article.location && (
+                            {getPrimaryLocationLabel(article) && (
                               <>
                                 <span className="shrink-0">•</span>
                                 <span
                                   data-testid={`manual-review-locality-${article.id}`}
                                   className="min-w-0 max-w-full break-words whitespace-normal"
                                 >
-                                  {article.location}
+                                  {getPrimaryLocationLabel(article)}
                                 </span>
                               </>
                             )}
@@ -6477,6 +6495,39 @@ const handleDeleteArticle = async (articleId) => {
                 />
               </div>
             </div>
+
+            <fieldset className="min-w-0 space-y-3 rounded-lg border p-3" data-testid="article-primary-location">
+              <legend className="px-1 text-sm font-medium">Verified primary story location</legend>
+              <p className="text-xs text-muted-foreground">Review the complete article and original source. This describes the story, not its catchment or town-hub routing. No location is inferred here.</p>
+              <p className="break-words text-xs text-muted-foreground" data-testid="primary-location-status">
+                Stored: {editingArticle?.primary_location === null ? 'deliberately cleared' : getPrimaryLocationLabel(editingArticle) || (editingArticle?.primary_location ? 'needs review / not verified' : 'not assessed')}.
+                {primaryLocationEditor.action === 'clear' ? ' Will be cleared on save.' : ' Rewrites require review; an unchanged location is preserved on unrelated edits.'}
+              </p>
+              <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="min-w-0 space-y-1">
+                  <Label htmlFor="primary-location-kind">Coverage</Label>
+                  <select id="primary-location-kind" className="h-10 w-full min-w-0 rounded-md border bg-background px-2 text-sm" value={primaryLocationEditor.kind}
+                    onChange={e => setPrimaryLocationEditor({ ...primaryLocationEditor, kind: e.target.value, action: 'edit', basis: '' })}>
+                    <option value="place">Town, village or place</option><option value="countywide">Countywide</option><option value="national">National</option><option value="multiple">Multiple primary places</option>
+                  </select>
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <Label htmlFor="primary-location-label">Verified place or area</Label>
+                  <Input id="primary-location-label" maxLength={80} value={primaryLocationEditor.label} placeholder="e.g. Astbury or Cheshire-wide"
+                    onChange={e => setPrimaryLocationEditor({ ...primaryLocationEditor, label: e.target.value, action: 'edit', basis: '' })} />
+                </div>
+              </div>
+              <label className="flex min-h-11 items-start gap-2 text-sm" htmlFor="primary-location-confirm">
+                <input id="primary-location-confirm" type="checkbox" className="mt-1 shrink-0" checked={primaryLocationConfirmed}
+                  disabled={!primaryLocationEditor.label.trim()} onChange={e => setPrimaryLocationEditor({ ...primaryLocationEditor, action: e.target.checked ? 'confirm' : 'edit', basis: e.target.checked ? primaryLocationBasis : '' })} />
+                <span>I have reviewed the complete final article and original source and confirm this as its primary geographical subject.</span>
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="outline" size="sm" onClick={() => setPrimaryLocationEditor(primaryLocationEditorState(editingArticle))}>Keep stored location</Button>
+                <Button type="button" variant="outline" size="sm" onClick={() => setPrimaryLocationEditor({ kind: 'place', label: '', action: 'clear', basis: '' })}>Clear verified location</Button>
+              </div>
+              <p className="text-xs text-muted-foreground">Unknown geography has no public location label. Use Cheshire-wide only for verified wider-area coverage. Saving does not change town-hub routing.</p>
+            </fieldset>
 
             {/* Source and Source URL */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

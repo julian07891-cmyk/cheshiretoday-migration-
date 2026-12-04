@@ -9,10 +9,14 @@ from types import SimpleNamespace
 from typing import List, Optional
 import uuid
 import sys
+import json
+import hashlib
+import unicodedata
+from typing import Literal
 
 from bson import ObjectId
 from fastapi import HTTPException
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, StrictBool, field_validator
 import pytest
 
 
@@ -31,15 +35,20 @@ def runtime(monkeypatch):
         get_article_priority_location=lambda *_: None,
     ))
     source = ast.parse((ROOT / 'backend/server.py').read_text())
-    names = {'ArticleImageDimensions', 'ManualArticleCreate',
+    names = {'ArticleImageDimensions', 'ManualArticleCreate', 'PrimaryLocationConfirmation',
+             'article_edit_revision', 'article_snapshot_filter', 'apply_primary_location_transition',
              'matching_article_image_dimensions', 'create_manual_article', 'update_article'}
-    nodes = [deepcopy(node) for node in source.body if getattr(node, 'name', '') in names]
-    assert {node.name for node in nodes} == names
+    constants = {'ARTICLE_EDIT_SNAPSHOT_FIELDS', '_PRIMARY_LOCATION_OMITTED'}
+    nodes = [deepcopy(node) for node in source.body if getattr(node, 'name', '') in names or
+             isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in constants for t in node.targets)]
+    assert {getattr(node, 'name', '') for node in nodes} >= names
     for node in nodes:
-        node.decorator_list = []
+        if hasattr(node, 'decorator_list'): node.decorator_list = []
     namespace = dict(BaseModel=BaseModel, Field=Field, Optional=Optional, List=List,
                      datetime=datetime, timezone=timezone, uuid=uuid, ObjectId=ObjectId,
                      HTTPException=HTTPException, logger=logging.getLogger('image_dimensions'),
+                     json=json, hashlib=hashlib, unicodedata=unicodedata, Literal=Literal,
+                     StrictBool=StrictBool, field_validator=field_validator,
                      Depends=lambda _: None, get_admin_auth=lambda: False,
                      normalise_manual_article_location=lambda value: value,
                      resolve_manual_article_image=lambda image, _source: image.strip())
@@ -79,6 +88,8 @@ def save(runtime, *, existing=None, resolved=None, **changes):
     runtime['db'] = SimpleNamespace(articles=collection)
     if resolved is not None:
         runtime['resolve_manual_article_image'] = lambda *_: resolved
+    if existing:
+        changes['expected_revision'] = runtime['article_edit_revision'](existing)
     endpoint = runtime['update_article'] if existing else runtime['create_manual_article']
     args = ('synthetic-id', request(runtime, **changes)) if existing else (request(runtime, **changes),)
     result = asyncio.run(endpoint(*args, authorized=True))

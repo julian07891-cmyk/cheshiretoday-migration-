@@ -6,6 +6,7 @@ import CompactArticleCard from './CompactArticleCard';
 const article = {
   id: 'delamere', title: 'Delamere Manor lunch raises £2,500 for Cheshire specialist education charity',
   category: 'Local News', location: 'Northwich', image: '/delamere.jpg',
+  primary_location: { kind: 'place', label: 'Northwich', confirmation: 'manual', status: 'confirmed' },
   image_dimensions: { url: '/delamere.jpg', width: 640, height: 800 },
   publishedDate: '2026-11-25T16:23:00Z', content: 'Local reporting.', url: '/article/delamere/lunch',
 };

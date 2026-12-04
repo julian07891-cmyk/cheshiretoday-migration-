@@ -13,6 +13,7 @@ import { Loader2 } from "lucide-react";
 import { getApiUrl } from "../utils/api";
 import { buildArticleUrl } from "../utils/articleUrl";
 import { getCategoryDisplayLabel } from "../config/publicHubs";
+import { getPrimaryLocationLabel } from "../utils/articlePrimaryLocation";
 import SubscribeSection from "../components/SubscribeSection";
 import { SubscribeInlineBanner } from "../components/JobsWidget";
 import CompactArticleCard from "../components/CompactArticleCard";
@@ -1251,13 +1252,13 @@ export default function ArticlePageV2({ categories }) {
                   <span className="text-emerald-700 dark:text-emerald-400">
                     {getCategoryDisplayLabel(article?.category, "Article")}
                   </span>
-                  {article?.location ? (
+                  {getPrimaryLocationLabel(article) ? (
                     <>
                       <span className="text-slate-300 dark:text-gray-600" aria-hidden="true">
                         •
                       </span>
                       <span className="text-slate-500 dark:text-gray-400">
-                        {article.location}
+                        {getPrimaryLocationLabel(article)}
                       </span>
                     </>
                   ) : null}
@@ -1433,7 +1434,7 @@ export default function ArticlePageV2({ categories }) {
                             image: a?.image,
                             image_dimensions: a?.image_dimensions,
                             category: a?.category,
-                            location: a?.town || a?.location || "Cheshire",
+                            primary_location: a?.primary_location,
                             publishedDate: a?.publishedDate || a?.published_at || a?.created_at,
                             readTime: a?.readTime || 3,
                             url: a?.url || buildArticleUrl(a),
@@ -1469,7 +1470,7 @@ export default function ArticlePageV2({ categories }) {
                             image: a?.image,
                             image_dimensions: a?.image_dimensions,
                             category: a?.category,
-                            location: a?.town || a?.location || "Cheshire",
+                            primary_location: a?.primary_location,
                             publishedDate: a?.publishedDate || a?.published_at || a?.created_at,
                             readTime: a?.readTime || 3,
                             url: a?.url || buildArticleUrl(a),

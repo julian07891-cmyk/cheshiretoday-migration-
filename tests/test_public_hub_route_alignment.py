@@ -680,7 +680,7 @@ def test_local_category_read_preserves_source_values_types_and_bounded_projectio
         assert set(read["projection"]) <= {
             "_id", "title", "content", "summary", "category", "author",
             "publishedDate", "image", "tags", "featured", "source",
-            "source_url", "scope", "is_local_source", "force_live",
+            "source_url", "scope", "is_local_source", "force_live", "primary_location",
         }
 
 

@@ -4,6 +4,7 @@ import { Clock, BookOpen } from "lucide-react";
 import { buildArticleUrl } from "../../utils/articleUrl";
 import ArticleCardImage from "../ArticleCardImage";
 import { getCategoryDisplayLabel } from "../../config/publicHubs";
+import { getPrimaryLocationLabel } from "../../utils/articlePrimaryLocation";
 
 const safeText = (value) => (typeof value === "string" ? value : "");
 
@@ -48,7 +49,7 @@ export default function TopStoriesGrid({ stories = [] }) {
           safeText(story.displayCategory).trim() ||
           safeText(story.category).trim() ||
           "Top story");
-        const location = safeText(story.location).trim();
+        const location = getPrimaryLocationLabel(story);
         const published = formatDate(story.publishedDate);
         const readTime = calculateReadTime(story.content || story.summary || "");
 

@@ -3,6 +3,7 @@ import { Clock, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ArticleCardImage from './ArticleCardImage';
 import { getCategoryDisplayLabel } from '../config/publicHubs';
+import { getPrimaryLocationLabel } from '../utils/articlePrimaryLocation';
 
 const CompactArticleCard = ({
   article,
@@ -66,8 +67,7 @@ const formatDate = (dateString) => {
     const Wrapper = mobileCompact ? Link : 'article';
     const category =
       getCategoryDisplayLabel(String(article?.displayCategory || article?.category || "").trim());
-    const location =
-      String(article?.town || article?.location || "").trim();
+    const location = getPrimaryLocationLabel(article);
 
     return (
       <Wrapper

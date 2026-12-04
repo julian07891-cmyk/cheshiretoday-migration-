@@ -115,6 +115,7 @@ def test_manual_update_returns_existing_canonical_mongo_id_without_changing_iden
             _manual_article(
                 title="Corrected and restored article",
                 content="Corrected verified content about Chester.",
+                expected_revision=server.article_edit_revision(existing),
             ),
             authorized=True,
         )
@@ -123,6 +124,6 @@ def test_manual_update_returns_existing_canonical_mongo_id_without_changing_iden
     assert result["mongo_id"] == str(mongo_id)
     assert result["article_id"] == article_uuid
     assert result["restored_from_manual_review"] is True
-    assert articles.updated[0] == {"id": article_uuid}
+    assert articles.updated[0] == server.article_snapshot_filter(existing, {"id": article_uuid})
     assert "id" not in articles.updated[1]["$set"]
     assert "_id" not in articles.updated[1]["$set"]

@@ -7375,3 +7375,815 @@ Maintain seven-day Top Stories freshness, strict newest-first Latest and 40/40/2
 Production scheduler remains operationally ACTIVE as last verified, not freshly
 requeried during this offline task. QA-OPS-001 remains HIGH OPEN. Preserve the
 unresolved 22 November batch-3 qualification. Stop after the candidate report.
+
+### 2026-12-03 — Category display-label release pushed; live acceptance HOLD
+
+Owner visually approved and authorised release of exact commit
+`6b424518810daf147ac18ea7f779af13f0649638`, parent
+`e12949a648c980f3d86555b2562fef7759bf2e45`. Pre-flight verified all 20 approved
+working/committed file hashes, clean worktree and empty staging, and exact GitHub
+production parent. Safari Render showed that parent Live at
+`dep-dc8hdrcipgvc73c10vsg`, Auto-Deploy On Commit, one configured instance and no
+conflicting deployment. Existing 340-test evidence, overlapping 46/46 follow-up,
+successful build, 22 screenshots and Peirce/Gauss reviews were preserved; no tests
+or builds were repeated.
+
+Authenticated Admin verification and activity reads returned HTTP 200. Snapshot
+at `2026-12-03T09:18:19.235040+00:00` was known/ok with all eight covered active
+operation counters zero. Scope remains process_local/all_instances_covered=false:
+this is a bounded observation, not a distributed lock or guarantee against later
+work starting. Scheduler freshly reported running=true and eight jobs: operationally
+ACTIVE before release. No scheduler configuration was changed.
+
+One normal fast-forward push advanced full-scrape-prod from e12949a to 6b42451.
+Fresh post-push git ls-remote verified
+`6b424518810daf147ac18ea7f779af13f0649638`. No force push or manual/duplicate Render
+deployment was triggered. Immediately afterwards Safari became inaccessible with
+`cgWindowNotFound`; reacquiring Safari failed with the same error. Owner was asked
+to unlock the Mac and restore a normal Safari window.
+
+Release status is HOLD for Render/live acceptance, not a failed or rolled-back
+push. The new automatic deployment ID, status and Live source have not yet been
+observed. No live category-label, Admin/editor, navigation or responsive acceptance
+is claimed for this release. Do not repeat the push; after access is restored,
+observe the existing automatic deployment and complete only outstanding acceptance.
+Category-programme closure/discretionary-development freeze remains pending that
+successful live acceptance. Preserve all outstanding operational/security findings.
+
+All previous 491,177 documentation bytes, SHA-256
+`09b73a6f86364cdb23c98f7dd397d11fae8d4db3b938035620dbd140f3d49b56`,
+are preserved as an exact prefix and in the private local release before-image.
+Only this checkpoint remains uncommitted; staging is empty. No documentation-only
+deployment. No production article, subscriber, payment, category or configuration
+mutation; no suspended scheduler-worktree access. Preserve 40/40/20, all public/Admin
+safeguards, unresolved 22 November batch-3 qualification, physical-iPhone acceptance
+limitations and the separately deferred SEO-renderer escaping security concern.
+QA-OPS-001 remains HIGH OPEN. Last confirmed scheduler state is operationally ACTIVE
+before release; post-deployment state is not yet verified.
+
+### 2026-12-03 — Final category display-label release accepted; programme closed
+
+Resumed the existing HOLD without repeating its push. Actual refreshed Safari
+Render Deploys/detail views verified exact source
+`6b424518810daf147ac18ea7f779af13f0649638` as Deploy succeeded|Live in
+`dep-dc8j814s728c73882l10`. Render displayed Auto-Deploy, 3 December 2026 09:19:00
+UTC and duration 2m 30s. The deployment list showed this release Live above its
+expected parent, with no observed conflicting build/queue. GitHub was already
+verified at the approved SHA by the preserved post-push check. No second push,
+manual deployment, duplicate deployment, rollback or additional implementation.
+
+Authenticated production Admin access succeeded after an ordinary refresh; no
+new credentials or authentication workaround was used. Bounded actual Mac Safari
+acceptance, including configured 1440/390 desktop/responsive widths and light/dark
+appearance, confirmed:
+
+* Published rows: initial loaded 50 comprised Local 38, UK 2, Business 7,
+  Finance 1 and AI & Tech 2. All seven existing filters/count scopes remained.
+* The Huawei article's editor displayed AI & Tech while its explicit stored-value
+  diagnostic remained `Tech`. Preferred options and legacy editorial options
+  remained accessible. The editor was cancelled without saving or choosing a new
+  category. Overview statistics intentionally still show separate raw categories,
+  including Local News, UK News, Tech, Tax, Money, Property and historical values.
+* Load More retained 100 rows and the initial 50 in identical order beyond the
+  debounce. Loaded counts were Local 76, UK 5, Business 10, Finance 6, AI & Tech 3,
+  Legacy / Other 0. Finance showed six Finance-labelled rows. Select all loaded
+  correctly reported 100 total, six visible and 94 category-hidden, with the full
+  selection warning. It was cleared without a bulk operation. Final refreshed
+  state had 50 rows and zero selection; existing search/pagination/request logic
+  and retrieval limits were not modified or instrumented.
+* The existing bounded Manual Review page displayed 100 labels: Local 53,
+  AI & Tech 21, UK 13, Business 12, Finance 1. Existing review controls remained.
+  The initial Archive page displayed UK, Finance, Business and AI & Tech labels
+  with its existing draft/risk-review/restore controls. None was activated.
+* Homepage/shared cards, expanded article More Stories and Further reading,
+  all five category hubs, Wilmslow town hub, header search and the live AI
+  productivity guide displayed their appropriate preferred labels. Existing
+  Business & Finance/AI Pulse section branding remains distinct. Town category
+  Local and the separate Local source/scope badge remain intentionally separate.
+* Search for Huawei returned its correctly labelled canonical article link;
+  following it opened the expected article. Article canonical and og:url both
+  matched the existing full article URL. Its Share menu retained device,
+  Facebook, WhatsApp, email and copy-link options; no sharing option was executed.
+  The live guide contained its full comparison content, not the earlier summary
+  fixture alone. No merchant affiliate link was followed.
+* Header/navigation, related-reader content, newsletter positions, advertising
+  placements/from-GBP15 house copy, paired desktop cards and mobile arrangement
+  remained intact. The saved Delamere comparison shows all four people complete
+  head-to-foot beside the surrounding paired cards. No image/layout code changed;
+  retain controlled landscape cropping, natural-height minimum and the accepted
+  horizontal-cropping limitation. No new visible clipping/overlap/overflow was
+  established. Current Top Stories remained recent; Hero/Latest selection logic
+  and 40/40/20 were unchanged. Newly published content is not attributed to this
+  presentation-only release.
+
+These are bounded live samples, not a complete production category census or a
+new persistence audit. Unobserved aliases, missing/unknown values, mutation/save
+semantics and stale-response cases retain the accepted inert regression/source
+evidence; no real article was saved to retest them. No live publication, archive,
+maintenance, send, subscription or other operational mutation control was used.
+Safari Inspector was used only for existing DOM observations/navigation/scrolling
+where native accessibility omitted controls; no production request interception,
+React-state replacement, temporary styling or response manipulation was used.
+
+Final authenticated activity read at `2026-12-03T10:11:49.467194+00:00` returned
+HTTP 200, known/ok, all eight covered counters zero. Scope remains process_local,
+not distributed coverage. Scheduler freshly reported running=true with eight
+jobs: operationally ACTIVE after release. No configuration change or scheduler
+resumption was performed.
+
+27 valid actual Safari captures and observation records are preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/category-display-labels-20261203/release-20261203/final-live-20261203`.
+One invalid responsive-width automation capture is explicitly excluded from
+acceptance; the intended width was restored and recaptured. At observed desktop
+1439px and mobile 390px/389px, root width equalled viewport width. Mac Safari's
+75% responsive rounding is not physical-device evidence. Physical-iPhone acceptance
+remains outstanding; it was not replaced by a responsive-preview claim.
+
+All previous 494,091 documentation bytes, including the HOLD, SHA-256
+`a3453758dd8667375ab3a8f253056731061391a187e25eb55534418ddee1922e`,
+remain this append's exact prefix and are separately backed up. Preserve the
+approved 20-file commit/hash manifest, 340-test selection, overlapping 46/46 Admin
+follow-up, successful build, original 22 screenshots, original RED regression and
+Peirce/Gauss reviews. No tests/builds were repeated. Original unfinished work and
+protected metadata remain preserved; suspended scheduler worktrees were not
+accessed. Only documentation remains uncommitted; staging is empty. No
+documentation-only deployment.
+
+Release verdict: qualified PASS within this recorded live/fixture evidence scope;
+the previous access HOLD is resolved. Close the category-consistency improvement
+programme and freeze discretionary development. Return to commercial performance
+observation ahead of the 4 December 2026 business review (existing indexing trial
+stored-status observation and Safestore performance, not a repeated indexing
+request or artificial affiliate click). No further investigation or implementation
+is initiated by this closure. Maintain 40/40/20; direct advertiser outreach remains
+deferred and Facebook content stays in its separate project.
+
+Preserve all outstanding operational/security findings, especially QA-OPS-001
+HIGH OPEN, the deferred SEO-renderer escaping concern, the unresolved 22 November
+batch-3 qualification and physical-iPhone limitations. Scheduler remains
+operationally ACTIVE. No category migrations, stored-value changes, backend/importer
+normalisation, related-story retrieval changes or broader taxonomy work.
+
+## 4 December 2026 — commercial performance observation (read-only, qualified)
+
+Owner-authorised commercial review only. Accepted production remains
+`6b424518810daf147ac18ea7f779af13f0649638`, accepted Render deployment
+`dep-dc8j814s728c73882l10`; this review did not deploy or independently re-audit
+Render. Release worktree HEAD is the accepted commit, detached; staging is empty.
+Before this append, its sole dirty file was this documentation, including the
+preserved release HOLD and final live-acceptance closure. Preserve all 501,218
+previous bytes as the exact prefix, SHA-256
+`c2da35c7c04376cf7d70364ec72ffdc10a0f47be4e6513fd5e853ab6260881e2`.
+An identical before-copy and new dashboard evidence are preserved in
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Commercial-Reviews/20261204`.
+
+Existing commercial baselines, newsletter reporting definitions and accepted
+27–29 November decisions were reviewed before collection. Peirce independently
+reviewed existing report contracts and the arithmetic/interpretation; Gauss
+searched the permitted preserved commercial records for the exact Safestore
+tracking URL, prior network figures and December targets. No complete equivalent
+27–29 November GA metric table, exact self-storage Facebook UTM URL or explicitly
+December-dated numerical traffic/revenue/acquisition targets were recovered.
+Do not invent these or substitute the generic article social_publishing campaign.
+The owner's verified pre-promotion Safestore baseline remains zero clicks,
+conversions and commission; current network comparison is access-qualified below.
+
+### GA4 — actual authenticated Safari reports
+
+Property cheshiretoday.co.uk, business-objectives reports. All dates below are
+inclusive report-calendar dates, excluding the incomplete current day, 4 December.
+Property timezone was not independently verified; do not silently convert these
+to another timezone. Reports stated 100% of available data, not 100% of all actual
+site traffic. Recent complete calendar days may still be processed by GA4.
+
+| Complete period | Active users | Sessions | Returning users | Engaged sessions | Engagement rate | Avg engagement/session | Avg engagement/active user |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 27 Nov–3 Dec (7 days) | 296 | 326 | 14 | 134 | 41.10% | 23s | 26s |
+| 6 Nov–3 Dec (28 days) | 567 | 657 | 26 | 242 | 36.83% | 22s | 25s |
+| 5 Sep–3 Dec (90 days) | 1,123 | 1,304 | 37 | 559 | 42.87% | 19s | 22s |
+| 1–3 Dec (December MTD complete days) | 159 | 174 | 7 | 76 | 43.68% | 26s | 29s |
+| 20–26 Nov (separate previous week) | 39 | 60 | 7 | 28 | 46.67% | 24s | 37s |
+
+The UI labels were Average online session engagement and Average online active
+user engagement time respectively: their denominators differ. Returning users
+are the existing reported metric, not total minus new users or cohort retention.
+For clarity, total users were 297/568/1,126/161 for 7/28/90 days/December MTD;
+new users were 291/559/1,122/157. Active and total users are not interchangeable.
+
+The non-overlapping week comparison is sessions 60→326 (+443.33%), active users
+39→296 (+658.97%), engaged sessions 28→134 (+378.57%) and returning users 7→14.
+Engagement rate declined 5.57 percentage points, session engagement 24→23s.
+Do not describe the overlapping 7/28/90-day windows as successive growth periods,
+sum their users, infer cohort retention, or project three December days to a month.
+Equivalent numerical comparison with the unrecovered November baseline is UNKNOWN.
+
+Session-channel rows as displayed:
+
+| Channel | 7-day sessions | 28-day sessions | 90-day sessions | 1–3 Dec sessions |
+| --- | ---: | ---: | ---: | ---: |
+| Organic Social | 295 | 544 | 834 | 162 |
+| Direct | 17 | 62 | 354 | 6 |
+| AI Assistant | 14 | 49 | 103 | 6 |
+| Unassigned | 9 | 10 | 13 | 9 |
+| Referral | not displayed | not displayed | 4 | not displayed |
+| Organic Search | not displayed | not displayed | 3 | not displayed |
+
+These are literal UI rows, not a reconciled accounting partition. In particular,
+28-day channel rows total 665 against the displayed report total 657; December
+rows total 183 against 174. The 7-day rows total 335 against 326. Preserve these
+differences (90-day rows also total 1,311 against 1,304) rather than correcting
+the provider figures or claiming a cause.
+The UI's Organic Social share was 82.80% for 28 days and 90.49% for seven days.
+No new analytics investigation or implementation is authorised by the discrepancy.
+
+The 28-day source/medium table displayed facebook/social 217 sessions,
+facebook.com/referral 190, m.facebook.com/referral 76, lm.facebook.com/referral 51,
+l.facebook.com/referral 7, en-gb.facebook.com/referral 1 and
+mobile.facebook.com/referral 1: 543 displayed Facebook-source sessions, versus
+544 on the channel row. chatgpt.com/ai-assistant displayed 49 sessions. These
+source rows have differing engagement (facebook/social 45.16%, facebook.com
+18.42%, m.facebook.com 1.32%); no causal explanation is established.
+The existing social_publishing campaign reported 217 sessions/98 engaged
+sessions/45.16% engagement/24s per session. It is not verified as the Safestore
+campaign. Known QA/operator use exists in the accepted project history, but the
+exact internally generated traffic and internal-exclusion configuration are
+UNKNOWN. Direct, desktop and ChatGPT traffic must not simply be declared wholly
+internal or wholly independent readership.
+
+28-day devices, active-user denominator: mobile 415 (73.19%), desktop 135
+(23.81%), tablet 17 (3.00%). Mobile produced 215 engaged sessions, desktop 24,
+tablet 3. Device counts do not establish unique independent human readership.
+
+Top 15 article landing pages by 28-day sessions, excluding homepage, guides and
+(not set); these are sessions beginning on the article, not page views:
+
+| Article | Sessions | Active users | Avg engagement/session |
+| --- | ---: | ---: | ---: |
+| Crewe cattery redevelopment/convenience store | 80 | 78 | 21s |
+| Crewe regeneration plans taken to No 10 North | 78 | 74 | 31s |
+| Reaseheath illuminated Christmas tractor parade, Nantwich | 70 | 68 | 23s |
+| Wilmslow Tavern GBP270k investment/reopening | 56 | 50 | 12s |
+| David Lloyd near Nantwich/100 proposed jobs | 50 | 49 | 15s |
+| Two Cheshire markets/Britain's Favourite Market 2027 | 42 | 42 | 19s |
+| Macclesfield town-centre flats left vacant | 27 | 27 | 14s |
+| Vendeze farm shop, former Knutsford bank | 25 | 23 | 12s |
+| Knutsford M6 services survey | 18 | 18 | 1s |
+| Wilmslow Christmas lights programme | 18 | 17 | 11s |
+| Booths Park GBP1.6m revamp | 17 | 17 | 13s |
+| Wilmslow primary school/British Sign Language | 12 | 12 | 1s |
+| Speedy Freight customer-service award | 12 | 12 | 9s |
+| Hickory's Smokehouse Poynton refurbishment | 10 | 10 | 1s |
+| Knutsford Santa parade | 9 | 9 | 8s |
+
+Exact canonical landing paths and report dates are in the preserved top-25 report
+observation; titles above are concise identifiers, not new headline edits.
+December's Crewe regeneration 78 and Reaseheath parade 70 sessions account for
+148/174 sessions (85.06%), not 148 unique people. Need Golf had four 28-day
+landing sessions (43s average) and the Bank of England rate article eight (1s).
+Local business, planning and practical community stories dominate this observed
+landing list. Publishing volume, exposure and reliable full-category engagement
+denominators are unavailable: do not declare Local/Business/Finance/AI & Tech
+effectiveness from these raw totals or change the 40/40/20 strategy.
+
+GA4 recorded no key events or revenue in these reports. Its 28-day generic click
+event was 15 events/13 users, form_start 14/one user, social_click one/one and
+sponsored_placement_click one/one. Generic clicks are not established affiliate
+merchant clicks; form starts are not signups or enquiries. Absence of a signup
+key event is not proof of zero acquisition. Backend signup reporting remains
+authoritative; no conversion instrumentation was added or changed.
+
+### Google Search Console — stored evidence, no new indexing request
+
+Authenticated domain property. Page-indexing report last updated 30 November,
+so these are delayed report counts, not a live URL census:
+
+| Metric | Accepted 27 Nov baseline | Observed 4 Dec report |
+| --- | ---: | ---: |
+| Indexed | 1 | 1 |
+| Crawled, currently not indexed | 1,418 | 1,059 |
+| Discovered, currently not indexed | 522 | 518 |
+
+Other report reasons: noindex 125, not found 3, redirect 3, alternative proper
+canonical 2, soft404 zero and Google-chose-different-canonical zero. Reasons sum
+to 1,710 not-indexed URLs. The reductions of 359 and four are not evidence of
+indexing success: indexed remains one; URL churn/reporting changes are not
+investigated or assigned a cause here.
+
+Web search performance, report last updated 3.5 hours before observation:
+28 days actually 4 November–1 December: zero clicks, 95 impressions, CTR 0%,
+average position 90.9. Three months actually 2 September–1 December: zero
+clicks, 352 impressions, CTR 0%, position 82.9. These are not GA's end-3-December
+windows, nor a precise 90-day GSC comparison. Only the homepage appears in the
+28-day pages table (95 impressions, zero clicks). Leading 28-day queries:
+cheshire 52 impressions, malware cheshire 23, chechire 4, cheshire news 2,
+chesire 2, cheshire newspaper/cheshire today/cheshire online/ch2 4hu/cheshire
+times one each, all zero clicks. There were 14 visible query rows overall;
+anonymised query coverage need not reconcile to impression totals. Query text
+alone is not evidence of a security incident. No crawler diagnosis was repeated.
+
+Sitemap table: sitemap.xml Success, submitted/read 10 November, 526 discovered
+pages; news-sitemap.xml Success, submitted 12 July, last read 30 November,
+nine discovered pages. No sitemap was submitted or resubmitted.
+
+The scheduled 4 December stored inspection of
+`https://cheshiretoday.co.uk/guides/best-virtual-office-services-small-business-uk`
+was completed: URL is not on Google; Page is not indexed: URL is unknown to
+Google. No referring sitemaps detected, no referring page, last crawl N/A,
+crawl/page-fetch/indexing permissions and declared/selected canonicals N/A.
+N/A is unavailable stored evidence, not a confirmed technical prohibition.
+The 27 November request is not proof of indexing; no request, live test or
+rendering investigation was repeated. This trial has not demonstrated indexing
+success as of the stored observation.
+
+### Affiliate, newsletter and advertising observations and access limits
+
+Awin's official dashboard opened to its sign-in screen. Owner-local sign-in was
+requested without credentials; not restored during the completed evidence
+collection. Current joined programmes, Safestore clicks, transactions/qualifying
+leads, pending/approved/declined commission and payments are therefore UNKNOWN,
+not zero. Historical approval/inventory and the zero pre-promotion baseline do
+not establish current status. No programme application or merchant link click.
+
+The self-storage guide had ten sessions/nine active users/nine new users and 3s
+average engagement per session in both 6 November–3 December and the isolated
+27 November–3 December window. Its path is
+`/guides/best-self-storage-services-uk-home-business`. Those are guide landings,
+not proven campaign-attributable visits, affiliate outbound clicks, leads or
+revenue. The exact previously recorded campaign UTM URL was not recovered in the
+permitted records; no replacement or generic social_publishing attribution was
+invented. Ten unattributed visits are too sparse to conclude commercial failure
+or justify paid promotion, programme changes or guide redevelopment.
+
+Admin authentication had expired to the existing login screen. Owner-local
+sign-in was requested; no bypass or credential extraction. Genuine newsletter
+acquisition since the prior review and from 1 December, current signup-funnel
+outcomes, current external advertising enquiries and current paid placement
+counts are UNKNOWN. No subscriber list/census/cleanup or provider suppression
+query was run. No test signup or newsletter send occurred.
+
+Existing code/report-contract review establishes the safe future interpretation,
+not fresh production counts: signup_funnel.available=false means unavailable;
+created is a new public-signup record, existing is a repeat attempt (including
+inactive addresses), not a reactivation. Created/(created+existing+failed) is
+the funnel conversion denominator; invalid-validation requests are excluded,
+best-effort reporting may undercount and there is no historical backfill or
+test-exclusion guarantee. Public-route organic_website denotes route, not
+verified human identity. Imports/reactivations and a test-excluded December
+cohort cannot be inferred from this aggregate. The existing weekly summary
+does not provide arbitrary historical newsletter date windows. Do not call the
+payment-status GET as a read-only report: it can update records/send confirmation.
+
+Stripe remained authenticated. Fresh Home overview All time (23 January–4
+December 2026) showed GBP0.00 gross volume, GBP0.00 net volume, GBP0.00 balance
+and Payments No data. The prior rolling-seven-day overview also showed gross
+and net GBP0.00, including current-day time, and the Transactions page presented
+its empty initial collection state. This establishes no recorded Stripe revenue
+in the displayed account, including December to observation, not the absence of
+off-platform cash/invoicing or all external commitments. Historical Workbench
+output already present in the tab was not treated as a fresh query/result.
+Current standard Checkout-session counts were not freshly established and
+remain UNKNOWN; no Checkout/payment-status request or charge was created.
+
+Compare the preserved 29 November readiness snapshot only within its scope:
+then zero external enquiries were seen, four active house-guide placement rows,
+six expired rows and no live paid customer campaign; two historical GBP49
+internal-test sessions were expired/unpaid, zero open sessions then. Those are
+not four paying advertisers or current session counts. Current enquiry/campaign
+changes and external-vs-test classification await authenticated existing reports.
+The packages remain GBP15/29/59 per 30 days, no VAT currently charged, upfront,
+no automatic renewal, no price change. No house/test activity counted as revenue.
+
+### Commercial interpretation and next seven days (recommendations only)
+
+December MTD has 159 active users, 174 sessions, seven returning users and 76
+engaged sessions over three complete days. Stripe revenue is GBP0; affiliate
+revenue and genuine newsletter acquisition are UNKNOWN. No explicit agreed
+December numerical traffic, acquisition or revenue target was located, so
+on/off-target status is UNKNOWN. The earlier aspiration of ten paying local
+businesses has no verified December deadline and direct outreach is deferred;
+it is neither current customers nor a revenue achievement.
+
+1. Prioritise evidence-led, genuinely new follow-ups on the successful Cheshire
+   business/planning/community themes, with useful existing contextual links.
+   Normal editorial work only; preserve 40/40/20 and avoid recycled non-updates.
+   Distribution preparation remains in the separate Facebook project.
+2. Use the existing newsletter destination and consent-preserving signup options
+   in appropriate editorial journeys; after owner-local Admin access, inspect
+   existing created/existing/failed aggregates before claiming acquisition gains.
+   No form redevelopment, tracking project, test subscription or cleanup.
+3. Complete owner-local Awin access and recover the original promotion tracking
+   record, then compare actual Safestore merchant clicks/leads/commission with
+   the zero baseline. Keep it a small organic observation, with no artificial
+   clicks, paid promotion or new programme. Continue stored indexing observation
+   without another request or broad SEO development.
+
+Highest-value content action: commission one useful, verified follow-up to a
+high-performing local business/planning story, not more discretionary development.
+Immediate evidence dependency for a complete revenue/acquisition conclusion is
+owner-local Awin/Admin sign-in; inaccessible sections are not certified passes.
+
+Peirce's numerical review confirmed weekly growth calculations, denominator and
+retention caveats, source/channel non-reconciliation, sparse campaign evidence
+and the distinction between Stripe revenue and unknown off-platform receipts.
+Gauss confirmed the preserved-record/target limitations. The primary reconciled
+their findings against actual saved dashboard observations; no inferred figures
+were substituted for unknowns.
+
+No implementation, database mutation, subscriber change, artificial click,
+newsletter send, indexing request, test, build, commit, push or deployment.
+No scheduler-development worktree accessed. Original unfinished-work status and
+protected .git index/config hashes remain identical to the task-start identities.
+Only this append changes the release worktree. Discretionary development remains
+frozen; preserve accepted website/category/header/sharing/Admin/image functionality,
+seven-day Top Stories freshness, strict newest-first Latest, existing advertising
+and 40/40/20. Scheduler remains operationally ACTIVE as last verified 3 December;
+it was not freshly rechecked through the expired Admin session or reconfigured.
+QA-OPS-001 remains HIGH OPEN. Preserve the unresolved 22 November batch-3
+qualification, deferred security findings and physical-iPhone acceptance limits.
+Commercial review completed with the explicit dashboard-access and attribution
+qualifications above; no follow-on investigation or operational action executed.
+
+## 4 December 2026 — Stage 1 manual location assignment pre-flight HOLD
+
+Owner authorised a bounded manual-location accuracy correction, conditional on
+article-specific verification and preserving existing town-hub routing without
+an unapproved new data model or routing-semantics change. Reused the completed
+geographical source/history review; did not repeat the complete investigation.
+
+Release checkout remains detached at accepted production commit
+`6b424518810daf147ac18ea7f779af13f0649638`, parent
+`e12949a648c980f3d86555b2562fef7759bf2e45`. The pre-existing sole working-tree
+change was documentation; staging empty. Accepted Render identity remains
+`dep-dc8j814s728c73882l10`; no fresh deployment/operational audit was attempted
+as part of this stopped implementation pre-flight.
+
+Two mandatory gates are not satisfied:
+
+1. The four owner-supplied article examples are not identifiable from the
+   available messages, attached-item inventory (empty) or targeted preserved
+   geographical evidence. Town names alone do not identify article records.
+   Requested the four exact URLs/screenshots rather than choosing plausible
+   articles. Their complete content, original-source evidence, exact stored
+   location/priority_location/tags and current displayed location remain
+   UNVERIFIED. No production records were read or modified for guessed examples.
+2. The existing contract conflates article place display and hub membership.
+   ManualArticleCreate permits only ten location slugs; Nantwich, Alsager,
+   Handforth and arbitrary smaller villages are not accepted values. Named
+   town hubs query exact equality on location, not priority_location.
+   Homepage card adapters and article badges use location as visible geography.
+   Storing nantwich instead of crewe would therefore lose existing Crewe-hub
+   membership; retaining crewe would not provide an accurate Nantwich badge.
+   Expanding the allowlist alone does not resolve this conflict.
+
+Actual current sources: backend/server.py ManualArticleCreate /
+SUPPORTED_ARTICLE_LOCATIONS / normalise_manual_article_location (608–649),
+_article_matches_public_location_hub (4813), get_articles_by_location (4899),
+update_article (10034–10073); frontend/src/pages/HomePageV1.jsx toCard (99–107),
+frontend/src/components/CompactArticleCard.jsx (69–70), and
+frontend/src/pages/ArticlePageV2.jsx article badge (1254).
+
+priority_location is an existing priority/catchment value, not evidence of the
+primary geographical subject. The update endpoint currently writes it equal to
+location; it cannot preserve hub membership after a precise location change
+because hub queries do not consult it. No separate supported primary/display
+place editor/API contract was established. Reusing general tags or a derived
+frontend town property as a newly authoritative field would introduce new
+semantics, not safely reuse the current contract. Countywide and national
+clear/omitted behaviour also need explicit treatment: current omission invokes
+detection, while the countywide hub selects null/missing location rather than
+the manually accepted cheshire-general slug. No unrelated correction was made.
+
+Existing manual override preservation remains a confirmed separate defect: the
+shared editor does not load/send location, and the backend can recalculate or
+clear it during unrelated edits. OpenAI drafts and Manual Review reuse this
+editor. A preservation-only correction could be bounded separately, but would
+not fulfil the authorised precise-place/catchment separation objective. No
+partial candidate was created under an inaccurately claimed Stage 1 PASS.
+
+Peirce independently confirmed the contract HOLD from source. Within unchanged
+contracts, accurate specific-place prose and the old routing-area value can
+coexist, but that does not deliver an accurate structured location badge.
+For precise structured display while retaining existing hub behaviour, obtain
+owner approval for a separate precise-place contract, leaving location routing
+unchanged. Alternatively, deriving hubs from precise places changes routing
+semantics and requires separate approval. No option is implemented here.
+
+HOLD before runtime edits, tests, builds or Safari candidate verification.
+Requested inert-fixture coverage and visual acceptance remain NOT RUN, not
+failed or passed. No manual article, draft, Manual Review, Archive or automatic
+assignment behaviour changed. No provider call, dependency, bulk update,
+regeneration, commit, push or deployment. No suspended scheduler worktree access.
+
+All 519,002 pre-existing documentation bytes remain the exact prefix, SHA-256
+`09b1d5f70395b10427d38b165f51fb154ca64260038bdcd783f02376027dcc37`;
+before-copy preserved at
+`/private/tmp/ct-manual-location-stage1-PROJECT_STATE.before.md`.
+Preserve existing release/visual/regression evidence, original unfinished work,
+public layout/navigation/category/sharing/pagination/SEO/advertising behaviour,
+40/40/20 and all publication safeguards. Discretionary development remains frozen
+outside separately approved bounded corrections. Scheduler remains operationally
+ACTIVE as last verified; no fresh state claim or configuration change.
+QA-OPS-001 remains HIGH OPEN. Preserve the unresolved 22 November batch-3 and
+other outstanding operational/security/physical-device qualifications.
+
+## 4 December 2026 — live Safari geographical examples identified; contract HOLD retained
+
+Owner instructed using Mac Safari to identify affected articles rather than
+requiring the four original examples to be resent. Safari access succeeded.
+Selected four current representative published articles from the refreshed live
+homepage; these are not claimed to be the unidentified original four. Read their
+complete published text and each linked original publisher article. Used only
+ordinary read-only Safari navigation, existing search and four individual public
+detail-API GETs. No Admin save, AI call, database query or record correction.
+
+The article-example evidence gap is now resolved for this representative sample.
+The precise-place versus exact town-hub routing contract HOLD is NOT resolved.
+No runtime implementation is authorised by this evidence update alone.
+
+| Current article | Verified geographical subject | Detail API location | Detail API priority_location | Actual presentation |
+| --- | --- | --- | --- | --- |
+| Alsager mum-of-three / Little Daydreamers, `6b1105e9e1e5541a047de18e` | Glebe Farm, Astbury, near Congleton; Alsager is the founder's residence, not the venue | key absent | key absent | Article header has Local only; homepage More Stories shows Local / Cheshire |
+| Manor View 1,100-home proposal, `6b115a42ad462dd7733df8b7` | Alsager, land between Hassall Road and Dunnocksfold Road | key absent | key absent | Article header has Local only; homepage Latest and Business cards show Local / Macclesfield |
+| New commercial lettings, `6b10087f25865082a660013c` | Nantwich town centre, including High Street and Beam Street | explicit null | explicit null | Article header has Local only; homepage Business card shows Local / Cheshire |
+| Home Bargains festive closures, `6b115a23ad462dd7733df8ae` | Countywide Cheshire coverage of a UK-wide chain closure; not exclusively Chester | chester | key absent | Article header and article More Stories show Local / Chester |
+
+Exact detail-response tag arrays:
+
+* Little Daydreamers: ["Nub News", "Local News"].
+* Manor View: ["Nub News", "Local News"].
+* Nantwich lettings: ["Nantwich News", "Local News"].
+* Home Bargains: ["Chester Standard", "Local News", "Chester"].
+
+All four responses have scope=cheshire. The first two and Home Bargains have
+ai_rewritten=true and is_rewritten=true. These flags do not establish exclusive
+provenance or rule out every historical human intervention. Nantwich lettings
+has manual_edited=true, manual_edit_protected=true, manual_edited_at
+2026-12-02T12:34:10.105294+00:00, ai_rewritten=false and archived=false. It is a
+confirmed manually edited example. No before-image was examined to establish
+its earlier location, so do not claim this edit is proved to have removed a
+previous Crewe or Nantwich assignment. Its present nulls are consistent with
+the already confirmed omission/redetection save behaviour, not proof of its
+specific historical transition.
+
+The source comparison is substantive rather than headline-only:
+
+* Little Daydreamers: both complete articles place the opening at Glebe Farm in
+  Astbury near Congleton. The founder's Alsager home and the Alsager Nub publisher
+  identity must not determine the venue's primary geographical label.
+  Original source:
+  `https://alsager.nub.news/news/local-news/alsager-mum-of-three-to-open-new-imagination-based-childrens-role-play-village-316773`.
+* Manor View: both complete reports identify Alsager and the land between the
+  two named roads; Cheshire East is the planning authority, not a replacement
+  town label. Original source:
+  `https://alsager.nub.news/news/local-news/developer-submits-plans-submitted-for-up-to-1100-new-homes-at-manor-view-in-alsager-317084`.
+* Nantwich lettings: both texts concern Nantwich retail premises. The original
+  reporting also mentions an existing retailer trading in Whitchurch; that
+  background does not relocate the Nantwich development. Original source:
+  `https://thenantwichnews.co.uk/2026/12/02/new-lettings-signal-confidence-in-nantwich-town-centre-says-property-firm/`.
+* Home Bargains: the full original report lists 19 Cheshire branches across
+  multiple towns and describes the wider UK closure. Chester/Chester Standard
+  framing does not make Chester the exclusive geographical subject of the
+  published countywide story. Original source:
+  `https://www.chesterstandard.co.uk/news/26785062.home-bargains-close-19-cheshire-stores-boxing-day/?ref=rss`.
+
+Keep three mechanisms distinct:
+
+1. Missing/null location can become an unverified Cheshire display fallback.
+2. The homepage article-list response can supply transient catchment detection:
+   Manor View visibly shows Macclesfield there despite absent location keys in
+   its detail response. Do not report Macclesfield as this record's stored value.
+3. A stored feed/routing assignment can be over-specific for the actual story:
+   Home Bargains carries location=chester and the Chester tag despite countywide
+   coverage. Do not infer that every wrong display has the same cause.
+
+Source compatibility check: backend/server.py get_article (5961) calls the
+unprojected lookup helpers (16966/17007) and removes a defined set of internal
+fields, not location/priority_location/tags. Thus absent and null geography keys
+remain distinct in this response contract. This was an existing detail-API
+observation with source reconciliation, NOT independent direct database access.
+The list/homepage normalisation at 5790 is separate and must not be substituted
+for raw stored-geography evidence.
+
+Additional visible-only samples showed national/China/US technology stories with
+Cheshire card labels. Their full original sources and records were not assessed
+as additional complete cases. Existing header search returned no visible results
+for Handforth; this does not prove absence from the database or historical site.
+This bounded purposive sample is not a census and cannot establish that most
+articles, or any particular percentage, have the problem.
+
+Actual Safari screenshots and article/source observations are preserved under
+`/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/manual-location-stage1-20261204/safari-evidence`.
+The incorrect-page/find-state capture `homepage-manor-view-card.png` is excluded;
+use `homepage-manor-view-card-verified.png`. No conceptual image, CSS experiment,
+response interception, application-state replacement or layout change was used.
+Peirce independently reconciled the reported values, missing/null distinction,
+manual-history limitation and transient-display versus stored-geography evidence.
+
+Recommendation remains a separately approved separation of verified precise
+place from unchanged routing identity, with explicit manual-change/clear/omit
+semantics. Do not relabel villages as catchment towns, repurpose priority_location
+as primary-place proof, expand the allowlist alone, or run historical backfill.
+The existing Stage 1 contract HOLD remains; no automatic assignment change or
+partial implementation. No tests/builds/commits/pushes/deployments or production
+record changes. Preserve existing visual presentation and all accepted functions,
+40/40/20, original unfinished work and suspended scheduler worktrees.
+
+All 524,327 previous documentation bytes, SHA-256
+`6f1cae3476e757cfd44a3177dc73afc9360b6d3004209faf5f9f8c3b516be1c1`,
+remain this append's exact prefix; the before-copy is preserved in the same durable
+review directory. Scheduler remains operationally ACTIVE as last verified, not
+freshly checked or reconfigured here. QA-OPS-001 remains HIGH OPEN. Preserve the
+unresolved 22 November batch-3 and all outstanding operational/security findings.
+
+## 4 December 2026 — primary-location local candidate; visual-evidence HOLD
+
+Owner approved the separate optional primary_location confirmation contract and
+seven-runtime-file implementation. Reused the accepted four-article/source
+investigation; no production article was changed or re-investigated. Detached
+release HEAD remains 6b424518810daf147ac18ea7f779af13f0649638. Actual Safari
+Render observation confirmed that exact commit Live on
+dep-dc8j814s728c73882l10, with no newer deployment displayed. No deployment,
+commit, push, migration, backfill, AI request or dependency change occurred.
+
+Candidate runtime scope is backend/server.py; AdminDashboard.jsx;
+utils/articlePrimaryLocation.js (new); HomePageV1.jsx; CompactArticleCard.jsx;
+homepage/TopStoriesGrid.jsx; ArticlePageV2.jsx. Ten directly relevant test files
+are new/updated. No other runtime file changed. Public CSS/classes, image frames,
+article heroes, card arrangements, routing predicates, retrieval bounds,
+category identities, SEO and commercial functionality remain unchanged.
+
+Stored primary_location has kind (place/countywide/national/multiple), bounded
+plain-text label, confirmation=manual and status=confirmed/needs_review. Input
+requires explicit confirm:true; stored status/confirmation cannot be round-
+tripped as fresh confirmation. Missing, explicit null and omitted update fields
+remain distinct. Omission preserves; null deliberately clears. Public badges
+display only valid confirmed manual values, otherwise category-only without a
+location separator or catchment/publisher/Cheshire fallback. Existing unassessed
+records are not backfilled. LeadSection's default card variant has no locality
+badge; it remains unchanged rather than adding a new display surface.
+
+The shared editor loads existing geography, supports confirmation/correction/
+clearing and keeps confirmation tied to final title, trimmed intro, complete
+body, source URL and chosen geography. Changing these after ticking confirmation
+unchecks it. OpenAI draft preparation remains non-persisting; no automatic
+semantic assignment was added. Unrelated saves preserve confirmation and the
+existing location/priority_location/geographical tags. Omitted routing on update
+no longer invokes redetection; explicit supported routing commands retain their
+existing semantics. Omitted force_live preserves its existing value.
+
+All four inspected existing persisted-text writers are in server.py: shared
+Admin update, regenerate-recent-content, regenerate-content and clean-content.
+They atomically retain the previous location label as needs_review when final
+evidential text/source changes without reconfirmation. Snapshot-conditioned
+writes include the old primary state and publication/routing fields, preserve
+missing versus null, reject races and never retry blindly. Admin-only transient
+SHA-256 revisions prevent already-stale editors overwriting newer records. They
+are not persisted, publicly projected, logged or merged into optimistic payloads.
+Old open editors without a revision must reload (409), not bypass this safeguard.
+No additional query is required; existing indexed identity and fetched page are
+reused. Initial imports remain creation-only and cannot manufacture confirmation.
+
+Existing Archive limitations remain: legacy main-collection records can use the
+supported shared update; archived_articles-only saving is not newly enabled.
+Manual Review confirmations and restore safeguards remain. Server readback wins
+for saved geography/revision, and restored-row removal recognises both stored
+custom identity and the original Mongo-based editor identity.
+
+Final targeted verification: 219 backend PASS, two legacy preservation assertions
+deselected; 191 frontend PASS across eight suites; frontend production build
+successful. The two old assertions compare to 23079ccc rather than the accepted
+production checkpoint and include superseded image/homepage implementations.
+They were not rewritten to conceal this qualification. New strict preservation
+checks compare current retrieval/hub functions and homepage against 6b424518,
+allowing only approved primary-location projection/display substitutions. Four
+example fixtures confirm Astbury, Alsager, Nantwich and Cheshire-wide without
+changing hub membership. Tests cover omission/null/clearing, validation, final-
+text reconfirmation, stale revision/race rejection, maintenance invalidation,
+explicit routing, images, Manual Review identity and archive-only 404 behaviour.
+Known dependency/deprecation/test-harness warnings remain; no unrelated repair.
+
+Peirce's final functional source review PASS followed fixes for tag-list snapshot
+mutation and Unicode code-point validation parity. Gauss's frontend source PASS
+followed the Manual Review identity fix and its failed-refresh regression. Gauss
+independently inspected actual 1440px dark Safari: fieldset/control readability
+qualified PASS, lower dialog/footer not fully observed. Primary actual Safari
+checks covered Admin controls at 390px light and 320px dark, confirmation becoming
+unchecked after an inert title edit, verified article/More Stories labels at
+390px light, category-only article badges at 320px dark, the matching accepted
+baseline article and verified homepage Hero/Top Stories. All used loopback-only
+inert fixtures with identical before/after inputs, not production editing.
+Fixture photographs/body/dates are QA content, not a fresh source verification.
+
+Visual acceptance remains INCOMPLETE: actual images were displayed in the chat,
+but saving PNG evidence failed (screencapture could not create an image from the
+display, including the approved elevated attempt). Native Screenshot access timed
+out; Terminal computer control was denied and was not bypassed. No saved PNG or
+complete durable before/after gallery is claimed. Preserve the candidate and HOLD
+commit readiness until durable evidence/remaining visual acceptance and owner
+approval. Do not repeat tests/builds merely to resume those visual checks.
+
+Verification logs, inert preview and before-document are preserved under
+/private/tmp/ct-primary-location-20261204; durable checkpoint copies are intended
+for Downloads/CheshireToday-Visual-Reviews/primary-location-20261204. The fixture
+audit observed 47 read requests, zero blocked write attempts and zero production
+writes. No real subscription, publication, maintenance or article save was made.
+
+All 532,033 pre-existing documentation bytes remain the exact prefix, SHA-256
+7ca781d462cd68f60ec12faab9fe382a7fc08064cc676b4ef4343aec84e93e02.
+Original unfinished-work status and protected index/config hashes remain identical.
+No suspended scheduler worktree accessed. Scheduler remains operationally ACTIVE
+as last verified, not freshly checked or reconfigured here. QA-OPS-001 remains
+HIGH OPEN. Preserve 40/40/20, all accepted website/Admin/advertising safeguards,
+the unresolved 22 November batch-3 qualification and outstanding security and
+physical-iPhone findings. Discretionary development otherwise remains frozen.
+
+## 4 December 2026 — primary-location visual evidence complete; owner approval pending
+
+Owner accepted the completed primary-location implementation and technical
+verification and authorised only completion of visual evidence. The exact seven
+runtime files and ten test files remain byte-identical to the approved manifest.
+No tests or build were repeated. The saved candidate build is unchanged, asset
+manifest SHA-256 4856f2f7c76e4da7a2b7f0f5af53f002ccc5e96fff379d67493cca0fc6dfda2f.
+Release HEAD remains 6b424518810daf147ac18ea7f779af13f0649638; staging empty.
+
+The screenshot-export blocker is resolved using the documented Safari capture
+API and saving its original JPEG bytes to permitted temporary storage, followed
+by an authorised durable copy. No display-permission change, Terminal bypass,
+image generation, image modification or runtime correction was needed. Fifty
+actual Safari screenshots are preserved under
+Downloads/CheshireToday-Visual-Reviews/primary-location-20261204/screenshots.
+gallery.html provides 22 before/after pairs and six workflow/example captures.
+screenshot-manifest.json records each file's dimensions, size and SHA-256.
+All 50 copies match the original capture bytes; total 19,220,314 bytes, tree
+SHA-256 3db4a9b30ebdbb59dbaf72f15673191853255c55ab2babedaa4f133a1a258846.
+
+Used the existing accepted baseline and candidate builds with isolated inert
+fixtures only. The QA wrapper adds explicit missing, null, review-required and
+historical-date scenarios without changing compiled application files. Actual
+CSS viewports: 320px/390px mobile-responsive and 1440px desktop. Desktop frames
+are displayed at 0.78 scale solely to fit the Mac window; mobile frames at scale
+1. Before/after inputs and viewport dimensions match within each comparison.
+All captures are Mac Safari, NOT physical-iPhone acceptance.
+
+Coverage includes shared Add/Edit primary-location controls; stored confirmation,
+unassessed and needs_review states; deliberate confirmation and pre-save clearing;
+Astbury, Alsager, Nantwich and Cheshire-wide; homepage Hero, Top Stories and Latest;
+article badges and main More Stories; historical category-only badges; light and
+dark appearance; and 320px lower controls and Update/Cancel footer. The cleared
+public fixture uses explicit null. No actual article save, subscription, AI call
+or operational action was submitted. Fixture dates/images/body are QA content,
+not new original-source reporting or corrections to production records.
+
+Primary and independent visual review found no blocking new spacing, orphan
+separator, alignment, headline-wrapping or control-overlap defect. Category-only
+badges retain the category line without an empty geography row. Existing image
+frames, metadata alignment, headline clamping, typography, advertising and
+newsletter positions remain. No accepted photographic/layout trade-off was
+reopened. Long input values/placeholders retain normal input scrolling; no
+claim that every character is simultaneously visible in a narrow input.
+
+Gauss independently inspected the numbered capture set. A first desktop More
+Stories capture landed on the sidebar; it was replaced with the actual complete
+main-card row and re-reviewed. The 320px fieldset/status, lower controls/footer
+and Alsager capture were also completed/cleaned. Final visual PASS: 50-image
+gallery ready for owner approval, no blocking defect or mandatory retake. This
+is screenshot/visual evidence, not a new functional, geographical or routing
+certification; those retain the already accepted technical/source evidence.
+
+Peirce independently confirmed both excluded historical-baseline assertions are
+obsolete for this candidate, not evidence of an active regression. Their baseline
+is 23079ccc317b2a77455dbf8f568fcbb9c1f0163d. Accepted production 6b424518 already
+differs through effective-date candidate retrieval (b69fc84), image-dimension
+projections (9bb8e5e), freshness, deduplication and responsive/image work. The
+seven protected server functions and search branch remain unchanged. Against
+6b424518, candidate HomePageV1 is byte-identical after reversing exactly three
+approved display substitutions; six routing/retrieval functions are AST-identical
+apart from eight primary_location projection additions. Current additions are
+projections only. Existing preservation-test normaliser limitations remain
+documented; no assertion was rewritten or test rerun to conceal the failures.
+
+Preserved-build identity was checked read-only through source maps: all five
+existing baseline frontend runtime files match Git 6b424518; all five candidate
+files plus the new helper match approved current source. Each appears once and
+its corresponding bundle references the map. Main bundle identities are baseline
+b5585b54 and candidate 9185a635. This source-map comparison is not an additional
+build/test run or independent network-level certification of screenshots.
+
+Retain the original 219 backend PASS/two legacy deselections, 191 frontend PASS,
+successful production build and functional reviews. This visual-only task ran
+zero tests/builds and made no runtime/test changes, database writes, production
+article edits, migrations, AI calls, commits, pushes or deployments. The previous
+HOLD manifest is preserved as evidence-manifest.before-visual.json; the updated
+manifest retains implementation hashes and records the completed visual gate.
+All 539,068 pre-existing documentation bytes remain this append's exact prefix,
+SHA-256 f4c48e286b9564bcfdcebaf25a2397e0405906d4dc6cc15e927123e13ffaaacc;
+PROJECT_STATE.before-visual.md is preserved in the same durable review directory.
+
+Visual-evidence HOLD is resolved. Await final owner visual approval before any
+commit preparation/release action. No commit, push or deployment is authorised
+by this checkpoint. Original unfinished work and protected Git metadata remain
+unchanged; no suspended scheduler worktree accessed. Preserve 40/40/20, all
+accepted website/Admin/SEO/commercial safeguards and the unresolved 22 November
+batch-3 qualification. Scheduler remains operationally ACTIVE as last verified,
+not freshly inspected or changed. Physical-iPhone acceptance remains outstanding.
+QA-OPS-001 remains HIGH OPEN. Discretionary development otherwise remains frozen.

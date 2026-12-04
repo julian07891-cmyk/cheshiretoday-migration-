@@ -17,6 +17,7 @@ test.each([
   const host = document.createElement('div');
   const root = createRoot(host);
   const article = { id: 'fixed-1', url: '/article/fixed-1/report', title,
+    primary_location: { kind: 'place', label: 'Chester', confirmation: 'manual', status: 'confirmed' },
     category: 'Business', town: 'Chester', publishedDate: '2026-10-30T06:00:00', image };
   try {
     act(() => root.render(<MemoryRouter><CompactArticleCard article={article} variant="editorial" mobileCompact /><LocationProbe /></MemoryRouter>));

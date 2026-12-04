@@ -15,7 +15,8 @@ import secrets
 import hashlib
 from pathlib import Path
 from pydantic import BaseModel, EmailStr, Field, StrictBool, field_validator
-from typing import List, Optional
+from typing import List, Optional, Literal
+import unicodedata
 import uuid
 from uuid import uuid4
 from datetime import datetime, timezone, timedelta
@@ -605,6 +606,29 @@ def matching_article_image_dimensions(image_url, metadata):
     return dimensions.model_dump() if dimensions.url == image_url else None
 
 
+class PrimaryLocationConfirmation(BaseModel):
+    model_config = {"extra": "forbid"}
+    kind: Literal["place", "countywide", "national", "multiple"]
+    label: str = Field(strict=True, min_length=1, max_length=80)
+    confirm: StrictBool
+
+    @field_validator("label")
+    @classmethod
+    def plain_location_label(cls, value):
+        if value != value.strip() or any(
+            c in "<>" or unicodedata.category(c).startswith("C") for c in value
+        ):
+            raise ValueError("Use a trimmed, plain-text geographical label")
+        return value
+
+    @field_validator("confirm")
+    @classmethod
+    def explicit_confirmation(cls, value):
+        if value is not True:
+            raise ValueError("Confirm the location against the complete final article and source")
+        return value
+
+
 class ManualArticleCreate(BaseModel):
     title: str
     summary: Optional[str] = None
@@ -620,6 +644,57 @@ class ManualArticleCreate(BaseModel):
     scope: Optional[str] = "cheshire"
     force_live: Optional[bool] = False
     location: Optional[str] = None
+    primary_location: Optional[PrimaryLocationConfirmation] = None
+    expected_revision: Optional[str] = Field(default=None, min_length=64, max_length=64)
+
+
+# Admin-only transient revisions. Never persist these or expose them in public feeds.
+ARTICLE_EDIT_SNAPSHOT_FIELDS = (
+    "_id", "id", "title", "summary", "content", "source_url", "source",
+    "primary_location", "location", "priority_location", "tags", "category",
+    "image", "image_dimensions", "author", "featured", "force_live", "scope",
+    "publishedDate", "archived", "archived_at", "archive_reason",
+    "manual_review_hidden_from_public", "manual_review_reason",
+)
+_PRIMARY_LOCATION_OMITTED = object()
+
+
+def article_edit_revision(article, collection="articles"):
+    snapshot = [[key, key in article, article.get(key)] for key in ARTICLE_EDIT_SNAPSHOT_FIELDS]
+    serialised = json.dumps([collection, snapshot], ensure_ascii=False, sort_keys=True,
+                            separators=(",", ":"), default=str)
+    return hashlib.sha256(serialised.encode("utf-8")).hexdigest()
+
+
+def article_snapshot_filter(article, identity):
+    return {"$and": [identity, *[
+        {key: {"$exists": True, "$eq": article[key]}} if key in article
+        else {key: {"$exists": False}}
+        for key in ARTICLE_EDIT_SNAPSHOT_FIELDS
+    ]]}
+
+
+def apply_primary_location_transition(existing, update, requested=_PRIMARY_LOCATION_OMITTED):
+    if requested is not _PRIMARY_LOCATION_OMITTED:
+        update["primary_location"] = None if requested is None else {
+            "kind": requested.kind, "label": requested.label,
+            "confirmation": "manual", "status": "confirmed",
+        }
+        return
+    changed = any(key in update and update[key] != existing.get(key)
+                  for key in ("title", "summary", "content", "source_url"))
+    previous = existing.get("primary_location")
+    if changed and isinstance(previous, dict) and previous.get("confirmation") == "manual":
+        update["primary_location"] = {**previous, "status": "needs_review"}
+
+
+async def persist_article_content_update(existing, update):
+    """Existing maintenance writers share atomic text/confirmation invalidation."""
+    apply_primary_location_transition(existing, update)
+    result = await db.articles.update_one(
+        article_snapshot_filter(existing, {"_id": existing["_id"]}), {"$set": update}
+    )
+    return result.matched_count == 1
 
 SUPPORTED_ARTICLE_LOCATIONS = {
     "chester",
@@ -3990,10 +4065,9 @@ async def regenerate_recent_article_content(authorized: bool = Depends(get_admin
                     ):
                         update_fields[field] = guarded_article[field]
 
-                await db.articles.update_one(
-                    {'_id': article['_id']},
-                    {'$set': update_fields}
-                )
+                if not await persist_article_content_update(article, update_fields):
+                    logger.warning("Skipped changed article during recent-content maintenance")
+                    continue
                 regenerated += 1
                 if guarded_article.get("manual_review_hidden_from_public") is True:
                     manual_review_routed += 1
@@ -4071,14 +4145,13 @@ async def regenerate_article_content(authorized: bool = Depends(get_admin_auth))
             cost_estimate += 0.005
             
             if detailed_content and len(detailed_content) > len(original_content):
-                await db.articles.update_one(
-                    {'_id': article['_id']},
-                    {'$set': {
+                if not await persist_article_content_update(article, {
                         'content': detailed_content,
                         'original_summary': original_content,
                         'content_generated': True
-                    }}
-                )
+                    }):
+                    logger.warning("Skipped changed article during content maintenance")
+                    continue
                 regenerated += 1
                 logger.info(f"✅ Regenerated content ({len(detailed_content)} chars): {title[:40]}...")
             else:
@@ -4122,10 +4195,9 @@ async def clean_article_content(authorized: bool = Depends(get_admin_auth)):
             content = re.sub(r'\s+', ' ', content).strip()  # Clean up extra spaces
             
             if content != original_content:
-                await db.articles.update_one(
-                    {'_id': article['_id']},
-                    {'$set': {'content': content}}
-                )
+                if not await persist_article_content_update(article, {'content': content}):
+                    logger.warning("Skipped changed article during content cleaning")
+                    continue
                 cleaned += 1
                 logger.info(f"✅ Cleaned content for: {article.get('title', '')[:40]}...")
         
@@ -4865,9 +4937,9 @@ async def get_cheshire_general_articles(
                 '_id': 1, 'title': 1, 'content': 1, 'summary': 1, 'category': 1,
                 'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                 'featured': 1, 'source': 1, 'source_url': 1,
-                    'priority_location': 1,
+                    'priority_location': 1, 'primary_location': 1,
                     'location': 1, 'scope': 1, 'is_local_source': 1,
-                'location': 1
+                'location': 1, 'primary_location': 1
             }
         ).sort('publishedDate', -1).skip(skip).limit(limit).to_list(limit)
         
@@ -5116,7 +5188,7 @@ async def get_articles(
                     '_id': 1, 'id': 1, 'title': 1, 'content': 1, 'summary': 1, 'category': 1,
                     'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                     'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                    'location': 1, 'priority_location': 1
+                    'location': 1, 'priority_location': 1, 'primary_location': 1
                 }
             ).sort('publishedDate', -1).skip(skip).limit(limit).to_list(limit)
             
@@ -5187,7 +5259,7 @@ async def get_articles(
                     '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                     'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                     'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                    'location': 1, 'priority_location': 1, 'force_live': 1,
+                    'location': 1, 'priority_location': 1, 'primary_location': 1, 'force_live': 1,
                     'image_dimensions': 1
                 }
             ).sort([('created_at', -1), ('publishedDate', -1)]).limit(limit*5).to_list(limit*5)
@@ -5201,7 +5273,7 @@ async def get_articles(
                 '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                 'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                 'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                'location': 1, 'priority_location': 1, 'image_dimensions': 1
+                'location': 1, 'priority_location': 1, 'primary_location': 1, 'image_dimensions': 1
             }
             if exact_homepage_list_request:
                 # As in Local chronology, accept only BSON dates/parseable strings.
@@ -5244,7 +5316,7 @@ async def get_articles(
                     '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                     'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                     'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1, 'is_local_source': 1,
-                    'location': 1, 'priority_location': 1, 'image_dimensions': 1
+                    'location': 1, 'priority_location': 1, 'primary_location': 1, 'image_dimensions': 1
                 }
             ).sort([('created_at', -1), ('publishedDate', -1)]).limit(uk_candidate_limit).to_list(uk_candidate_limit)
             if homepage_timing_enabled:
@@ -5520,7 +5592,7 @@ async def get_articles(
                         '_id': 1, 'title': 1, 'summary': 1, 'category': 1,
                         'author': 1, 'publishedDate': 1, 'created_at': 1, 'image': 1, 'tags': 1,
                         'featured': 1, 'source': 1, 'source_url': 1, 'scope': 1,
-                        'is_local_source': 1, 'location': 1, 'priority_location': 1,
+                        'is_local_source': 1, 'location': 1, 'priority_location': 1, 'primary_location': 1,
                         'image_dimensions': 1
                     }
                 ).sort([('created_at', -1), ('publishedDate', -1)]).limit(limit * 6).to_list(limit * 6)
@@ -5666,7 +5738,7 @@ async def get_articles(
                     'source': 1,
                     'source_url': 1,
                     'scope': 1,
-                    'is_local_source': 1
+                    'is_local_source': 1, 'primary_location': 1
                 }
             if local_chronology:
                 projection["force_live"] = 1
@@ -9282,6 +9354,7 @@ async def get_admin_articles(
         # exposing Mongo `_id` separately for routes that require the public Mongo ID.
         for article in articles:
             article["mongo_id"] = str(article.get("_id") or "")
+            article["admin_edit_revision"] = article_edit_revision(article)
             article.pop("_id", None)
 
         return {"articles": articles, "total": total, "skip": skip, "limit": limit, "search": search or ""}
@@ -9978,6 +10051,8 @@ async def create_manual_article(article: ManualArticleCreate, authorized: bool =
         dimensions = matching_article_image_dimensions(resolved_image, article.image_dimensions)
         if dimensions:
             article_doc["image_dimensions"] = dimensions
+        if "primary_location" in article.model_fields_set:
+            apply_primary_location_transition({}, article_doc, article.primary_location)
         
         # Add location if detected
         if detected_location:
@@ -9987,6 +10062,7 @@ async def create_manual_article(article: ManualArticleCreate, authorized: bool =
         # Insert into database
         insert_result = await db.articles.insert_one(article_doc)
         mongo_id = str(insert_result.inserted_id)
+        article_doc["admin_edit_revision"] = article_edit_revision(article_doc)
         
         # Remove _id for response
         article_doc.pop('_id', None)
@@ -10030,9 +10106,15 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
         if not existing:
             raise HTTPException(status_code=404, detail="Article not found")
         
-        # Use explicit admin-selected location when provided; otherwise auto-detect from updated title/content.
-        manual_location = normalise_manual_article_location(article.location)
-        detected_location = manual_location or get_article_priority_location(article.title, article.content)
+        if article.expected_revision != article_edit_revision(existing):
+            raise HTTPException(status_code=409, detail="Article changed or editor revision is missing. Reload before saving; review the final article and location again.")
+
+        # Omission preserves routing. Existing explicit routing commands retain detection semantics.
+        routing_requested = "location" in article.model_fields_set
+        detected_location = existing.get("location")
+        if routing_requested:
+            manual_location = normalise_manual_article_location(article.location)
+            detected_location = manual_location or get_article_priority_location(article.title, article.content)
         
         resolved_source_url = article.source_url if article.source_url is not None else existing.get("source_url", "")
         candidate_image = article.image if article.image is not None else existing.get("image")
@@ -10048,9 +10130,9 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
             "image": resolved_image,
             "source": article.source or existing.get("source", "Manual Entry"),
             "source_url": resolved_source_url,
-            "tags": article.tags or existing.get("tags", []),
+            "tags": list(article.tags or existing.get("tags") or []),
             "featured": article.featured if article.featured is not None else existing.get("featured", False),
-            "force_live": article.force_live if article.force_live is not None else existing.get("force_live", False),
+            "force_live": article.force_live if "force_live" in article.model_fields_set else existing.get("force_live", False),
             "scope": article.scope or existing.get("scope", "cheshire"),
             "manual_edited": True,
             "manual_edited_at": datetime.now(timezone.utc).isoformat(),
@@ -10059,7 +10141,7 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
         }
         
         # Update location if detected (or clear if no longer matches any location)
-        if detected_location:
+        if routing_requested and detected_location:
             update_doc["location"] = detected_location
             update_doc["priority_location"] = detected_location
             # Add location to tags if not already present
@@ -10067,10 +10149,16 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
             if location_tag not in update_doc["tags"]:
                 update_doc["tags"].append(location_tag)
             logger.info(f"Auto-detected location '{detected_location}' for article: {article.title}")
-        else:
+        elif routing_requested:
             # Clear location if article no longer matches any specific location
             update_doc["location"] = None
             update_doc["priority_location"] = None
+
+        apply_primary_location_transition(
+            existing, update_doc,
+            article.primary_location if "primary_location" in article.model_fields_set
+            else _PRIMARY_LOCATION_OMITTED,
+        )
         
         unset_doc = {}
         dimensions = matching_article_image_dimensions(resolved_image, article.image_dimensions)
@@ -10141,10 +10229,17 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
             update_operation["$unset"] = unset_doc
 
         # Update in database
-        await db.articles.update_one(
-            match_query,
+        result = await db.articles.update_one(
+            article_snapshot_filter(existing, match_query),
             update_operation
         )
+        if result.matched_count != 1:
+            raise HTTPException(status_code=409, detail="Article changed during save. Reload before saving again.")
+        saved_article = {**existing, **update_doc}
+        for field in unset_doc:
+            saved_article.pop(field, None)
+        saved_article["admin_edit_revision"] = article_edit_revision(saved_article)
+        saved_article["mongo_id"] = str(saved_article.pop("_id"))
         
         logger.info(f"Article updated: {article.title}")
         
@@ -10153,6 +10248,7 @@ async def update_article(article_id: str, article: ManualArticleCreate, authoriz
             "message": "Article updated and restored successfully" if restored_from_manual_review else "Article updated successfully",
             "mongo_id": str(existing["_id"]),
             "article_id": existing.get("id") or str(existing["_id"]),
+            "article": saved_article,
             "location_detected": detected_location,
             "restored_from_manual_review": restored_from_manual_review
         }
@@ -10480,6 +10576,7 @@ async def get_manual_review_articles(
             "ai_review_result": 1,
         }
 
+        projection.update({field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS})
         total = await db.articles.count_documents(query)
         articles = await db.articles.find(query, projection).sort([
             ("publishedDate", -1),
@@ -10488,6 +10585,7 @@ async def get_manual_review_articles(
 
         for article in articles:
             # Older Manual Review records predate persisted editorial metadata.
+            article["admin_edit_revision"] = article_edit_revision(article)
             # Derive the same read-only contract so every Admin row is complete.
             article["editorial_metadata"] = build_manual_review_editorial_metadata(article)
             article["id"] = str(article.get("_id") or article.get("id") or "")
@@ -10557,10 +10655,11 @@ async def get_archived_articles(
         # Get articles from main collection with archived flag (legacy system)
         legacy_archived = await db.articles.find(
             legacy_query,
-            {"_id": 1, "id": 1, "title": 1, "content": 1, "summary": 1, "category": 1, "publishedDate": 1, "archived_at": 1, "image": 1, "archive_reason": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_reason": 1, "manual_review_hidden_from_public": 1, "manual_review_created_at": 1, "source": 1, "source_url": 1, "author": 1, "tags": 1, "featured": 1, "force_live": 1, "scope": 1, "location": 1}
+            {**{field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS}, "created_at": 1, "archived_at": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_created_at": 1}
         ).sort([("archived_at", -1), ("publishedDate", -1)]).limit(fetch_cap).to_list(fetch_cap)
         
         for article in legacy_archived:
+            article['admin_edit_revision'] = article_edit_revision(article)
             article['id'] = str(article.get('id', article['_id']))
             article['archive_source'] = 'legacy'
             if '_id' in article:
@@ -10570,10 +10669,11 @@ async def get_archived_articles(
         # Get articles from archived_articles collection (new system)
         new_archived = await db.archived_articles.find(
             collection_query,
-            {"_id": 1, "id": 1, "title": 1, "content": 1, "summary": 1, "category": 1, "publishedDate": 1, "archived_at": 1, "image": 1, "archive_reason": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_reason": 1, "manual_review_hidden_from_public": 1, "manual_review_created_at": 1, "source": 1, "source_url": 1, "author": 1, "tags": 1, "featured": 1, "force_live": 1, "scope": 1, "location": 1}
+            {**{field: 1 for field in ARTICLE_EDIT_SNAPSHOT_FIELDS}, "created_at": 1, "archived_at": 1, "verification_status": 1, "rewrite_status": 1, "manual_review_hits": 1, "manual_review_created_at": 1}
         ).sort([("archived_at", -1), ("publishedDate", -1)]).limit(fetch_cap).to_list(fetch_cap)
         
         for article in new_archived:
+            article['admin_edit_revision'] = article_edit_revision(article, "archived_articles")
             article['id'] = str(article.get('id', article['_id']))
             article['archive_source'] = 'collection'
             if '_id' in article:

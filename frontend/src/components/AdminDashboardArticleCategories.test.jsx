@@ -288,6 +288,71 @@ describe('Admin article category selection and exact-value preservation', () => 
     }
   );
 
+  test.each([undefined, null, {kind:'place',label:'Astbury',confirmation:'manual',status:'confirmed'}])('primary location %p is loaded without accidental confirmation or clearing', async primary_location => {
+    if (primary_location !== undefined) publicArticle.primary_location = primary_location;
+    publicArticle.admin_edit_revision = 'a'.repeat(64);
+    await openPublicEditor();
+    const input = editor().querySelector('#primary-location-label');
+    expect(input.value).toBe(primary_location?.label || '');
+    expect(editor().querySelector('#primary-location-confirm').checked).toBe(false);
+    await submit();
+    const payload = JSON.parse(saves()[0][1].body);
+    expect(payload).not.toHaveProperty('primary_location');
+    expect(payload).not.toHaveProperty('location');
+    expect(payload.expected_revision).toBe('a'.repeat(64));
+  });
+
+  test.each(['Astbury', 'Alsager', 'Nantwich', 'Cheshire-wide'])('deliberate verification submits %s without routing changes', async label => {
+    await openPublicEditor();
+    await act(async () => setInput(editor().querySelector('#primary-location-label'), label));
+    await submit(); expect(saves()).toHaveLength(0);
+    await click(editor().querySelector('#primary-location-confirm'));
+    await submit();
+    expect(JSON.parse(saves()[0][1].body).primary_location).toEqual({kind:'place',label,confirm:true});
+    expect(JSON.parse(saves()[0][1].body)).not.toHaveProperty('location');
+  });
+
+  test.each(['article-title-input', 'article-summary-input', 'article-content-input', 'article-source-url-input'])('editing %s after confirmation requires reconfirmation', async testid => {
+    await openPublicEditor();
+    await act(async () => setInput(editor().querySelector('#primary-location-label'), 'Astbury'));
+    await click(editor().querySelector('#primary-location-confirm'));
+    const input = editor().querySelector(`[data-testid="${testid}"]`) || editor().querySelector('#source_url');
+    await act(async () => setInput(input, 'Changed final evidence'));
+    expect(editor().querySelector('#primary-location-confirm').checked).toBe(false);
+    await submit(); expect(saves()).toHaveLength(0);
+    await click(editor().querySelector('#primary-location-confirm')); await submit();
+    expect(saves()).toHaveLength(1);
+  });
+
+  test('explicit clearing is distinct from omitted primary location', async () => {
+    publicArticle.primary_location = {kind:'place',label:'Astbury',confirmation:'manual',status:'confirmed'};
+    await openPublicEditor();
+    await click(Array.from(editor().querySelectorAll('button')).find(b => b.textContent === 'Clear verified location'));
+    await submit();
+    expect(JSON.parse(saves()[0][1].body)).toHaveProperty('primary_location', null);
+  });
+
+  test('restored Manual Review identity is removed even if its refresh fails', async () => {
+    const originalFetch = global.fetch;
+    let saved = false;
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    global.fetch = jest.fn(async (url, options = {}) => {
+      if (options.method === 'PUT') {
+        saved = true;
+        return response({success:true,restored_from_manual_review:true,article:{id:'stored-custom-uuid',mongo_id:'review-fixture'}});
+      }
+      if (saved && String(url).includes('/articles/manual-review')) throw new Error('Inert failed refresh');
+      return originalFetch(url, options);
+    });
+    await render(); await click(container.querySelector('[data-testid="tab-archive"]'));
+    await click(container.querySelector('[data-testid="edit-manual-review-review-fixture"]'));
+    await submit();
+    const confirmation = Array.from(document.querySelectorAll('[role="dialog"]')).find(d => d.textContent.includes('Confirm Manual Review update'));
+    await click(Array.from(confirmation.querySelectorAll('button')).find(b => b.textContent === 'Confirm update'));
+    expect(saved).toBe(true);
+    expect(container.querySelector('[data-testid="manual-review-card-review-fixture"]')).toBeNull();
+  });
+
   test('affiliate-product options remain the exact pre-correction list', async () => {
     await render();
     await click(container.querySelector('[data-testid="section-commercial"]'));

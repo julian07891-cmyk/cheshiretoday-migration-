@@ -19,6 +19,7 @@ import { SubscribeInlineBanner } from "../components/JobsWidget";
 import { filterEditorialPool, isLocalPillar, isAiTechPillar, isBusinessPillar, isFinancePillar, isUkPillar, getPrimaryPillar, getDisplayCategoryForPillar } from "../utils/editorialPolicy";
 import { buildArticleUrl } from "../utils/articleUrl";
 import { getArticleImageDimensions } from "../utils/articleImageDimensions";
+import { getPrimaryLocationLabel } from "../utils/articlePrimaryLocation";
 
 import { FEATURES } from "../config/features";
 /* ---------- helpers ---------- */
@@ -104,7 +105,7 @@ function toCard(a, fallbackId, overrides = {}) {
     image: a?.image || "",
     image_dimensions: getArticleImageDimensions(a),
     category: getDisplayCategoryForPillar(a) || "Local News",
-    town: a?.location || "Cheshire",
+    primary_location: a?.primary_location,
     publishedDate: a?.publishedDate || "",
     created_at: a?.created_at || "",
     url: buildArticleUrl(a),
@@ -1087,7 +1088,7 @@ return (
                   imageWidth={heroImageDimensions?.width}
                   imageHeight={heroImageDimensions?.height}
                   category={getDisplayCategoryForPillar(hero) || "Local News"}
-                  town={hero.location || "Cheshire"}
+                  town={getPrimaryLocationLabel(hero)}
                   headline={hero.title || "Untitled"}
                   publishedTime={hero.publishedDate || ""}
                   readTime={3}
