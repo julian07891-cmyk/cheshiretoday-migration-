@@ -8536,3 +8536,612 @@ batch-3 qualification and all security/operational findings. QA-OPS-001 HIGH OPE
 
 Candidate verdict: technically verified, independent functional and qualified
 visual PASS; await owner visual approval. No release authority is inferred.
+
+## 4 December 2026, 14:40 UTC — AI geography release HOLD; Safari/activity gates unavailable
+
+Owner approved release of exact local commit
+e1a52259ea63b9cc7102527b8badc4c091521762, parent
+12812dc641925dd14c9792fe61f36c3e147334bf, after visual approval and the bounded
+eleven-file commit. The preceding candidate-stage wording remains historical.
+
+Fresh local pre-flight verified exact HEAD/parent, all eleven approved file
+hashes and committed scope, nine unchanged Safari screenshots, six unchanged
+build-evidence files, preserved original index/config hashes, clean release
+worktree and empty staging before this authorised documentation-only HOLD append.
+The accepted 300 backend, 142 frontend, overlapping 42-test follow-up, production
+build and independent reviews were preserved, not rerun. No paid AI request.
+
+At 14:39 UTC a fresh read-only git ls-remote origin refs/heads/full-scrape-prod
+returned exactly 12812dc641925dd14c9792fe61f36c3e147334bf, the expected parent.
+The origin remains the existing julian07891-cmyk/cheshiretoday-migration- repository.
+No remote write occurred.
+
+Actual Safari access failed with cgWindowNotFound. A bounded surface inventory
+confirmed Safari is running but supplied no accessible Safari window. No login,
+credential extraction, alternate-session substitution or operational UI action
+was attempted. Current Admin authentication and mandatory newsletter/article-
+generation activity therefore remain UNKNOWN. Render Live state, Auto-Deploy and
+absence of conflicting deployments were not freshly verifiable through Safari.
+The last accepted production checkpoint remains 12812dc at
+dep-dc9b3slg1s2s73af25h0; it is not a fresh Render observation for this attempt.
+
+Release decision: HOLD before push, as explicitly required for any unknown
+mandatory gate. No push, manual/automatic deployment trigger, production article
+change, automatic confirmation, historical correction or backfill occurred.
+Live acceptance and geographical-accuracy observation have not begun.
+
+To resume, restore an accessible normal Safari window on the unlocked Mac, then
+refresh every mandatory gate immediately before the already authorised release.
+Do not treat this checkpoint as an activity-clearance or deployment-success claim.
+Preserve the exact approved commit and this uncommitted append; do not amend the
+candidate or create a documentation-only deployment.
+
+All previous 569,619 documentation bytes remain the exact prefix, SHA-256
+7e54fd3bfc9a637010698d123e86df95866a48db84e95a9ad451ec965aeeb13a.
+Before-image: /private/tmp/ct-ai-geography-release-HOLD-20261204-PROJECT_STATE.before.md.
+Only docs/PROJECT_STATE.md is uncommitted; staging remains empty. No suspended
+scheduler worktree was accessed. Scheduler remains operationally ACTIVE as last
+verified, not freshly queried or changed. Preserve 40/40/20, all operational and
+security findings and the unresolved 22 November batch-3 qualification.
+QA-OPS-001 remains HIGH OPEN.
+
+## 4 December 2026, 15:13 UTC — AI geographical-assessment release Live; qualified Safari acceptance
+
+Resumed the owner-authorised release from the preceding 14:40 HOLD. That HOLD
+and all 572,583 preceding documentation bytes are preserved without amendment;
+their SHA-256 is b3337c1f145bb8da4267329822c79ee1c33509dc0d9b65d5d5d9bd2f8698deea.
+The exact before-image is retained in the release evidence directory below.
+
+Fresh pre-flight verified approved commit e1a52259ea63b9cc7102527b8badc4c091521762,
+parent 12812dc641925dd14c9792fe61f36c3e147334bf, all eleven approved committed
+hashes, ten unchanged working implementation/test hashes, empty staging and no
+unrelated release-worktree changes. The sole permitted dirty file was the
+existing append-only HOLD documentation. Original unfinished work and protected
+index/config metadata were preserved; no suspended scheduler worktree accessed.
+The original nine screenshots, six build-evidence files and accepted manifest
+were verified byte-identical. No tests or local build were repeated.
+
+Actual authenticated Safari verified the expected parent Live in Render,
+Auto-Deploy On Commit on full-scrape-prod, no conflicting deployment and one
+configured instance. Admin token verification returned HTTP 200. Immediately
+before push, /api/admin/active-operations returned HTTP 200, known/ok coverage
+active_operations_v1, with all eight operation counters zero at
+2026-12-04T14:52:02.018755+00:00. This is a process-local point-in-time snapshot,
+not a distributed exclusion lock; all_instances_covered remains false. The
+single configured Render instance was independently observed. Scheduler status
+was operationally ACTIVE, with eight scheduled jobs; no configuration changed.
+
+Executed exactly one normal fast-forward push from 12812dc to e1a5225 on
+full-scrape-prod. GitHub was verified at the exact approved SHA after push and
+again at final verification. No force push, manual deployment or duplicate
+deployment was triggered. Render's automatic deployment
+dep-dc9d7hom7kps73fs964g started at 14:52:55 UTC and completed in 2m22s. Actual
+Render detail and deployment-list views confirmed Deploy succeeded / Live on
+e1a52259ea63b9cc7102527b8badc4c091521762, with no conflicting deployment.
+
+Live Safari acceptance: authenticated Add Article shared-editor presentation
+shows the explicit paid-review warning, complete-current-editor/no-rewrite/no-save
+wording, source-URL limitation and "AI geographical suggestion — not confirmed".
+Manual confirmation remains unchecked; Keep stored location and Clear verified
+location controls remain present. None was activated. Desktop light/dark and
+390px responsive light/dark captures show readable wrapped controls and wording.
+The inspected 390px document width and scroll width both measured 390px. No AI
+preview request was recorded. No article input, confirmation, clearing or saving
+was performed. Existing grouped Admin navigation, filters, selection-scope copy
+and published Edit / Social / More controls remained visible.
+
+Public homepage and Home Bargains article observations retain clean category-only
+badges for unassessed history, without an orphaned location separator or misleading
+catchment label. Existing header/navigation, Share control, related stories,
+photographs and homepage advertising remained present. A bounded public detail
+read returned no geography_assessment key, including nested objects; the existing
+Home Bargains routing identity remained location=chester while primary_location
+was null and its reader badge displayed Local only. The existing bounded Chester
+hub endpoint returned HTTP 200. Full identity-equivalence and populated-sidecar
+privacy remain supported by accepted offline regression evidence, not a live
+record mutation or exhaustive production census.
+
+Post-release Admin activity remained known/ok with all eight counters zero at
+15:09 UTC; scheduler_running was true. Production scheduling remains
+operationally ACTIVE despite the recorded owner pause restriction; this release
+did not change it or authorise scheduler resumption/configuration work.
+
+Gauss's additional read-only review of five actual live captures returned
+qualified visual PASS: desktop/390px light/dark wording and controls are
+contained; public Local badge is clean. No live populated suggestion or validation
+error was induced. Approved offline capture 09 remains the corrected dark
+validation-contrast evidence; superseded capture 08 remains historical HOLD
+evidence. No paid provider accuracy or physical-iPhone acceptance is claimed.
+No live AI calls, production article changes, automatic confirmation, historical
+corrections, backfill, database changes or new implementation occurred.
+
+Durable release evidence:
+/Users/iuliandumitrascu/Downloads/CheshireToday-Visual-Reviews/ai-geography-20261204/release-20261204.
+Actual Safari JPEGs, Render and bounded activity/privacy observations, the HOLD
+before-image and release-evidence-manifest.json are retained separately from the
+unchanged original evidence-manifest.json. Preserve the accepted 300 backend and
+142 frontend passing tests, overlapping 42-test follow-up, successful build and
+independent functional/visual reviews. Live suggestions are to be observed only
+as produced during normal authorised editorial activity; this is not authority
+for paid diagnostic requests, automatic public confirmation or historical backfill.
+
+Release verdict: exact approved commit Live; qualified live Safari acceptance
+complete. Physical-iPhone acceptance and live-provider suggestion accuracy remain
+outstanding. Discretionary development remains frozen outside separate approval.
+Only this release checkpoint is appended locally; no documentation-only commit
+or deployment. Preserve 40/40/20, existing routes and routing identities, publication
+safeguards, primary-location confirmation/clearing rules, accepted image alignment,
+advertising placements/prices, all security and operational findings, and the
+unresolved 22 November batch-3 bookkeeping qualification. QA-OPS-001 HIGH OPEN.
+
+## 4 December 2026, 15:49 UTC — outstanding commercial review completed with access and attribution qualifications
+
+Resumed only the remaining commercial assessment. Current accepted production is
+e1a52259ea63b9cc7102527b8badc4c091521762 at the preceding accepted Render deployment
+dep-dc9d7hom7kps73fs964g. This commercial task did not repeat the Render release,
+GA4, Search Console, all-time Stripe revenue/balance investigation, technical
+investigations, tests or builds. Release worktree remains detached at e1a5225;
+the only existing uncommitted file was this append-only documentation. All 578,640
+preceding bytes, including both commercial and release HOLD/acceptance records,
+remain the exact prefix, SHA-256
+0ae6b1d904b38fd036be95616e1ebd1d08a8febcb259b03bbd7a4208ac90bd37.
+
+Reused the morning commercial checkpoint above and accepted 27–29 November
+evidence. Peirce independently reconciled those sources and the new aggregate
+interpretation. No equivalent historical GA table, exact Safestore tracked
+Facebook promotion URL or explicitly December-dated numerical growth targets
+were recovered in the previously reviewed records. These remain evidence gaps,
+not permission to invent a campaign URL, numerical target or attribution.
+
+### Newly verified affiliate access, newsletter and advertising evidence
+
+Actual Safari remains accessible and Admin authentication works. A fresh refresh
+of the existing Awin tab still returned its official Sign in screen, not an
+authenticated report. Joined-programme changes, current Safestore merchant
+clicks, qualifying leads, transactions, pending/approved/declined commissions and
+payment history remain UNKNOWN. The accepted pre-promotion baseline is zero
+clicks, conversions and commission. Unknown current results must not be described
+as zero growth, zero affiliate revenue or campaign failure. No merchant affiliate
+link was clicked and no artificial conversion, application or paid promotion occurred.
+
+The existing authenticated /api/admin/analytics/summary?period=month returned
+HTTP 200. At 15:39 UTC its reported rolling period_start was
+2026-11-04T15:39:55.837631+00:00. Signup-funnel reporting uses the London-day floor
+of that cutoff, so its coverage starts 4 November 00:00 London and includes the
+incomplete current day through observation. This is not a new custom December
+subscriber query. The available signup_funnel aggregate returned:
+
+| Recorded funnel outcome | Count |
+| --- | ---: |
+| Attempts | 0 |
+| Created new public-signup records | 0 |
+| Existing-address repeat attempts | 0 |
+| Failed outcomes | 0 |
+| Server-error outcomes | 0 |
+| Placement rows | 0 |
+
+Because every recorded outcome is zero over the wider enclosing period, the
+recorded count is also zero for 1–3 December and for 1 December through this
+15:39 observation. This establishes zero RECORDED new acquisition, not a complete
+test-excluded census of genuine human signups. Reporting is best-effort/fail-open,
+invalid-validation requests are not counted, historical backfill is unavailable
+and source-route organic_website does not verify an independent human. Imports,
+reactivations and unrecorded outcomes cannot be quantified from this aggregate.
+Existing outcomes are not reactivations. A table reporting zero attempts has
+no observed conversion denominator: conversion is undefined (0/0), despite the
+existing UI/API numeric fallback of 0%. No form-view-to-signup rate is established;
+the morning GA generic form_start events are not a newsletter funnel denominator.
+No subscriber list, census, cleanup endpoint or custom subscriber query was used to
+manufacture a more precise result. Genuine December acquisition beyond recorded
+new-signup outcomes remains UNKNOWN.
+
+The same report returned advertiser available=true, total=0 for its rolling
+period. The existing bounded advertiser-leads report returned HTTP 200, total=1,
+new_count=0 and one loaded record. That sole record is an archived internal test
+from 30 April, with test markers in its name/business/message fields and the
+historical £49 Starter quote/payment-pending state. No personal fields are
+reproduced. It matches the preserved 29 November readiness classification.
+Thus current recorded external enquiries are zero and no December enquiry is
+recorded; a rolling-period zero and one all-history archived test are not
+contradictory totals. Deleted records, private approaches and off-platform
+agreements are not certified absent.
+
+The existing bounded sponsored-placement report returned all ten inventory rows,
+below its 100-row requested limit. Four active, undated House guide records point
+to existing Cheshire Today guides: two article_mobile and two article_sidebar.
+The other six are expired: four still have active=true but ended 2 July, and two
+inactive rows ended 28 May. Therefore there are four active house INVENTORY
+records, six expired records and zero current paid customer placement records.
+An active flag alone is not a current campaign, a paid customer or delivery proof.
+No claim that all four inventory rows were actually served/impressed during this
+review is made. No advert preview or artificial impression/click was generated.
+
+### Outstanding Checkout count — fresh read-only result, not repeated revenue research
+
+Used only the existing authenticated Stripe Workbench Read only interface for
+the outstanding bounded command: stripe checkout sessions list --limit=100.
+Its fresh result contained exactly two live-mode sessions, has_more=false:
+
+| Created UTC | Amount | Session status | Payment status |
+| --- | ---: | --- | --- |
+| 26 April 2026 12:19:41 | £49 | expired | unpaid |
+| 30 April 2026 05:04:24 | £49 | expired | unpaid |
+
+Both are the historical internal-test sessions already classified at November
+readiness. There are zero December-created sessions, zero open sessions and zero
+paid sessions in that complete returned list. No Checkout session, customer,
+charge, payment link or new product was created. No application payment-status
+GET was used: that endpoint is not a read-only report. Historical £49 amounts
+were preserved; they do not replace current £15/£29/£59 packages.
+
+The morning 06:54 UTC Stripe £0 gross/£0 net/£0 balance observation is reused,
+not represented as a fresh all-payment revenue check. No Checkout paid session
+is recorded, but off-platform receipts, other payment flows and Awin revenue are
+separate. Total business revenue remains UNKNOWN rather than universally £0.
+
+### Consolidated comparison and December targets
+
+| Measure | Accepted November/morning evidence | Completed review |
+| --- | --- | --- |
+| Safestore merchant clicks, conversions, commission | Zero before promotion | UNKNOWN: Awin sign-in required |
+| Genuine newsletter acquisition | No comparable test-excluded baseline certified | Zero recorded new signup outcomes since 1 Dec; genuine complete count UNKNOWN |
+| External recorded enquiries | Zero on 29 Nov | Zero; one separate archived April internal test |
+| Current paid placement records | Zero on 29 Nov | Zero |
+| Active house inventory / expired inventory | 4 / 6 on 29 Nov | 4 / 6, unchanged |
+| Checkout sessions | Two expired/unpaid tests, zero open on 29 Nov | Same two; zero December, open or paid |
+| Stripe revenue | £0 observed this morning | Reused, not refreshed; all-channel revenue UNKNOWN |
+
+Reuse, without recollection, the complete-day December 1–3 GA4 baseline: 159
+active users, 174 sessions, seven returning users and 76 engaged sessions,
+43.68% engagement and 26 seconds per session. The two leading December article
+landings were Crewe regeneration (78 sessions) and the Reaseheath Christmas
+tractor parade (70): 148/174 sessions, not 148 independent people. The prior
+non-overlapping weekly increase was 60 to 326 sessions; overlapping rolling
+windows are not successive growth periods. Normal local business, planning and
+practical community coverage has measured audience demand; publishing-volume
+and internal-traffic qualifications remain. Preserve the morning GSC stored-
+status result and do not repeat the virtual-office indexing request.
+
+The exact Facebook UTM promotion URL is still unavailable in recovered evidence.
+The recorded self-storage guide path and its ten unattributed landing sessions
+cannot be substituted for campaign-attributable traffic, merchant clicks or leads.
+Generic social_publishing attribution is not the Safestore campaign. The small
+organic test is not shown to have succeeded or failed commercially.
+
+Explicit numerical December traffic, subscriber and revenue targets remain
+unverified. The recovered ten-paying-business aspiration has no verified December
+deadline and direct outreach is deferred. Zero paid customers is below that
+aspiration, but no December on/off-target percentage or forecast is justified.
+Recover the actual agreed target record before the next target attainment review;
+do not silently invent or reset targets or extrapolate three days to a month.
+
+### Priorities for 5–11 December — recommendations, not executed actions
+
+1. Highest-value growth action: commission one genuinely new, source-verified
+   follow-up in the successful Cheshire business/planning/community themes,
+   using useful existing contextual links and preserving 40/40/20. No recycled
+   non-update. Facebook preparation remains in the separate project.
+2. Use the existing consent-preserving newsletter destination/forms in suitable
+   editorial journeys and review existing recorded created/existing/failed
+   aggregates at the next observation. No signup redevelopment, test subscription,
+   cleanup or new tracking project; do not claim zero attempts proves no interest.
+3. Restore owner-local Awin access and recover the exact campaign URL and December
+   target record, then complete the click-to-lead-to-commission comparison before
+   scaling or discontinuing the small organic Safestore test. No paid promotion,
+   new affiliate applications or artificial clicks. Keep genuine inbound advert
+   enquiries open at £15/£29/£59 per 30 days; direct outreach remains deferred.
+
+Peirce's independent review confirmed scope/count reconciliation, undefined
+zero-denominator conversion, no serving claim from house inventory, separate
+Stripe/off-platform revenue and the Awin/UTM/target limitations. Primary source
+inspection reconciled the London-day signup cutoff and actual returned values.
+Durable aggregate-only evidence and the exact documentation before-image are in
+/Users/iuliandumitrascu/Downloads/CheshireToday-Commercial-Reviews/20261204/completion,
+alongside completion-evidence-manifest.json. The original morning checkpoint and
+evidence manifest are unchanged. No subscriber/customer identities, recipient
+hashes, credentials or payment-session identifiers are recorded in the new summary.
+
+Only this documentation checkpoint is appended. No runtime implementation,
+production database/subscriber/article mutation, paid AI request, test, build,
+commit, push, deployment, newsletter send or scheduler operation was performed.
+No suspended scheduler worktree was accessed. Existing unfinished work and
+protected metadata remain preserved. Geographical accuracy stays in observation
+only; discretionary development remains frozen. Scheduler remains operationally
+ACTIVE as last verified during the preceding release, not freshly reconfigured
+or re-audited in this commercial review. Maintain all accepted public/Admin
+functionality, seven-day Top Stories freshness, strict newest-first Latest,
+image alignment, advertising positions/prices, consent and publication safeguards,
+40/40/20, deferred security findings and the unresolved 22 November batch-3
+qualification. QA-OPS-001 remains HIGH OPEN.
+
+## 4 December 2026, 17:36 UTC — final Awin assessment; 4 December commercial review closed
+
+Owner restored Awin authentication and authorised completion only of the remaining
+affiliate assessment. Actual authenticated Mac Safari reporting was collected
+between 17:21 and 17:34 UTC. No GA4, Search Console, newsletter, advertising or
+Stripe investigation was repeated. Current accepted production remains
+e1a52259ea63b9cc7102527b8badc4c091521762; no deployment or runtime change occurred.
+Release worktree remains detached at that SHA, with documentation alone dirty and
+staging empty. Preserve all preceding 590,351 documentation bytes as the exact
+prefix, SHA-256 19ec71fceaa8e1e9abd9bc27d79fb82dabf91dc4f1e2e39b7c8f8ea848c2f7c4.
+The earlier access-HOLD and UNKNOWN observations remain historical, not erased.
+
+### Current joined programmes and report scope
+
+My Programmes / Joined initially showed 19 because a UK region filter was active.
+Reset Search removed directory filters; the complete Joined list then showed 24,
+all captured on one 30-row page. These reconcile to 19 UK, one DE and four US
+advertiser-performance reporting rows. Do not treat the earlier filtered 19 as
+the complete account inventory or interpret invitations as joined programmes.
+
+UK reporting programmes: Create; anyvan; Safestore; Sparkol; Parcel ABC UK;
+Make a Will Online; Mymoneycomparison; Spotlight Oral Care; WebHosting UK Com Ltd.;
+Your Company Formations; Interparcel; Registered Office (UK) Ltd; CloudLearn;
+Emma App; Your Virtual Office London; ISOQAR Academy; brickzonehub; DHL ECommerce;
+Rewild Mobile UK.
+
+DE: 100percentpure DE/AT.
+US: Future Skills Academy; American College of Benefit Specialists (ACoBS);
+Alison US CA; Rewarx Studio AI.
+
+The directory's network-wide conversion, approval-rate and EPC figures are not
+Cheshire Today performance and were not counted as publisher earnings.
+No programme was joined, left, reapplied to or otherwise changed.
+
+### Complete 7-, 30- and 90-day advertiser-performance reports
+
+Nine actual report views cover three reporting regions times three explicit
+date ranges. Each window includes all 24 current joined merchant rows across
+GBP/EUR/USD. Current incomplete 4 December is excluded from these comparisons.
+The provider report timezone was not independently verified; these are its
+displayed inclusive calendar dates, not a claimed timezone conversion.
+
+| Complete report period | Days | Recorded clicks | Recorded sales/transactions | Pending commission | Approved commission | Declined commission |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| 27 November–3 December | 7 | 0 | 0 | 0 in every currency | 0 in every currency | 0 in every currency |
+| 4 November–3 December | 30 | 1 | 0 | 0 in every currency | 0 in every currency | 0 in every currency |
+| 5 September–3 December | 90 | 2 | 0 | 0 in every currency | 0 in every currency | 0 in every currency |
+
+These windows overlap and must not be added or described as successive-period
+growth. The only nonzero merchant activity is Alison US CA: zero clicks in seven
+days, one in 30 days and two in 90 days, with zero sales, sale amount or commission.
+Every other merchant, including Safestore, has zero recorded clicks and zero
+sales/commission in each inspected period. These clicks do not establish
+independent humans, incremental demand or return on investment.
+
+To resolve transaction-type/lead ambiguity, the Transactions report was separately
+verified for 1 January–4 December 2026, Transaction Date, Payment Status=All,
+Transaction Status=All, and all eleven offered transaction types explicitly
+selected, including Lead and Sale. All five offered reporting regions were
+covered: United Kingdom, United States of America, Germany, US Dollar Zone and
+Eurozone. Each returned zero pending, approved, bonus, total and declined
+transactions and zero amount/commission. Thus no qualifying-lead transaction is
+recorded in Awin within this inspected scope; this is not a merchant CRM census
+or proof that no untracked enquiry occurred.
+
+The current GBP dashboard Earnings Summary showed payable GBP0.00, approved
+GBP0.00 and pending review GBP0.00. Payment History independently stated
+"There is no payment history for this region" for GBP, USD and EUR. No recorded
+Awin payout was found. No invoice, payout request, payment setting or credentials
+were changed. Awin results do not certify the absence of off-platform revenue.
+
+### Safestore: zero baseline versus publication-to-observation
+
+The accepted pre-promotion baseline remains zero merchant clicks, leads and
+commission. A separate UK merchant report explicitly covered 27 November through
+4 December, including today's partial data through observation. Safestore
+returned zero impressions, zero clicks, zero sales, zero sale amount and zero
+commission. The all-type transaction evidence above also contains no Lead record.
+The absolute comparison is therefore unchanged at zero recorded clicks, zero
+qualifying leads and zero pending/approved/declined commission. A 0/0 click-to-
+conversion ratio is undefined; do not present the UI's 0% fallback as a measured
+conversion rate, calculate percentage growth from zero, or diagnose tracking as
+broken merely because results are zero. Provider processing/reporting delay and
+unmeasured tracking completeness remain limitations of this snapshot.
+
+The owner supplied the original campaign URL in this final-review instruction:
+
+https://cheshiretoday.co.uk/guides/best-self-storage-services-uk-home-business?utm_source=facebook&utm_medium=social&utm_campaign=social_publishing&utm_content=self_storage_cheshire_20261127
+
+Record its identity exactly: source=facebook; medium=social;
+campaign=social_publishing; content=self_storage_cheshire_20261127. This resolves
+the previously unrecovered URL from owner evidence, not an independent inspection
+of the historical Facebook post. The earlier wording that generic social_publishing
+was not established as the Safestore campaign remains a historical attribution
+qualification: this promotion now demonstrably shares that campaign name, while
+utm_content is the distinguishing identifier. The generic campaign's previously
+reported 217 sessions cannot all be assigned to Safestore.
+
+Reused morning guide evidence remains ten unattributed landing sessions, nine
+active users and 3 seconds average engagement/session for 27 November–3 December.
+No GA4 query was repeated. Supplying the URL does not retroactively attribute
+those ten visits to this Facebook post. A website guide visit is not an Awin
+merchant click; a merchant click is not a qualifying lead; pending commission is
+not approved revenue or a payout. Website UTMs do not by themselves establish
+Awin click-reference attribution. The tracked campaign URL was recorded as text,
+not visited, and no merchant link or tracking URL was clicked during this review.
+
+### Commercial decision and closeout
+
+Recommendation: keep the existing Safestore placement/promotion under small,
+organic observation until the next full review on 11 December 2026. There is no
+recorded monetisation improvement, but sparse unattributed guide traffic does not
+justify declaring the strategy failed, paying to scale it, changing programmes,
+redesigning the guide or starting another technical investigation. Any later
+distribution adjustment should target genuine storage/moving intent and remain
+in the separately authorised Facebook workflow; none was executed here.
+
+No other current programme demonstrates proven Cheshire Today commercial returns.
+Alison US CA is the only observed click signal and remains weak evidence, with
+no verified lead, sale or commission. Existing business/service/education
+programmes may fit useful editorial topics, but network EPCs and thematic fit are
+not measured publisher revenue and are not grounds for new programme applications.
+
+Peirce independently reconciled the 24-programme inventory, nine report views,
+0/1/2 nested-window click totals, zero monetisation, payment-history scope and
+campaign-attribution limitations against saved evidence. Primary reconciliation
+used the actual returned merchant rows, filter/date states and transaction totals,
+not reviewer opinion alone. Durable evidence, including actual Safari screenshots,
+report observations, structured aggregate JSON and the exact documentation before-
+image, is preserved in
+/Users/iuliandumitrascu/Downloads/CheshireToday-Commercial-Reviews/20261204/awin-final.
+awin-evidence-manifest.json records integrity; all earlier evidence is unchanged.
+
+The outstanding Awin section and the remaining 4 December commercial review are
+closed with the stated attribution, traffic-quality, reporting-delay and target-
+record qualifications. Numerical December targets remain unverified in recovered
+records; this affiliate-only task did not invent targets or reopen their research.
+Next full commercial review: 11 December 2026. Where suitable, compare the next
+complete week 4–10 December with 27 November–3 December, retaining the same metric
+definitions and allowing for provider reporting delays. This is a recorded review
+date, not creation of an automation or authority for extra investigations.
+
+Only append-only documentation and local evidence artifacts changed. No artificial
+affiliate clicks, programme applications, paid promotion, paid AI requests,
+production data mutations, implementation, tests, builds, commits, pushes or
+deployments occurred. Preserve existing website functionality, unfinished work,
+40/40/20, advertising prices/placements and all editorial/operational safeguards.
+Geographical accuracy remains observation-only and discretionary development
+remains frozen. Scheduler remains operationally ACTIVE as last verified; no fresh
+scheduler audit or change was undertaken. No suspended scheduler worktree was
+accessed. Preserve deferred security findings, physical-iPhone qualifications and
+the unresolved 22 November batch-3 bookkeeping qualification.
+QA-OPS-001 remains HIGH OPEN.
+
+## 4 December 2026, 18:47 UTC — bounded alternate SEO-renderer escaping correction (local only)
+
+Owner authorised the three-file correction after accepting the completed historical
+reconciliation and independent Peirce/Gauss reviews. Historical investigation was
+not repeated. Release worktree remains detached at the accepted production commit
+e1a52259ea63b9cc7102527b8badc4c091521762. Accepted production deployment remains
+dep-dc9d7hom7kps73fs964g; no fresh production request or deployment was performed.
+Before this work, documentation alone was dirty and staging was empty. Preserve
+all preceding 600,359 documentation bytes as the exact prefix, SHA-256
+7a976295ec18f17b7eec70597ffdeee4035b19fc16dc437986cac7d1ece9e0f6.
+
+### Authorised implementation and preserved boundaries
+
+Only backend/server.py, tests/test_article_canonical_routes.py and this append
+changed. Runtime changes are confined to get_seo_article_page():
+
+- Apply standard-library html.escape to dynamic HTML text and quoted attributes,
+  including title, description, author, category, image, canonical and date sinks.
+- Keep raw values separate for JSON-LD. Select the existing summary/body
+  description source and 160-character limit; empty or whitespace-only content
+  falls back to the raw title before HTML encoding. JSON-LD descriptions no longer
+  contain HTML entities introduced solely for HTML attributes.
+- Escape stored body content before inserting only the renderer-owned paragraph
+  and line-break markup. Stored HTML becomes literal text rather than executable
+  or interpreted markup; this is an intentional security change. Preserve the
+  existing newline structure and full body, without the main renderer's paragraph
+  cap, content stripping or new truncation.
+- Serialize raw JSON-LD normally and escape every literal less-than character as
+  the JSON Unicode escape \\u003c. This preserves json.loads round-trip values
+  while preventing both closing-script injection and HTML5 escaped/double-escaped
+  script-state transitions. Do not HTML-escape the whole JSON document.
+
+serve_article_html() and every other existing top-level function remain unchanged
+against HEAD by AST comparison. Existing lookup/archive provenance, Mongo-ID
+canonical identity, compatibility routing, Manual Review/archive HTTP 200 plus
+noindex contracts, force-live exceptions, image selection/normalisation, signed
+query handling, publication-date selection, cache headers and GET/HEAD route and
+delegation code are unchanged. No email-service helper was imported and no new
+renderer, endpoint, dependency or infrastructure was introduced. Existing image
+normalisation is preserved, not newly certified for every historical provider URL.
+This correction does not claim site-wide renderer/security closure.
+
+### RED-to-GREEN and directly relevant verification
+
+Tests reuse the canonical module's existing fake-database and Request fixtures.
+All fixtures are inert strings and documents; none was sent to production.
+
+1. Before runtime correction, the initial 29 added cases produced 20 expected
+   failures and nine passing controls, with 28 existing cases deselected. They
+   demonstrated broken HTML attribute/text handling, interpreted body markup,
+   script-boundary termination and description fallback/JSON round-trip defects.
+   That initial RED test snapshot had SHA-256
+   612e7ae31dae59d61c8005391c49716aa39a914383bb2164826632e7a83442c6;
+   its 29 cases remain unchanged, with six further cases appended below them.
+2. Independent review found that the initial closing-tag-only JSON protection
+   inherited from the main renderer did not cover HTML5's opening/comment script
+   state. Six added field fixtures first failed against that intermediate patch.
+   Replacing literal less-than characters with JSON Unicode escapes fixed the
+   issue without changing either other renderer. The tests explicitly enforce
+   that invariant because Python HTMLParser is not a complete HTML5 tokenizer.
+3. Final tests/test_article_canonical_routes.py: 63 passed, one pytest/anyio
+   assertion-rewrite warning, including all 35 new cases and all 28 existing
+   canonical/visibility cases. It covers raw-value round trips, title fallback,
+   safe paragraphs/line breaks, image normalisation and benign signed queries,
+   dates, cache/content-type/robots headers, and GET/HEAD registration/delegation.
+4. Final selected adjacent run: 277 passed, six explicitly deselected, 33 warnings,
+   in 1.39 seconds. The 63 focused cases overlap this total; do not add the counts.
+   Modules: test_article_canonical_routes, test_article_social_metadata,
+   test_admin_indexing_protection, test_public_hub_route_alignment,
+   test_public_route_not_found, test_sitemap_lastmod, test_guide_social_metadata,
+   test_advertise_social_metadata and test_admin_public_article_eligibility.
+
+Initial unconfigured canonical execution returned 56 passed and one environment
+failure because backend/frontend_build was absent. Subsequent executions used
+the preserved approved /private/tmp/ct-ai-geography-20261204/build as an in-process
+SPA fixture, without creating/copying a build or changing repository paths.
+Its existing asset-manifest, main JavaScript and CSS hashes still match the
+accepted AI-geography evidence manifest. No frontend build was necessary or run:
+there are no frontend changes. Final focused/selected runs disabled socket
+connections and explicitly used local test DB/settings; no lifespan/startup or
+production service was invoked.
+
+### Six unchanged adjacent-suite failures — not a broad GREEN claim
+
+The first complete adjacent run returned 271 passed and six failures before the
+six final JSON opening-state cases were appended. Those failures remain unfixed:
+
+- test_article_social_metadata.py: its three image cases patch the older
+  _find_article_by_any_id helper, while the unchanged main renderer uses
+  _find_article_with_archive_provenance. The intended fake article is bypassed.
+- test_public_hub_route_alignment.py:
+  test_local_chronology_preserves_other_server_surface_implementations and
+  test_local_chronology_preserves_homepage_latest_hero_and_sidebar_contracts
+  freeze implementations against 23079ccc despite accepted later changes.
+- test_public_route_not_found.py:
+  test_supported_spa_path_serves_frontend_index assumes generic index-sentinel
+  identity for /advertise, which has an accepted dedicated metadata response.
+
+A separate offline, parent-equivalent reproduction returned the same six
+failures using HEAD-backed server source for source assertions, unchanged
+production functions, an inert empty database and blocked socket connections.
+It was not a separate clean-checkout/full-suite run. AST comparison established
+that get_seo_article_page is the only changed top-level function; none of those
+six tests exercises it. Gauss independently confirmed the source-level baseline
+classification. No old assertion or fixture was edited, skipped in source,
+deleted or repaired to manufacture a pass. Their explicit deselection applies
+only to the final selected run. Do not describe the complete nine-module suite
+as unqualified GREEN. The warnings include pre-existing/dependency deprecations,
+pytest import-order rewriting and gzip object finalisation; no warning repair
+or suppression was bundled into this correction.
+
+### Independent review, integrity and local verdict
+
+Peirce's security review and Gauss's functional review both found the initial
+HTML5 script-state P2; both subsequently passed the corrected scoped source
+diff with no remaining blocker. They confirmed preserved routing, provenance,
+canonical/robots/force-live, date/image/cache/HEAD behaviour and unchanged
+existing matrices. Reviews were read-only; primary execution supplies the test
+results and qualifications above.
+
+Final reviewed runtime SHA-256:
+3919d40445f946b47b8eca360c4827c9ef4226492059c95d2480316598556553.
+Final regression SHA-256:
+4cb0cc76f530ec065becbee142fa7419559cada46e946436dcd67a82545781d7.
+
+Local bounded correction: PASS with the explicitly recorded adjacent-test
+baseline limitations; not committed, pushed, deployed or production-accepted.
+The production security finding is not closed by a local candidate. No live
+payload, production injection/exploitation, article/database mutation, paid AI
+request, operational control, scheduler change or suspended scheduler-worktree
+access occurred. Original unfinished work and protected metadata are preserved.
+All existing website/Admin/geographical improvements, routing identities,
+editorial safeguards, image alignment, advertising positions, newsletter
+behaviour, SEO identities and 40/40/20 remain outside the delta. Discretionary
+development otherwise remains frozen. Scheduler remains operationally ACTIVE
+as last verified, not freshly audited in this implementation. QA-OPS-001 remains
+HIGH OPEN. Await separate owner approval before commit, push or deployment.

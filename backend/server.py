@@ -6302,6 +6302,7 @@ async def get_seo_article_page(article_id: str, request: Request):
     Returns full article content with proper meta tags + JSON-LD for indexing.
     """
     from fastapi.responses import HTMLResponse
+    import html as _html
     import json
 
     try:
@@ -6325,7 +6326,7 @@ async def get_seo_article_page(article_id: str, request: Request):
         content = str(article.get("content") or "")
         summary = str(article.get("summary") or "")
         description_src = summary if len(summary.strip()) >= 40 else content
-        description = (description_src[:160]).replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;") if description_src else title
+        description = description_src[:160] if description_src.strip() else title
 
         def normalize_social_image_url(raw_image: str) -> str:
             image_url = str(raw_image or "").strip().replace("&amp;", "&")
@@ -6361,12 +6362,20 @@ async def get_seo_article_page(article_id: str, request: Request):
             from_archived_collection=from_archived_collection,
         )
 
-        # Basic content formatting
-        formatted_content = content.replace("\n\n", "</p><p>").replace("\n", "<br>")
-        if formatted_content and not formatted_content.startswith("<p>"):
+        # Treat stored content as text; only this renderer's paragraph markup is HTML.
+        formatted_content = _html.escape(content).replace("\n\n", "</p><p>").replace("\n", "<br>")
+        if formatted_content:
             formatted_content = f"<p>{formatted_content}</p>"
 
-        safe_title = title.replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+        # Encode at HTML sinks, keeping the raw values for JSON-LD below.
+        safe_title = _html.escape(title)
+        safe_description = _html.escape(description)
+        safe_image = _html.escape(image)
+        safe_category = _html.escape(category)
+        safe_author = _html.escape(author)
+        safe_published_date = _html.escape(published_date)
+        safe_display_date = _html.escape(published_date[:10])
+        safe_canonical_url = _html.escape(canonical_url)
 
         json_ld = {
             "@context": "https://schema.org",
@@ -6385,6 +6394,8 @@ async def get_seo_article_page(article_id: str, request: Request):
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical_url},
             "articleSection": category,
         }
+        # JSON escapes preserve values and prevent HTML script tokenizer transitions.
+        json_ld_str = json.dumps(json_ld).replace("<", "\\u003c")
 
         html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -6392,31 +6403,31 @@ async def get_seo_article_page(article_id: str, request: Request):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{safe_title} | Cheshire Today</title>
-  <meta name="description" content="{description}">
-  <meta name="author" content="{author}">
+  <meta name="description" content="{safe_description}">
+  <meta name="author" content="{safe_author}">
   <meta name="robots" content="{robots_directive}">
 
-  <link rel="canonical" href="{canonical_url}">
+  <link rel="canonical" href="{safe_canonical_url}">
 
   <meta property="og:type" content="article">
-  <meta property="og:url" content="{canonical_url}">
+  <meta property="og:url" content="{safe_canonical_url}">
   <meta property="og:title" content="{safe_title}">
-  <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{image}">
+  <meta property="og:description" content="{safe_description}">
+  <meta property="og:image" content="{safe_image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Cheshire Today">
-  <meta property="article:published_time" content="{published_date}">
-  <meta property="article:section" content="{category}">
+  <meta property="article:published_time" content="{safe_published_date}">
+  <meta property="article:section" content="{safe_category}">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="{canonical_url}">
+  <meta name="twitter:url" content="{safe_canonical_url}">
   <meta name="twitter:title" content="{safe_title}">
-  <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{image}">
+  <meta name="twitter:description" content="{safe_description}">
+  <meta name="twitter:image" content="{safe_image}">
   <meta name="twitter:site" content="@CheshireToday">
 
-  <script type="application/ld+json">{json.dumps(json_ld)}</script>
+  <script type="application/ld+json">{json_ld_str}</script>
 
   <style>
     body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; }}
@@ -6431,13 +6442,13 @@ async def get_seo_article_page(article_id: str, request: Request):
   <article>
     <h1>{safe_title}</h1>
     <div class="meta">
-      <span>By {author}</span> |
-      <span>{category}</span> |
-      <time datetime="{published_date}">{published_date[:10] if published_date else ""}</time>
+      <span>By {safe_author}</span> |
+      <span>{safe_category}</span> |
+      <time datetime="{safe_published_date}">{safe_display_date}</time>
     </div>
-    {f'<img src="{image}" alt="{safe_title}">' if image else ''}
+    {f'<img src="{safe_image}" alt="{safe_title}">' if image else ''}
     <div class="content">{formatted_content}</div>
-    <a href="{canonical_url}" class="cta">Read Full Article on Cheshire Today</a>
+    <a href="{safe_canonical_url}" class="cta">Read Full Article on Cheshire Today</a>
   </article>
 </body>
 </html>"""

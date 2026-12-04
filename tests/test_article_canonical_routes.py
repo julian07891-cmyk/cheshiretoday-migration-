@@ -1,6 +1,10 @@
 import asyncio
+import html
+import json
 import os
 import re
+from copy import deepcopy
+from html.parser import HTMLParser
 from types import SimpleNamespace
 
 import pytest
@@ -470,3 +474,239 @@ def test_sensitive_query_values_are_not_forwarded(monkeypatch):
     assert_permanent_redirect(response)
     assert "private" not in response.headers["location"]
     assert "secret" not in response.headers["location"]
+
+
+class LegacySeoParser(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.elements = []
+        self.scripts = []
+        self.in_script = False
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+        if tag == "script":
+            self.scripts.append({"attrs": dict(attrs), "text": ""})
+            self.in_script = True
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_script = False
+
+    def handle_data(self, data):
+        if self.in_script:
+            self.scripts[-1]["text"] += data
+
+    def metadata(self, name):
+        return [
+            attrs.get("content")
+            for tag, attrs in self.elements
+            if tag == "meta" and (attrs.get("name") or attrs.get("property")) == name
+        ]
+
+
+@pytest.mark.parametrize(
+    "field", ["title", "summary", "category", "author", "image", "publishedDate"]
+)
+def test_legacy_seo_contextually_escapes_dynamic_fields(monkeypatch, field):
+    value = 'Report &copy; & O\'Brien "quoted" <em data-injected="yes">detail</em>'
+    if field == "image":
+        value = 'https://images.example.com/photo.jpg?x=" onerror="inert&label=<em>'
+    document = article_document(**{field: value})
+    before = deepcopy(document)
+    install_database(monkeypatch, active=[document])
+
+    response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    source = response.body.decode("utf-8")
+    parsed = LegacySeoParser(source)
+    description = document["summary"][:160]
+
+    assert response.status_code == 200
+    for name, expected in {
+        "description": description,
+        "og:description": description,
+        "twitter:description": description,
+        "author": document.get("author", "Cheshire Today"),
+        "og:title": document["title"],
+        "twitter:title": document["title"],
+        "article:section": document["category"],
+        "article:published_time": document["publishedDate"],
+        "og:image": document["image"],
+        "twitter:image": document["image"],
+    }.items():
+        assert parsed.metadata(name) == [expected]
+    assert f'<h1>{html.escape(document["title"])}</h1>' in source
+    assert f'<span>By {html.escape(document.get("author", "Cheshire Today"))}</span>' in source
+    assert f'<span>{html.escape(document["category"])}</span>' in source
+    assert not any("data-injected" in attrs for _, attrs in parsed.elements)
+    assert not any(key.lower().startswith("on") for _, attrs in parsed.elements for key in attrs)
+    image_attrs = [attrs for tag, attrs in parsed.elements if tag == "img"]
+    assert image_attrs == [{"src": document["image"], "alt": document["title"]}]
+    assert document == before
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "First line\ncontinues.\n\nSecond paragraph.",
+        '<script data-injected="yes">inert fixture</script>\n\n<img src=x onerror="inert">',
+        "<p>Stored markup stays literal.</p>\n<p>Another paragraph.</p>",
+        "Literal &lt;tag&gt; &copy; & O'Brien — Cheshire\n\nA < B.",
+        "",
+    ],
+)
+def test_legacy_seo_body_is_literal_text_with_safe_paragraphs(monkeypatch, content):
+    document = article_document(content=content)
+    install_database(monkeypatch, active=[document])
+
+    response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    source = response.body.decode("utf-8")
+    expected = html.escape(content).replace("\n\n", "</p><p>").replace("\n", "<br>")
+    expected = f"<p>{expected}</p>" if expected else ""
+
+    assert response.status_code == 200
+    assert f'<div class="content">{expected}</div>' in source
+    parsed = LegacySeoParser(source)
+    assert len(parsed.scripts) == 1
+    assert parsed.scripts[0]["attrs"] == {"type": "application/ld+json"}
+    assert not any("data-injected" in attrs for _, attrs in parsed.elements)
+    assert not any(key.lower().startswith("on") for _, attrs in parsed.elements for key in attrs)
+
+
+@pytest.mark.parametrize("field", ["title", "summary", "category", "author", "image", "publishedDate"])
+def test_legacy_seo_json_ld_is_script_safe_and_round_trips_raw_values(monkeypatch, field):
+    value = 'Cheshire &copy; & "quoted" </ScRiPt><script data-injected="yes">inert</script> café'
+    if field == "image":
+        value = "https://images.example.com/" + value
+    document = article_document(**{field: value})
+    before = deepcopy(document)
+    install_database(monkeypatch, active=[document])
+
+    response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    parsed = LegacySeoParser(response.body.decode("utf-8"))
+
+    assert response.status_code == 200
+    assert len(parsed.scripts) == 1
+    assert parsed.scripts[0]["attrs"] == {"type": "application/ld+json"}
+    schema_text = parsed.scripts[0]["text"]
+    assert "</" not in schema_text
+    schema = json.loads(schema_text)
+    assert schema["headline"] == document["title"]
+    assert schema["description"] == document["summary"][:160]
+    assert schema["articleSection"] == document["category"]
+    assert schema["author"]["name"] == document.get("author", "Cheshire Today")
+    assert schema["image"] == [document["image"]]
+    assert schema["datePublished"] == document["publishedDate"]
+    assert schema["dateModified"] == document["publishedDate"]
+    assert document == before
+
+
+@pytest.mark.parametrize(
+    ("summary", "content", "expected"),
+    [
+        ("", "", None),
+        ("short summary", "", None),
+        ("", " \n\t ", None),
+        ("short summary", 'Body &copy; & "quoted" <b>detail</b>', 'Body &copy; & "quoted" <b>detail</b>'),
+        ('Long summary with at least forty characters & "quotes" <detail>', "Body", 'Long summary with at least forty characters & "quotes" <detail>'),
+    ],
+)
+def test_legacy_seo_description_fallback_escapes_only_html(monkeypatch, summary, content, expected):
+    title = 'Fallback &copy; & "quoted" <em>title</em>'
+    document = article_document(title=title, summary=summary, content=content)
+    install_database(monkeypatch, active=[document])
+
+    response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    parsed = LegacySeoParser(response.body.decode("utf-8"))
+    expected = title if expected is None else expected
+
+    assert response.status_code == 200
+    for name in ("description", "og:description", "twitter:description"):
+        assert parsed.metadata(name) == [expected]
+    assert json.loads(parsed.scripts[0]["text"])["description"] == expected
+
+
+@pytest.mark.parametrize(
+    ("image", "expected"),
+    [
+        ("https://images.example.com/photo.jpg?crop=40:21,offset-x50&x=%2F%2B&s=signed123", None),
+        ("https://i.guim.co.uk/img/media/clean.jpg?width=1200&quality=85&precrop=40:21,offset-x50,offset-y0&s=signed123", None),
+        ("https://images.example.com/photo.jpg?x=1&amp;y=2", "https://images.example.com/photo.jpg?x=1&y=2"),
+        ("https://ichef.bbci.co.uk/standard/240/example.jpg", "https://ichef.bbci.co.uk/standard/1024/example.jpg"),
+        ("https://i2-prod.cheshire-live.co.uk/ALTERNATES/s615/example.jpg", "https://i2-prod.cheshire-live.co.uk/ALTERNATES/s1200/example.jpg"),
+        (None, "https://cheshiretoday.co.uk/social-share.jpg"),
+    ],
+)
+def test_legacy_seo_preserves_image_normalization_and_signed_queries(monkeypatch, image, expected):
+    monkeypatch.setenv("PUBLIC_URL", "https://cheshiretoday.co.uk")
+    document = article_document(image=image)
+    before = deepcopy(document)
+    install_database(monkeypatch, active=[document])
+
+    response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    parsed = LegacySeoParser(response.body.decode("utf-8"))
+    expected = image if expected is None else expected
+
+    assert response.status_code == 200
+    assert parsed.metadata("og:image") == [expected]
+    assert parsed.metadata("twitter:image") == [expected]
+    assert [attrs["src"] for tag, attrs in parsed.elements if tag == "img"] == [expected]
+    assert json.loads(parsed.scripts[0]["text"])["image"] == [expected]
+    assert document == before
+
+
+def test_legacy_seo_get_head_preserve_dates_headers_and_delegation(monkeypatch):
+    date = "2026-07-22T23:47:27.123+01:00"
+    document = article_document(publishedDate=date)
+    install_database(monkeypatch, active=[document])
+
+    get_response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    head_response = asyncio.run(server.head_seo_article_page(MONGO_ID, request()))
+
+    assert get_response.status_code == head_response.status_code == 200
+    assert get_response.body == head_response.body
+    assert dict(get_response.headers) == dict(head_response.headers)
+    assert get_response.headers["cache-control"] == "public, max-age=3600"
+    assert get_response.headers["x-robots-tag"] == "index, follow, max-image-preview:large"
+    assert get_response.headers["content-type"] == "text/html; charset=utf-8"
+    parsed = LegacySeoParser(get_response.body.decode("utf-8"))
+    assert parsed.metadata("article:published_time") == [date]
+    assert [(attrs["datetime"]) for tag, attrs in parsed.elements if tag == "time"] == [date]
+    schema = json.loads(parsed.scripts[0]["text"])
+    assert schema["datePublished"] == schema["dateModified"] == date
+    for method, endpoint in (("GET", server.get_seo_article_page), ("HEAD", server.head_seo_article_page)):
+        assert any(
+            route.path == "/api/seo/article/{article_id}"
+            and method in route.methods
+            and route.endpoint is endpoint
+            for route in server.app.routes
+        )
+
+
+@pytest.mark.parametrize("field", ["title", "summary", "category", "author", "image", "publishedDate"])
+def test_legacy_seo_json_ld_escapes_html_script_opening_sequences(monkeypatch, field):
+    value = 'Cheshire <!--<script> opening sequence & "quotes" — raw value'
+    if field == "image":
+        value = "https://images.example.com/" + value
+    document = article_document(**{field: value})
+    install_database(monkeypatch, active=[document])
+
+    response = asyncio.run(server.get_seo_article_page(MONGO_ID, request()))
+    parsed = LegacySeoParser(response.body.decode("utf-8"))
+
+    assert response.status_code == 200
+    assert len(parsed.scripts) == 1
+    schema_text = parsed.scripts[0]["text"]
+    # HTMLParser does not model HTML5's double-escaped script state. This
+    # stronger serialization invariant prevents entering it in a browser.
+    assert "<" not in schema_text
+    schema = json.loads(schema_text)
+    assert {
+        "title": schema["headline"],
+        "summary": schema["description"],
+        "category": schema["articleSection"],
+        "author": schema["author"]["name"],
+        "image": schema["image"][0],
+        "publishedDate": schema["datePublished"],
+    }[field] == value
