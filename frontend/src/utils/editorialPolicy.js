@@ -37,6 +37,42 @@ function textBlob(article) {
   return `${title} ${summary} ${content}`.trim();
 }
 
+// Disambiguate only court approval of a financial transaction, not crime in a
+// Finance-labelled article. The primary subject must be in the headline;
+// incidental financial references in the body cannot rescue court reporting.
+export function getFinancialCourtPolicyText(article) {
+  const title = norm(article?.title);
+  const summary = norm(article?.summary);
+  const lead = `${title} ${summary}`;
+  const t = textBlob(article);
+  if (!/\b(bank|banking|building\s+societ(?:y|ies)|insurer|insurance|financial\s+institution)\b/.test(title)) return t;
+  if (!/\b(takeover|merger|acquisition)\b|\btransfer\b[^.!?\n]{0,100}\bbusiness\b|\bbusiness\b[^.!?\n]{0,100}\btransfer\b/.test(title)) return t;
+  if (/\b(crime|criminal|fraud|scam|money\s+launder(?:ing|ed)|bribery|corruption|prosecut(?:ed|ion|or)|convict(?:ed|ion)|crown\s+court|magistrates|court\s+heard)\b/.test(t)) return t;
+  const unconfirmedApproval = /\b(no|not|never|refused|rejected|denied|pending|awaiting|seeks?|seeking|sought|expected|likely|could|would|should|may|might|will|another|separately|allegations?|alleged)\b|\bto\s+be\b/;
+  const neutraliseApproval = value => value
+    .replace(/\bcourt\b(\s+(?:has\s+)?(?:approved|approves|sanctioned|sanctions)\b[^.!?\n]{0,100}\b(?:transfer|takeover|merger|acquisition)\b)/g,
+      (match, suffix) => unconfirmedApproval.test(match) ? match : suffix)
+    .replace(/(\b(?:transfer|takeover|merger|acquisition)\b[^.!?\n]{0,100}\b(?:approved|sanctioned)\s+by\s+(?:the\s+)?(?:high\s+)?)court\b/g,
+      (match, prefix) => unconfirmedApproval.test(prefix) ? match : prefix);
+  if (neutraliseApproval(lead) === lead) return t;
+  // Remove only the court token belonging to a qualified approval phrase.
+  // A different court clause stays intact, even in the same sentence.
+  return [title, summary, norm(article?.content)].map(value => neutraliseApproval(value)
+    .replace(/\bcourt\b(\s+approval\s+(?:was|is|marks?|marked)\s+(?:the\s+)?(?:final|last|key|major|important)\s+(?:(?:legal|regulatory)\s+)?(?:milestone|step|stage)\b[^.!?\n]{0,70}\b(?:transfer|takeover|merger|acquisition)\b)/g, "$1"))
+    .join(" ").trim();
+}
+
+// Policy-led household-finance reporting may ask about the "best" response.
+// This does not exempt buying guides, rankings, sponsored copy or other vetoes.
+export function isPolicyLedConsumerFinanceStory(article) {
+  const title = norm(article?.title);
+  const lead = `${title} ${norm(article?.summary)}`;
+  if (!/^(?:the\s+)?(?:chancellor|treasury|ofgem|financial\s+conduct\s+authority|fca|bank\s+of\s+england|government|regulator)\s+(?:wants?|urg(?:es?|ed)|warn(?:s|ed)|announces?|changes?|cuts?|raises?|sets?|plans?|proposes?|introduces?|scraps?|freezes?|says)\b/.test(title)) return false;
+  if (!/\b(energy\s+(?:bills?|tariffs?)|price\s+cap|mortgages?|savings|interest\s+rates?|consumer\s+credit)\b/.test(title)) return false;
+  if (!/\b(price\s+cap|budget|policy|regulat(?:ion|or)|urg(?:es?|ed|ing)|warn(?:s|ed|ing)?|interest\s+rates?)\b/.test(lead)) return false;
+  return !/\b(buying\s+guide|tried\s+and\s+tested|(?:reviewed|tasted)\s+and\s+rated|top|rank(?:ed|ing|ings)|sponsored|advertorial|affiliate|coupon|discount\s+code|shop\s+now)\b/.test(textBlob(article));
+}
+
 export function isPublicInterestException(article) {
   if (!article) return false;
   const t = textBlob(article);
@@ -89,7 +125,10 @@ export function isCrimeLike(article) {
     /\b(fraud|scam|money\s+launder(?:ing|ed))\b/;
 
   if (violentRe.test(t)) return true;
-  if (justiceRe.test(t)) return true;
+  // Only the contextual "court" token is neutralised. Every independent
+  // violent, justice, property-crime and fraud signal is still evaluated.
+  const justiceText = getFinancialCourtPolicyText(article);
+  if (justiceRe.test(justiceText)) return true;
   if (crimeRe.test(t)) return true;
 
   // Fraud/scam needs a justice context to be treated as crime

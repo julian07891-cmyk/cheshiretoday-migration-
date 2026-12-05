@@ -879,3 +879,97 @@ describe("Top Stories publication freshness", () => {
     ]);
   });
 });
+
+describe("contextual Finance eligibility without allocation changes", () => {
+  const now = Date.parse("2026-12-05T09:00:00Z");
+  const makeFinance = (id, hoursAgo, overrides = {}) => makeArticle(900, {
+    id: `article-${id}`, category: "Finance", scope: "uk", content: null,
+    publishedDate: new Date(now - hoursAgo * 3600000).toISOString(),
+    created_at: new Date(now - hoursAgo * 3600000).toISOString(),
+    ...overrides,
+  });
+  const bank = content => makeFinance("bank-approval", 33, {
+    title: "Coventry Building Society takeover of Co-op Bank approved by High Court – what it means for your savings and more",
+    summary: "Coventry Building Society’s takeover of The Co-operative Bank has been approved by the High Court, with the legal transfer due on 1 January.",
+    content,
+  });
+  const energy = content => makeFinance("energy-policy", 26, {
+    title: "The chancellor wants us all to fix our energy bills. But what’s the best deal for you?",
+    summary: "With the price cap rising in January, the government is urging households to consider fixed-rate energy tariffs.",
+    content,
+  });
+  const sentinel = () => makeFinance("sentinel", 40, {
+    category: "Business", title: "Manufacturing investment creates jobs",
+    summary: "A company announced new investment.", content: "A".repeat(1300),
+  });
+  const localHero = () => makeFinance("local-hero", 1, {
+    category: "Local News", scope: "cheshire", title: "Cheshire council approves service investment",
+    summary: "A local public services update.", content: "A".repeat(1300),
+  });
+
+  beforeEach(() => Date.now.mockReturnValue(now));
+
+  test.each([null, "complete"])("approved Finance examples enter chronological Latest with %s bodies", async bodyKind => {
+    const approval = bank(bodyKind === "complete" ? "The High Court approved the transfer of the bank's business. Accounts and savings will move on the agreed date." : null);
+    const policy = energy(bodyKind === "complete" ? "The chancellor urged households to consider fixing energy bills before the price cap changes. Fixed unit rates do not guarantee total bills; exit fees and usage matter." : null);
+    const hero = localHero();
+    await renderHomepage([sentinel(), approval, hero, policy, { ...approval }]);
+    expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(hero.title);
+    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([
+      policy.id, approval.id, sentinel().id,
+    ]);
+    expect(topCounterIds()).toContain(approval.id);
+    expect(topCounterIds()).toContain(policy.id);
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect(global.fetch.mock.calls[0][0]).toMatch(/\/api\/articles\?limit=80$/);
+  });
+
+  test("the separate court-sensitive Hero safeguard is unchanged", async () => {
+    const approval = { ...bank("A".repeat(1300)), publishedDate: new Date(now).toISOString() };
+    const ordinary = sentinel();
+    await renderHomepage([approval, ordinary]);
+    expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(ordinary.title);
+    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([approval.id]);
+  });
+
+  test("a newly eligible but old financial approval cannot bypass Top Stories freshness", async () => {
+    const approval = { ...bank(null), publishedDate: new Date(now - 8 * 86400000).toISOString() };
+    await renderHomepage([localHero(), approval, sentinel()]);
+    expect(topCounterIds()).not.toContain(approval.id);
+    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toContain(approval.id);
+  });
+
+  test.each([
+    ["generic best-deal shopping", { title: "Best energy deals to buy now", summary: "Government changes may affect bills." }],
+    ["buying guide", { content: "A buying guide to household energy tariffs." }],
+    ["ranked products", { content: "Our top 5 energy deals, ranked for shoppers." }],
+    ["word-number ranking", { title: "Ofgem price cap: the best energy tariffs — our top three", summary: "Compare providers and choose today's cheapest deal." }],
+    ["other word-number ranking", { title: "Ofgem price cap: the best energy tariffs — our top fifteen", summary: "Compare providers and choose today's cheapest deal." }],
+    ["sponsored promotion", { content: "This sponsored promotion compares energy providers." }],
+    ["affiliate promotion", { content: "Use our affiliate links for the best energy offers." }],
+    ["coupon promotion", { content: "Use a discount code to get this energy offer." }],
+    ["existing unrelated shopping veto", { content: "Our coffee machines were tried and tested." }],
+    ["criminal evidence", { content: "The director was jailed after a court trial." }],
+  ])("policy-led Finance wording cannot rescue %s", async (_label, changes) => {
+    const candidate = { ...energy(null), ...changes };
+    await renderHomepage([localHero(), sentinel(), candidate]);
+    expect(container.textContent).not.toContain(candidate.title);
+  });
+
+  test.each([
+    ["director sentenced", "The director was jailed after the bank takeover."],
+    ["fraud prosecution", "A fraud prosecution followed the transfer."],
+    ["criminal case", "The court considered a criminal case involving the merger."],
+    ["independent filler", "The celebrity released a music video."],
+  ])("a corporate approval cannot bypass %s", async (_label, content) => {
+    const candidate = bank(content);
+    await renderHomepage([localHero(), sentinel(), candidate]);
+    expect(container.textContent).not.toContain(candidate.title);
+  });
+
+  test("an incidental policy reference does not rescue a product-led best listicle", async () => {
+    const candidate = { ...energy(null), title: "Best mortgage deals ranked for borrowers", summary: "The chancellor discussed the budget." };
+    await renderHomepage([localHero(), sentinel(), candidate]);
+    expect(container.textContent).not.toContain(candidate.title);
+  });
+});

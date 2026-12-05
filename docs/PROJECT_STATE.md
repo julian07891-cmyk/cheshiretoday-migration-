@@ -9145,3 +9145,532 @@ behaviour, SEO identities and 40/40/20 remain outside the delta. Discretionary
 development otherwise remains frozen. Scheduler remains operationally ACTIVE
 as last verified, not freshly audited in this implementation. QA-OPS-001 remains
 HIGH OPEN. Await separate owner approval before commit, push or deployment.
+
+## 4 December 2026, 19:14 UTC — alternate SEO escaping release accepted (scoped closure)
+
+Owner approved and the agent executed the bounded release of
+df795c47d3514394bfea698daf07898b1379cb37, exact parent
+e1a52259ea63b9cc7102527b8badc4c091521762. The earlier local-only checkpoint and
+historical reconciliation remain intact. All preceding 609,274 documentation
+bytes are preserved as the exact prefix, SHA-256
+200201323672abb29fba47a20dcc81845b5ced11c8e7acdc78c469521ca21bc1.
+
+### Mandatory pre-flight and one authorised push
+
+Verified exact candidate/parent, clean detached release worktree, empty staging,
+and all three approved SHA-256 hashes. The GitHub origin is the authoritative
+cheshiretoday-migration- repository; fresh ls-remote showed full-scrape-prod at
+the expected e1a52259 parent. Initial sandbox DNS failure was resolved by the
+authorised network-enabled read; no Git URL, credentials or configuration changed.
+
+Actual Safari was accessible. Refreshed authenticated Render showed the expected
+parent Live on dep-dc9d7hom7kps73fs964g, Auto-Deploy On Commit, full-scrape-prod,
+one configured instance, and no competing deployment. Authenticated Admin verify
+returned HTTP 200 and valid=true. The final pre-push active-operations read was
+HTTP 200 at 2026-12-04T18:58:36.116272+00:00, status=known, reason=ok,
+coverage=active_operations_v1, with all eight counters zero: article_generation,
+article_import, article_maintenance, daily_brief, weekly_roundup,
+manual_newsletter, admin_ai and provider_evidence. This is process-local,
+point-in-time evidence, not a distributed lock; all_instances_covered=false was
+not concealed. The single configured instance was separately observed in Render.
+Scheduler status was running=true with eight jobs; the next displayed scheduled
+article run was 5 December at 06:00 UTC, not during the release window.
+
+Executed exactly one normal fast-forward push, e1a5225..df795c4, to
+origin/full-scrape-prod. No force push, manual deployment, duplicate deployment,
+service restart command or configuration change was performed. GitHub was
+verified at the full approved SHA after push and again after live acceptance.
+
+### Exact Render deployment
+
+Automatic deployment: dep-dc9gr2p5efls738jdk0g.
+Render displayed trigger Auto-Deploy, start 4 December 2026 at 18:59:23 UTC,
+duration 2m45s, and Deploy succeeded / Live for exact source
+df795c47d3514394bfea698daf07898b1379cb37. Live status was observed before the
+acceptance checks. Render's automatic build is the authorised release build;
+no local test or production-build command was repeated.
+
+### Benign live Safari acceptance
+
+Only existing benign articles and historical controls were read. No payload was
+injected into production, no malicious record was created, and no exploitation
+attempt, paid AI action, article save, visibility change, archive/restore,
+newsletter send, subscriber operation or merchant/ad click was performed.
+
+- Published control: Home Bargains holiday closures, article
+  6b115a23ad462dd7733df8ae. Public JSON and alternate HTML returned HTTP 200.
+  Safari DOMParser parsed head/body/article and exactly one JSON-LD block;
+  JSON.parse succeeded. Canonical, OG/Twitter URL and title, description, raw
+  schema values and image identity matched the expected article. The body
+  matched the complete escaped source plus renderer-owned paragraph/line-break
+  markup exactly, with 26 paragraphs and no introduced truncation. Actual Safari
+  rendered its title, date, image, text and canonical reader CTA correctly.
+- Alternate GET/HEAD both returned HTTP 200, text/html; charset=utf-8,
+  Cache-Control public, max-age=3600 and matching index/follow/max-image-preview
+  robots headers. The actual HEAD response body was empty. Main crawler HTML
+  for the same article returned HTTP 200, matching canonical/OG identity, valid
+  JSON-LD headline, nonempty body, social image metadata and the existing cache
+  directive. The main renderer was not changed by the deployed commit.
+- Dates retain the existing representation difference: this public API emits
+  2026-12-03T10:33:13 while alternate metadata/schema/time use
+  2026-12-03 10:33:13. An initial strict string-equality flag was false solely
+  because of that T/space distinction, not changed publication data. A second
+  published Finance control (6b12ab50ad462dd7733e0278) explicitly confirmed the
+  same publication value across API and alternate outputs at 07:00:38 on
+  4 December. No date-normalisation change was bundled into the release.
+- Historical archived Halton control 6ad066713c925a1c4cde08c7: alternate and main
+  HTML returned HTTP 200, identical canonical identity and noindex, follow,
+  max-image-preview:large. Alternate HEAD returned 200, no body and matching
+  noindex header. Its existing direct public JSON response was 200; no blanket
+  claim that archived direct JSON returns 404 is made.
+- One existing hidden Manual Review article was identified through the current
+  authenticated workspace and a bounded limit=1 read. Alternate/main HTML
+  returned 200 with matching canonical and noindex directives; alternate HEAD
+  returned 200, empty body and matching header; public article JSON returned
+  404 as intended. No hidden article body or unpublished title is copied into
+  this checkpoint, and no production record was altered to manufacture a control.
+  Archive-provenance and force-live variants beyond those observed remain covered
+  by the preserved isolated matrix, not individually certified in production.
+- Following the alternate page's existing CTA opened the correct canonical
+  public article. Actual Safari showed the accepted header/category/navigation,
+  Share control, category-only badge, hero, related sidebar, More Stories and
+  newsletter presentation. The homepage showed its current Hero, four recent
+  Top Stories, Latest, Business & Finance/More Stories, image layout and existing
+  advertising promotion. Ordinary content refreshes are not attributed to this
+  escaping change. No sampled public/Admin regression was observed; this is
+  bounded desktop Safari acceptance, not every page or physical-iPhone certification.
+- Admin authentication, grouped navigation, Editorial/Manual Review/Archive
+  workspaces remained available. No operational or mutation control was activated.
+
+### Preserved legacy image qualification
+
+The Finance control has an i.guim.co.uk signed image. Its generated alternate
+image agrees with its JSON-LD image and retains the signature parameter, but
+differs from the stored URL in the width parameter. This is the already existing
+alternate normaliser's width=1200 behaviour, not introduced by output escaping;
+the normaliser is unchanged against the production parent. Other observed query
+parameters were unchanged. The Home Bargains image matched exactly.
+
+Do not describe this as proof that every original signed URL is preserved
+byte-for-byte or that the Guardian signature remains valid after legacy resizing.
+No new provider-image fetch/signature audit or image repair was undertaken.
+This historical image-normalisation limitation is retained, not closed or silently
+fixed. It does not change the scoped escaping acceptance or authorise reopening
+image/layout development.
+
+### Post-release state and scoped closure
+
+Post-release authenticated Admin verify was HTTP 200 / valid=true. Activity at
+2026-12-04T19:11:11.093411+00:00 was HTTP 200, known/ok, active_operations_v1,
+process-local, with all eight counters zero and all_instances_covered=false.
+Scheduler status was HTTP 200, operationally ACTIVE, eight jobs. No scheduler
+configuration was changed. Existing owner restrictions and QA findings are not
+revoked by observing scheduler activity.
+
+Scoped alternate-renderer output-escaping finding: CLOSED — PRODUCTION ACCEPTED,
+based on exact deployed identity, benign live checks and retained isolated
+adversarial regression evidence. This is not broader security certification,
+certification of other renderers, a formal whole-site HTML audit, or evidence of
+absence of historical compromise. All other operational/security findings remain.
+
+Preserve the 63 focused passing tests, overlapping 277 selected adjacent passes,
+six documented unchanged baseline failures/deselections, RED evidence, Peirce
+security and Gauss functional reviews, and complete historical reconciliation.
+None was rerun or rewritten for release. Existing runtime/test hashes remain
+3919d40445f946b47b8eca360c4827c9ef4226492059c95d2480316598556553 and
+4cb0cc76f530ec065becbee142fa7419559cada46e946436dcd67a82545781d7.
+
+Only this append remains uncommitted after release; staging stays empty. Do not
+trigger a documentation-only deployment. Original unfinished work and protected
+metadata remain preserved; no suspended scheduler worktree was accessed.
+Discretionary development remains frozen. Preserve 40/40/20, all accepted public
+and Admin functionality, primary-location safeguards, seven-day Top Stories,
+strict newest-first Latest, permanent image alignment and advertising positions.
+QA-OPS-001 remains HIGH OPEN.
+
+## 4 December 2026 — owner acceptance of historical Google indexing reconciliation; freeze retained
+
+The owner accepted the completed historical Google indexing reconciliation and
+closed that read-only investigation. The underlying Google indexing problem
+remains UNRESOLVED. Closure of the technical investigation is not indexing
+recovery, a site-wide technical certification, or proof of Google's exclusion
+cause. Discretionary development remains FROZEN.
+
+Accepted production remains df795c47d3514394bfea698daf07898b1379cb37, the scoped
+alternate SEO-renderer security release recorded immediately above. No fresh
+production request, deployment verification or scheduler check was performed for
+this documentation-only decision. The release checkout remains detached at that
+commit, with empty staging and the existing uncommitted documentation preserved.
+
+### Authorisation boundary and agreed next review
+
+No additional crawler investigation, indexing implementation, sitemap
+resubmission, indexing request or discretionary development is authorised.
+Do not treat the security correction as an indexing remedy or reopen completed
+rendering, canonical, sitemap, image-layout, category or geographical work without
+new evidence and separate approval.
+
+At the already planned 11 December 2026 commercial review, perform the agreed
+STORED-ONLY URL Inspection follow-up for exactly the same virtual-office guide:
+
+https://cheshiretoday.co.uk/guides/best-virtual-office-services-small-business-uk
+
+Compare with the 4 December baseline below. Record report freshness, discovery
+status, last crawl and declared/Google-selected canonical evidence where available.
+Distinguish unknown, discovered, crawled-not-indexed and indexed states. N/A means
+unavailable stored evidence, not a demonstrated prohibition. Do not run Test Live
+URL, request indexing again or resubmit a sitemap. This checkpoint records the
+future review requirement; it does not perform the inspection or create a new
+automation. No action is needed merely because a report has not yet refreshed.
+
+### Preserved historical implementation reconciliation
+
+The following is the accepted historical record, not authority to repeat it.
+Verification/outcomes refer to retained historical evidence; no tests or live
+checks were repeated during reconciliation or this decision append. Actual Git
+diffs, archived/current project state, engineering and decision/QA records and
+available original Codex sessions were reconciled. Git dates and later narrative
+dates are distinguished where they differ.
+
+| Date / references | Original issue and actual work | Historical outcome / retained status / remaining limitation |
+| --- | --- | --- |
+| 8–26 February; 9004895, 0157c56 | Public-base canonical/share URLs, application Helmet provider and guide-specific browser metadata. | Foundations retained and subsequently refined; not evidence of Google indexing. |
+| 3–18 March; a391558, 0f6f4e0, 36e71a5, 82e193f, 025a290, d2e013d, c9aa4a5 | Mongo/UUID article lookup, slug routes, canonical redirects, sitemap identities and HEAD compatibility. | Implemented; UUID-preferred identity later superseded by July Mongo-ID policy. Do not restore conflicting identities or GET/HEAD behaviour. |
+| 3–5 March; dc6a1e3, 20756e1, df0d0c4 | Correct robots sitemap paths/Host and remove selected third-party bot blocks. | Root sitemap declarations retained. Google was already allowed; removing other bot blocks was not a Google-unblocking fix. |
+| 7–12 March; f4324ac then bc170be | SPA-only article delivery followed by recognised-crawler HTML and ordinary-browser SPA routing. | SPA-only approach superseded; separate response architecture retained. Raw browser shell alone does not establish a failed final Google render. |
+| April; 0e1d639, a676059, a31fcab, 707da88; 27c5a57 | Reduce list payload/candidate work; source-URL duplicate guards and durable archive protection; remove a risky global image-normalisation experiment. | Performance/archive improvements retained, image experiment removed. No measured Google-indexing benefit. Existing duplicate controls are distinct from later reverted experiments. |
+| 13–31 May; b6e336c then c152daa | Mixed date representations/fields caused empty news sitemap; mixed-date and creation-date fallback restored entries. | Recorded live result was 71 news entries instead of zero: a real technical defect. Creation-date freshness fallback later removed. Exact named rationale for c152daa not recovered; do not fabricate publication freshness. |
+| 18–27 May; c73b68e, 634043f, 29ddb09, 10e0741, 56d0098, 3c6d96e, 22914d1, 63a9fb0, 0a62c29 | Strategic category, substantive-story, gallery/filler and hidden Manual Review sitemap exclusions. | Hidden-record exclusion verified. 20 May GSC showed processing, with an older indexing report. Some keyword gates later broadened; a smaller sitemap was not proved to improve indexing. |
+| 13 May; 9ce8f8d then 8d8d2d3 | Initial image correction targeted alternate SEO endpoint, not active canonical-article Facebook renderer; active path corrected afterwards. | First patch did not fix observed preview and remained harmlessly separate; active-route fix succeeded. Signed image parameters must not be blindly rewritten. |
+| 24–25 May; 7efe329 then 7fef821 | Final exact-title/source duplicate guard added and explicitly reverted. | Rollback accompanied combined short-rewrite, RSS-fallback, duplicate-guard and Gemini instability/restoration of working baseline. No isolated finding rejects exact deduplication itself. Do not reintroduce reverted candidate without new evidence. |
+| 1 June investigation | Compared homepage-like ordinary article source against intended browser/crawler variants, redirects and sitemap membership. | Sampled recognised-crawler output correct; no route correction justified. Sitemap-listed fresh article was unknown to Google. Discovery lag was an interpretation, not proved cause. |
+| 11 June commits; later June narrative; 398be93 then 2218069 | Crawlable article index added; cache-busted /latest-articles worked while clean URL retained cached SPA. /article-index became canonical path. | Initial clean-path attempt unsuccessful and superseded; compatibility route retained. Do not rebuild this discovery workaround. |
+| 26 June; 6b80bff, 2b8194c | Thin main crawler article output gained substantive paragraphs, dates and NewsArticle data; date formatting corrected. | Historical output/schema checks passed: real rendering deficiency corrected. Successful output did not establish indexing. |
+| 27–30 June; ad8df82, 644b2b2, a2ef26f | Dedicated crawlable guide/hub HTML corrected inadequate SPA/homepage metadata; thin guides noindexed/excluded. | Content/canonicals/links verified. Eight thin guides excluded in recorded inventory. No indiscriminate thin-guide submission or new renderer warranted. |
+| 27 June–12 July; 7b1924d, cf57024 | Earlier sitemap filters omitted useful strategic coverage; relevant terms expanded, main sitemap UK/Business/Tech restrictions broadened. | Retained main/news policy distinction. Main-only change does not prove complete delivery of separate selective UK sitemap/RSS proposal. Do not restore overrestrictive keyword gates. |
+| 2–9 July; 3a55b5e then 2000dfd | Archived pages remained indexable; initial noindex treatment then caught legitimate force-live exceptions. | Archive noindex plus explicit force-live exception retained; Manual Review protection retained. Neither blanket indexability nor blanket archive noindex is accepted. |
+| 23 July; 98d582f | Consolidate Mongo-ID/current-title-slug identity with UUID/stale-slug compatibility redirects. | Canonical regression and production acceptance recorded. Old UUID reports are not automatically current defects. |
+| 23 July; 608ed7b, 0cf67e9, 13be6af | Align five category/eight town hubs; genuine unsupported-route 404; truthful content-based sitemap lastmod instead of every-request today. | Implementations/regression coverage retained. Do not invent freshness, unsupported hubs or homepage-200 fallbacks. |
+| 1 August; 6bfe896, 1e5c2da, 7ca1269 | Static homepage metadata accumulated beside settled route metadata; Helmet ownership/navigation cleanup. | Tests/build/live DOM, crawler, sitemap and robots acceptance recorded; QA-SEO-001 closed. Broad unrelated-route homepage fallback rejected; no indexing recovery claimed. |
+| 9 August; 275e131 | Alternate SEO endpoint had outdated canonical identity. | Canonical/visibility contract aligned; renderer compatibility retained. No authority for consolidation or replacement. |
+| 26 August; 24f381e, 9987dd1 | Admin first-byte indexing protection insufficient. | GET/HEAD noindex/crawler rules verified; historical 11 focused, 74 adjacent and nine sitemap passes; QA-SEO-002 closed. Indexing controls do not replace authentication. |
+| September; 70057e1, 0827e7f; cbb3ec7 then ccecaa9 | Bounded exact-homepage retrieval optimisation; later candidate-depth expansion reverted. | Five-request medians: handler about 1,082 to 708 ms, TTFB 1,868 to 1,544 ms. Residual latency remained. No crawl/indexing causation; pool expansion and force-live reduction not accepted remedies. |
+| September–October; Guardian safeguards, 41444da, efc79b1, 214f3d0, 78b7a5f | Weak RSS previews, source-led reporting depth, verification narration and similarity evidence addressed. | Narrow guards retained; similarity remained shadow evidence. Five historical Guardian repairs remained separate. No proof these caused exclusions; no word-count padding or uncalibrated duplicate enforcement. |
+| 16 October; f70d5e2, ddbec16 | Archive collection provenance could be lost and crawler visibility misclassified. | Both renderers corrected; 148 tests and selected production controls recorded. Not every historical archive/force-live combination certified. |
+| September–November; de87f23, 3d1f2f5, f02ea35; 30 November pilot | Safe authored/named/bare links and narrower automatic commercial matches; two contextual article edits completed. | Browser links/readbacks verified. Need Golf edit permanently cancelled. No indexing uplift established; do not restart cancelled edit or build duplicate linking functionality. |
+| 27 November–4 December metadata/security | Guide/advertising previews and later navigation/category/geographical releases preserved SEO contracts; df795c4 secured alternate-renderer output escaping. | Scoped accepted releases. Security evidence: 63 focused and 277 selected adjacent passes, with six unchanged baseline failures/deselections. Not indexing remedies; December GSC evidence predates security release. |
+
+### Preserved Search Console investigations and actual actions
+
+| Observation | Recovered evidence | Accepted interpretation / remaining gap |
+| --- | --- | --- |
+| May–June | Successful sitemap processing recorded; 26 June narrative records owner-completed live/indexing actions for article-index and selected stories. | Submission is not indexing. Matched subsequent per-URL outcomes not recovered. Elsewhere a recommendation alone is not execution evidence. |
+| 7 September audit, documented ea3f1dc | Failed canonical validation: 82 examples, historical UUIDs, legitimate query alternates and intentional archive noindex; sampled current canonicals/links/sitemaps coherent. | Mostly historical alternates. No current correction; explicit DO NOT PRESS VALIDATE FIX NOW. |
+| 15–16 October, 6c3bd8c | Current Wilmslow, Nantwich and Runcorn sitemap articles had coherent HTTP/canonical/OG/schema identities but were unknown to Google. | Website samples PASS; Google discovery PENDING. Planned 23 October follow-up not recovered. |
+| 3 November | Business hub, full Arighi Bianchi article and accounting guide had substantive Googlebot HTML, correct canonical/indexability/sitemap membership. Owner reported accepted requests for Business and article. | No shared block, wrong cached variant or Google-selected homepage canonical established. Later stored outcomes for those requested URLs not recovered. |
+| 13 November | Main sitemap Success/526 discovered, submitted/read 10 November; Pages report dated 9 November. | Processing confirmed, not indexing recovery; report predates submission. Proposed 20 November follow-up completion not recovered. |
+| 27 November initial tests | Wilmslow Tavern and virtual-office guide stored records unknown; article live render failed with shell/homepage identity, guide passed. | Genuine observed failure, not proof of wider cause. |
+| 27 November authorised repeat, 08:57:17 | Same article succeeded with canonical, rendered article and NewsArticle; first-party assets valid HTTP 200. Googlebot-style HTML had 506 body words and opening/final checkpoints. | Failure did not reproduce; original cause UNKNOWN. Simulated user agents were not authenticated Google crawls. No code correction justified. |
+| 27 November, 09:08:43 GMT | Exactly one virtual-office indexing request confirmed added to priority crawl queue. | Request accepted, not indexed. Stored-only follow-up, not another request. |
+| 4 December | Same guide still unknown to Google, no recorded crawl/canonical evidence. | Trial has not demonstrated indexing success. N/A is not a prohibition. |
+
+### Fixed 4 December baseline for the 11 December comparison
+
+Authenticated domain-property indexing reports are delayed aggregate snapshots,
+not a matched URL cohort or live census:
+
+| Observation | Report updated | Indexed | Crawled, currently not indexed | Discovered, currently not indexed |
+| --- | --- | ---: | ---: | ---: |
+| 3 November | 23 October | 1 | 1,931 | 495 |
+| 13 November | 9 November | 1 | 1,568 | 521 |
+| 27 November | 23 November | 1 | 1,418 | 522 |
+| 4 December | 30 November | 1 | 1,059 | 518 |
+
+Declining exclusion totals do not prove URLs became indexed: indexed remained
+one. On 4 December the other reasons totalled 133, giving 1,710 not-indexed URLs:
+noindex 125, not found three, redirect three, alternative proper canonical two,
+soft404 zero and Google-chosen-different-canonical zero. Cause/churn unknown.
+Main sitemap: Success, 526 discovered, submitted/read 10 November. News sitemap:
+Success, nine discovered, last read 30 November; submitted 12 July. Neither
+successful processing nor discovered counts establish indexing.
+
+The exact virtual-office guide stored status on 4 December was URL not on Google /
+URL is unknown to Google. No referring sitemaps/page detected; last crawl N/A;
+crawl, fetch, indexing permissions and declared/selected canonicals N/A. It had
+previously been verified in the live main sitemap, so no referring sitemap in
+stored inspection is not proof of current sitemap omission. No live test or
+indexing request was repeated on 4 December.
+
+| Stored performance window | Clicks | Impressions | Average position |
+| --- | ---: | ---: | ---: |
+| 6 October–2 November | 0 | 88 | 87.9 |
+| 29 October–25 November | 0 | 73 | 92.8 |
+| 4 November–1 December | 0 | 95 | 90.9 |
+| 2 September–1 December | 0 | 352 | 82.9 |
+
+The rolling 28-day windows overlap, not successive period-on-period growth.
+December performance freshness displayed 3.5 hours before observation; only the
+homepage appeared in its 28-day pages table. The three-month window is not an
+exact 90-day comparison. Query rows/anonymous coverage need not sum to whole-site
+totals; the query 'malware cheshire' alone is not security-incident evidence.
+
+### Evidence, independent challenge and closure limits
+
+Retain the complete accepted reconciliation and its supporting original records:
+docs/ARCHIVE/PROJECT_STATE_REDACTED_2026-08-06.md;
+docs/HISTORY/ENGINEERING_HISTORY_MASTER.md and ENGINEERING_LOG_JULY_2026.md;
+docs/DECISION_REGISTER.md; docs/QA/OPEN_FINDINGS.md;
+docs/ARCHITECTURE/SEO_AND_CRAWLERS.md; the 26 November consolidated master at
+/Users/iuliandumitrascu/Downloads/cheshire_today_project_state_CONSOLIDATED_CURRENT_UPDATED_20261126.md;
+the retained Codex session
+/Users/iuliandumitrascu/.codex/sessions/2026/07/17/rollout-2026-07-17T09-07-09-019f6f1d-746b-7553-b7a2-09c7ec97ff37.jsonl;
+and /Users/iuliandumitrascu/Downloads/CheshireToday-Commercial-Reviews/20261204/dashboard-evidence/.
+That evidence includes the stored virtual-office and sitemap/performance captures.
+
+Peirce and Gauss independently challenged the historical reconciliation and
+supported retaining the freeze. Their qualifications remain controlling:
+successful samples do not exclude every technical cause or establish long-term
+reliability; accepted requests are not indexed results; URL/report/crawl dates
+and shifted performance windows must not be conflated. Earlier requested
+comparison URLs were requested on different dates and are not untreated
+experimental controls. Only the same-guide comparison has the clearly recovered
+27 November request and 4 December stored baseline.
+
+Some early standalone session evidence and the referenced temporary November
+report archive were unavailable. Several planned follow-up outcomes were not
+recovered. Retained raw sessions do exist, including echoed handoffs; missing
+follow-up evidence is not proof an action never occurred. Do not claim an
+approach was never attempted merely because it is absent from current HEAD.
+
+Confirmed historical technical defects must remain distinct from possible
+content quality, AI generation, duplication, authority, crawl prioritisation,
+performance or response-variation factors. None is established as the current
+site-wide cause. No penalty or compromise is established. The successful
+27 November repeat does not erase the original failed test, and that failed
+test does not establish a persistent shared defect. The security release is not
+evidence of indexing improvement. Normal source-led editorial work/distribution
+may continue using existing functionality under existing authority, not as a
+proven indexing cure. Preserve 40/40/20 and all accepted safeguards.
+
+### Append-only preservation and final state
+
+The entire pre-existing 618343-byte documentation prefix has SHA-256
+589d7cacf2ed2a6bf516cc0945a97a6e59c1330272ce2f9aa6b844f4e199b107 and is
+preserved byte-for-byte. No runtime/test file, article, database, configuration or
+historical evidence was changed. No production/crawler request, indexing action,
+AI call, test, build, commit, push or deployment occurred. No suspended scheduler
+worktree was accessed. Staging remains empty; this decision is an uncommitted
+documentation append and must not trigger a documentation-only deployment.
+
+Scheduler remains operationally ACTIVE according to the accepted preceding
+release observation; no new check or configuration change is claimed here.
+Historical indexing reconciliation: ACCEPTED / CLOSED. Underlying Google
+indexing problem: UNRESOLVED. Discretionary development: FROZEN. Await the agreed
+11 December stored-only review; no additional technical action authorised.
+QA-OPS-001 remains HIGH OPEN.
+
+## 4 December 2026 — physical-iPhone attempt; owner-directed bounded Safari substitute
+
+The owner requested outstanding physical-iPhone acceptance. Relevant recorded
+device history and qualifications were reviewed first: the accepted natural-height
+minimum/image-layout closure, newsletter sizing, Admin Stages 1–3, public header,
+article sharing, category filters and primary-location/AI geography releases
+explicitly retain physical-device qualifications. Older responsive Safari evidence
+must not be relabelled as actual iPhone acceptance. Completed regression suites,
+builds and historical investigations were not repeated.
+
+Actual iPhone Mirroring was accessed and displayed its local Touch ID/Mac-login
+lock. No password or credential was entered. The owner was asked to unlock locally
+and instead instructed: 'Use safari instead of'. The physical-device attempt
+therefore remains NOT RUN / OUTSTANDING, not a website failure. No later iPhone
+connection, native iOS share sheet, physical touch/keyboard or iOS clipboard
+permission result is claimed.
+
+Accepted production remains df795c47d3514394bfea698daf07898b1379cb37. The detached
+release checkout matched; staging was empty, with only the existing documentation
+append dirty. No fresh Render/GitHub release audit or deployment was undertaken.
+Current public Safari pages and the existing authenticated Admin were inspected
+read-only. The owner-approved substitution was bounded: no repeat of the complete
+responsive-width matrix or every earlier fixture/acceptance case.
+
+### Actual Mac Safari observations — not physical-device acceptance
+
+Public evidence was captured in an isolated private Safari window to avoid
+unrelated account-tab titles. Optional analytics was rejected there. Responsive
+Design Mode displayed configured 390 x 900 at 80%, 2x; this is a Mac browser preview,
+not an iPhone or a fresh numerical CSS-geometry/overflow certification.
+
+| Requirement | Observed result / qualification |
+| --- | --- |
+| Branding, navigation and mobile menu | Desktop dark and configured-mobile branding/menu controls readable and contained. Expanded menu exposes Finance, AI & Tech and Newsletter, towns and Facebook follow access. Finance and AI & Tech clicks opened their correct category pages/headings. No follow/social publication action. |
+| Mobile search | Search button opened the existing menu/search input and focus was observed on Search news. Delamere query returned one canonical article link; following it opened the correct Delamere article. Existing full Escape/keyboard matrices were not repeated. |
+| Article reading and images | Delamere article expanded through Read more; sampled prose was readable in light appearance and article More Stories cards remained contained. Category-only badge was clean. Its portrait hero showed all four people head-to-foot. This is not a new certification of every compact crop, portrait or exact edge alignment. Accepted horizontal-cropping limitation remains. |
+| Sharing | Existing compact menu displayed Share via device, Facebook, WhatsApp, email and Copy article link, without leaving the viewport in the sampled view. No external target or native OS share sheet was activated. Native iOS behaviour remains outstanding. |
+| Copy link | Clicking Copy article link displayed Link Copied / Article link copied to clipboard and returned focus to Share. A separate paste readback did not match the article URL and contained unrelated clipboard contents. It was discarded without navigation or screenshot retention. Cause was not isolated; UI success is observed but end-to-end clipboard verification is INCONCLUSIVE, not a confirmed website defect. No further clipboard investigation authorised/performed. |
+| Newsletter | Actual light-mode inline article form showed fully contained email field and Subscribe button with consent wording readable. No input entered and no subscription submitted. Earlier homepage/other-width acceptance retained rather than repeated in full. |
+| Advertising / affiliate presentation | Homepage existing advertising proposition present; advertising page retained GBP15/29/59 per 30 days, upfront/manual-review/no-auto-renewal wording. Storage guide heading and affiliate-supported/commission disclosure readable in configured-mobile light view. No enquiry, checkout, advert or merchant affiliate click. Not fresh paid-campaign/attribution acceptance. |
+| Admin | Existing authenticated Admin available. Overview/grouped navigation and Editorial state observed; privacy-cropped screenshot shows all six areas, Published articles, Add Article, Manual Review and Archive, Social Publishing signpost and loaded-count scope wording. This is visual reachability, not activation of operational controls. |
+| Remaining Admin checks | Fresh category-filter/pagination interaction and primary-location/AI-assessment editor presentation NOT COMPLETED. Safari AX intermittently omitted page descendants; coordinate Add Article attempts failed windowNotFoundAtPosition even after raising the window. Final state did not show an opened editor. No save, location confirmation/clearing, AI review or operational action occurred. Existing accepted Safari/regression evidence remains, but no fresh or physical-device PASS is inferred. |
+| Themes / overflow | Sampled public dark/light views were readable and visibly contained. No new visible horizontal clipping or confirmed layout defect established in saved samples. No exhaustive theme/route/width cross-product, quantified overflow audit or one-pixel root-width investigation. |
+
+Confirmed new website defects: NONE ESTABLISHED by this bounded inspection.
+Device lock, computer-control targeting failures and inconclusive clipboard
+readback are acceptance qualifications, not demonstrated implementation causes.
+No design preference or known accepted cropping trade-off was promoted into a
+new defect. No implementation is authorised by this checkpoint.
+
+### Saved evidence and privacy
+
+Fourteen actual Safari PNGs plus evidence-manifest.json are preserved at:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/device-acceptance-20261204-safari-substitute
+
+The manifest records each image SHA-256, actual scope and the qualifications above.
+Public captures contain no other account tabs. The Admin evidence is a crop
+excluding browser chrome/private tab metadata; the private temporary full-window
+capture used only for cropping was removed. No subscriber/customer identifiers,
+credentials, unrelated clipboard contents or private account screenshots are
+retained in the delivered evidence. Broad raw Admin-tree/image emission was
+blocked by privacy review; allowlisted control observations and the privacy-safe
+crop were used instead. No bypass or expanded data disclosure was attempted.
+
+### Preservation and disposition
+
+The entire preceding 637269-byte documentation prefix, SHA-256
+515482e189bb2442d528127c6eb010b64e94d1ef34dbb5bd33e909b28abef024, is preserved
+byte-for-byte, including the security release and accepted historical indexing
+reconciliation/freeze decision. Only this documentation checkpoint was appended
+inside the repository. Existing evidence, runtime/test files and unfinished work
+were not changed. No tests, builds, article saves, paid AI requests, subscriber
+operations, operational actions, commits, pushes or deployments were performed.
+No suspended scheduler worktree was accessed. Staging remains empty.
+
+Disposition: bounded Mac Safari substitution COMPLETE WITH QUALIFICATIONS;
+full requested physical-iPhone acceptance remains OUTSTANDING. Native iOS sharing,
+physical clipboard behaviour and uncompleted current Admin editor/pagination
+checks are not closed. Await separate direction/access rather than repeating
+accepted responsive checks or beginning development. Discretionary development
+remains FROZEN; Google indexing remains unresolved and the 11 December stored-only
+follow-up is unchanged. Scheduler remains operationally ACTIVE per the accepted
+release observation, not a fresh check. QA-OPS-001 remains HIGH OPEN; preserve the
+unresolved 22 November batch-3 qualification and all other operational findings.
+
+## 5 December 2026 — bounded contextual Finance eligibility correction (local only)
+
+The owner accepted the completed Finance eligibility historical review and
+authorised implementation, not another historical investigation. The detached
+release checkout and fresh read-only remote full-scrape-prod both identify
+df795c47d3514394bfea698daf07898b1379cb37. No new Render deployment or production
+change occurred. The existing uncommitted documentation prefix is preserved.
+
+### Bounded implementation and preserved boundaries
+
+Only frontend/src/utils/editorialPolicy.js and
+frontend/src/pages/HomePageV1.jsx change runtime behaviour. The shared policy
+disambiguates individual court tokens belonging to explicit affirmative banking
+or insurance corporate takeover, merger, acquisition or business-transfer
+approval phrases. Financial subject and transaction must appear in the headline;
+incidental body references or a Finance category alone are insufficient. Negative,
+requested, prospective and unrelated court clauses are not silently exempted.
+Independent publisher crime labels, violent/property-crime, justice and fraud
+signals retain their existing checks. No article-ID or publisher exception.
+
+The homepage shopping check permits incidental "best" only in narrowly
+institution-and-action-led household-finance policy reporting. Buying guides,
+rankings/top lists, sponsored/affiliate/promotional copy and all separate filler
+checks remain applicable. Neither exception returns early around the remaining
+homepage safeguards. This is conservative deterministic phrase handling, not
+semantic classification or certification of every legitimate financial story.
+
+The separate Hero crime/public-interest guard, Hero selection, strict newest-first
+Latest, Hero exclusion, identifier/title deduplication, existing four-card Top
+Stories presentation and seven-day publication limit are unchanged. No candidate
+limit, request contract, pool fallback, category allocation, generation quota,
+40/40/20 strategy, layout, image handling, metadata, advertising, publication,
+manual override, geographical or security contract changes. Prospective/refused
+corporate approvals and noncriminal research "trial" ambiguities remain outside
+this narrow exception. Existing publication-allocation reporting limitations
+remain unresolved; no reporting repair or quota change was undertaken.
+
+### Regression and build evidence
+
+Existing modules HomePageV1.test.jsx and components/PublicHubPages.test.jsx were
+extended, not replaced. The valid baseline RED run reproduced seven failures with
+122 controls passing. A preceding fixture-helper Invalid time value mistake was
+corrected before runtime implementation; its log is retained as superseded harness
+evidence, not seven additional policy failures. Independent review then exposed
+over-broad approval/noun handling and incomplete ranking boundaries. Supplemental
+isolated runs reproduced six and three expected RED cases before correction.
+
+Final verification: eight directly relevant suites, 397/397 passing tests
+(139 focused homepage/public-hub cases plus 258 adjacent category, primary-location,
+article-linking, sharing and monetisation-restraint cases). Earlier draft/follow-up
+passes overlap and are not added to this total. Retained tests protect jailed
+directors, burglary, criminal-bank counterexamples, mixed court clauses, negation,
+prospective approval, product rankings/promotions, body-present/body-absent forms,
+chronology, deduplication, request counts, Hero safety and publication freshness.
+
+Final production frontend build succeeded with the existing Node fs.F_OK
+deprecation and stale Browserslist notices; no dependency update. Generated output
+is outside the worktree at /private/tmp/ct-finance-eligibility-20261205/build.
+Both changed runtime sources match the final build's source maps. Baseline and
+candidate CSS are byte-identical (SHA-256
+d8e17cb713f5f3bd89892b4d0fc84cb0cb0e2484f4d06df064ab1c11c98d315c).
+git diff --check passes. No unrelated metadata-test repair was bundled.
+
+### Actual Safari comparison and independent review
+
+The unchanged saved 78-candidate homepage response (SHA-256
+589932bbf0b3aca562e3c82f81d8fbdedc40ffa7476055962e357395c4017b2f)
+and frozen 2026-12-05T06:23:20Z clock were used in both loopback-only builds.
+All production API forwarding and writes are blocked; no paid AI request, form
+submission, production article edit, advert or merchant click was performed.
+Original public CDN photographs load normally. API guide inventory and paid
+placements are empty in both fixtures; existing static house guides and local
+advertising promotion still render. This is not paid-campaign acceptance.
+
+Actual Mac Safari at 1440px/light, 390px/dark and 320px/light showed both examples
+absent before and eligible afterwards, with chronological, duplicate-free Latest
+and no horizontal overflow in each sampled view. In the desktop DOM comparison,
+energy enters Latest at position 6 and Coventry at position 9; Latest remains
+capped at 36. These are frozen-data comparisons, not a new live inventory census.
+The Hero remains article 6b13000fb16f0909f290c424. Visible Top Stories remain fresh:
+before, the two Local controls plus Crewe investment and house-price reporting;
+after, the same two Local controls plus the energy-policy article and Crewe.
+Existing selection priorities, not a new quota/interleave, produce that change.
+The separate court-sensitive Hero guard still excludes the bank approval.
+
+The saved complete Coventry article also changes from rejected to eligible under
+shared policy; energy remains shared-policy eligible and changes only through the
+strategic homepage check. Revolut remains eligible. The retrofit control's
+body-only research "trial" remains rejected while its summary-only form passes,
+unchanged and explicitly not broadened in this correction.
+
+Six actual Safari screenshots, selection audits, source comparison, all RED/GREEN
+logs, final build log and gallery are retained at:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/finance-eligibility-20261205/implementation/
+
+Captures are privacy-cropped only; no conceptual image or page retouching. The
+energy card's desktop full-width sixth slot is inherited existing geometry, not
+a new full-width conversion. Existing paired rows, mobile arrangement, photograph
+rules and accepted alignment trade-offs remain. Peirce's final read-only functional
+review passes after the identified boundary fixes. Gauss's source/visual review
+passes with qualifications: readable sampled labels/metadata, consistent spacing
+and no visible overflow; the bank card is only partly pictured, so complete
+bank-card photographic acceptance is not claimed. Responsive Mac Safari is not
+physical-iPhone acceptance. All 111 mapped application-owned baseline frontend
+sources were independently matched to the accepted baseline.
+
+### Preservation and disposition
+
+The entire pre-existing 645458-byte PROJECT_STATE.md prefix, SHA-256
+872fdc0d850c339520231aaa8f0a861fe5a68fbfa1099f550091bd3382ef3435,
+is preserved byte-for-byte. Original unfinished work and protected index/config
+metadata remain unchanged; no suspended scheduler worktree was accessed. The
+candidate consists of two runtime files, two existing test modules and this
+append-only documentation. Staging remains empty. No commit, push or deployment.
+
+Disposition: LOCAL IMPLEMENTATION VERIFIED, with the stated visual and conservative
+phrase-coverage limitations; production remains unchanged. Discretionary work
+otherwise remains frozen. Scheduler remains operationally ACTIVE as last verified,
+not freshly rechecked or reconfigured. QA-OPS-001 remains HIGH OPEN; preserve the
+22 November batch-3 qualification and all other operational/security findings.

@@ -8,6 +8,7 @@ import { CATEGORY_HUBS } from "../config/publicHubs";
 import {
   getDisplayCategoryForPillar,
   getPrimaryPillar,
+  passesEditorialPolicy,
 } from "../utils/editorialPolicy";
 
 jest.mock("./NewsHeader", () => () => <header>Cheshire Today</header>);
@@ -286,4 +287,95 @@ test("generic Science is not classified as AI & Tech automatically", () => {
       title: "National research update",
     })
   ).toBe("UK");
+});
+
+describe("noncriminal financial court approvals", () => {
+  const approval = {
+    ...publicArticle,
+    category: "Finance",
+    title: "Coventry Building Society takeover of Co-op Bank approved by High Court – what it means for your savings and more",
+    summary: "The takeover has been approved by the High Court, with the legal transfer due on 1 January.",
+  };
+
+  test.each([null, "The High Court approved the transfer of the bank's business. Savings and current accounts will transfer on the agreed date."])(
+    "a banking approval remains eligible with body %p", content => {
+      expect(passesEditorialPolicy({ ...approval, content })).toBe(true);
+    },
+  );
+
+  test.each([
+    "A director was jailed after the takeover.",
+    "Police arrested a suspect connected with the bank.",
+    "A fraud prosecution followed the transaction.",
+    "The transaction is part of a criminal case.",
+    "The court considered bribery allegations.",
+    "A victim reported a scam to the bank.",
+    "The director was guilty of money laundering.",
+    "The report describes a sexual assault.",
+    "The Crown Court heard the case.",
+  ])("financial approval cannot rescue independent criminal evidence: %s", content => {
+    expect(passesEditorialPolicy({ ...approval, content })).toBe(false);
+  });
+
+  test.each(["Court", "Police", "Crime"])("publisher label %s remains protected", category => {
+    expect(passesEditorialPolicy({ ...approval, category, content: null })).toBe(false);
+  });
+
+  test("a Finance label and incidental takeover mention do not exempt generic court reporting", () => {
+    expect(passesEditorialPolicy({
+      ...approval,
+      title: "Court hears case concerning a former bank employee",
+      summary: "The report also mentions a recent bank takeover.",
+      content: null,
+    })).toBe(false);
+  });
+
+  test("existing non-court commercial litigation remains eligible", () => {
+    expect(passesEditorialPolicy({
+      ...approval,
+      title: "FedEx sues for tariff refunds",
+      summary: "The company seeks repayment of import tariffs.",
+      content: null,
+    })).toBe(true);
+  });
+
+  test.each([
+    ["High Court refuses approval for bank takeover", "The proposed transaction was rejected."],
+    ["High Court approves bank transfer in divorce settlement", "Funds move between personal accounts."],
+    ["Bank takeover was not approved by High Court", "The application was refused."],
+    ["High Court has approved no bank merger", "The applications remain undecided."],
+    ["Bank merger expected to be approved by High Court", "The hearing is scheduled for next month."],
+  ])("reviewer boundary: no affirmative corporate approval in %s", (title, summary) => {
+    expect(passesEditorialPolicy({ ...approval, title, summary, content: null })).toBe(false);
+  });
+
+  test.each([
+    "Separately, the court considered allegations of embezzlement against a former director.",
+    "The court approved the transfer, while another court considered allegations of embezzlement.",
+    "Separately, a former director sought court approval for an asset transfer involving alleged embezzlement.",
+  ])("reviewer boundary: an approval cannot erase an unrelated court clause: %s", content => {
+    expect(passesEditorialPolicy({ ...approval, content })).toBe(false);
+  });
+
+  test("a noncriminal research trial is not silently exempted by this bounded change", () => {
+    expect(passesEditorialPolicy({
+      ...approval,
+      title: "Family cuts home energy bills after retrofit",
+      summary: "The scheme tests financing for home improvements.",
+      content: "The trial involves solar panels and battery storage.",
+    })).toBe(false);
+  });
+
+  test("Finance hub admits the corporate approval but still hides criminal court reporting", async () => {
+    const criminal = { ...approval, id: "criminal-control", title: "Bank director jailed after Crown Court trial" };
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ articles: [{ ...approval, content: null }, criminal], total: 2 }),
+    });
+    await renderRoute("/category/finance", "/category/finance", <CategoryPage categorySlug="finance" />);
+    expect(container.textContent).toContain(approval.title);
+    expect(container.textContent).not.toContain(criminal.title);
+    expect(container.textContent).toContain("1 public articles");
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
 });

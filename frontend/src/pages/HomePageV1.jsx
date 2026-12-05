@@ -16,7 +16,7 @@ import SectionHeader from "../components/homepage/SectionHeader";
 import NewsFooter from "../components/NewsFooter";
 import SubscribeSection from "../components/SubscribeSection";
 import { SubscribeInlineBanner } from "../components/JobsWidget";
-import { filterEditorialPool, isLocalPillar, isAiTechPillar, isBusinessPillar, isFinancePillar, isUkPillar, getPrimaryPillar, getDisplayCategoryForPillar } from "../utils/editorialPolicy";
+import { filterEditorialPool, getFinancialCourtPolicyText, isPolicyLedConsumerFinanceStory, isLocalPillar, isAiTechPillar, isBusinessPillar, isFinancePillar, isUkPillar, getPrimaryPillar, getDisplayCategoryForPillar } from "../utils/editorialPolicy";
 import { buildArticleUrl } from "../utils/articleUrl";
 import { getArticleImageDimensions } from "../utils/articleImageDimensions";
 import { getPrimaryLocationLabel } from "../utils/articlePrimaryLocation";
@@ -330,7 +330,8 @@ const navigate = useNavigate();
       if (cat.includes("entertainment")) return false;
 
       // Hard-block shopping/review/listicle filler that belongs in guides, not the live homepage news feed
-      if (/\b(best\b|buying\s+guide|tried\s+and\s+tested|tasted\s+and\s+rated|reviewed\s+and\s+rated|top\s+picks|bean-to-cup|pressure\s+washer|power-washing|pool-cleaning|mowing|hot\s+chocolate|easter\s+eggs?|supermarket\s+easter|choc\s+horror|flavour\s+bars?|butter\s+beans?)\b/.test(t)) return false;
+      if (/\bbest\b/.test(t) && !isPolicyLedConsumerFinanceStory(a)) return false;
+      if (/\b(buying\s+guide|tried\s+and\s+tested|tasted\s+and\s+rated|reviewed\s+and\s+rated|top\s+picks|bean-to-cup|pressure\s+washer|power-washing|pool-cleaning|mowing|hot\s+chocolate|easter\s+eggs?|supermarket\s+easter|choc\s+horror|flavour\s+bars?|butter\s+beans?)\b/.test(t)) return false;
       if (/\b(collectible|coffee\s+machines?)\b/.test(t)) return false;
 
       // Hard-block soft lifestyle / local leisure fluff
@@ -356,7 +357,8 @@ const navigate = useNavigate();
       }
 
       // Hard-block live incident / crime churn unless manually promoted or clear public-impact utility
-      if (/\b(live\s+updates?|crash\s+shuts|smash\s+leaves|shoplifter|jailed|arrested|assault|murder|court)\b/.test(t)) {
+      const incidentText = getFinancialCourtPolicyText(a);
+      if (/\b(live\s+updates?|crash\s+shuts|smash\s+leaves|shoplifter|jailed|arrested|assault|murder|court)\b/.test(incidentText)) {
         if (!/\b(transport|road\s+closure|rail|school|council|business|jobs?|housing|tax)\b/.test(t)) return false;
       }
 
