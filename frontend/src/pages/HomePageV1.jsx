@@ -878,9 +878,8 @@ const navigate = useNavigate();
 
 
 
-// 5) Latest feed (36) — true newest-first, excluding the active Hero, initially displays 12
-    // Keep the wider homepage strategy untouched. Latest uses the full eligible basePool
-    // except for the article already occupying the dominant Hero position.
+// 5) Latest feed (36) — Local-first recent mix; newest within each existing pillar.
+    // This policy is Latest-only: Hero, Top Stories and their selection pools are unchanged.
     const latestCards = [];
     const latestSeen = new Set();
     const heroKey = articleKey(heroArticle);
@@ -907,13 +906,48 @@ const navigate = useNavigate();
       );
     };
 
-    const latestNewestFirst = [...basePool].sort(
-      (a, b) => safeDateMs(b?.publishedDate || b?.created_at || b?.date) - safeDateMs(a?.publishedDate || a?.created_at || a?.date)
-    );
-
-    for (const a of latestNewestFirst) {
-      if (latestCards.length >= 36) break;
-      pushLatest(a);
+    const latestNow = Date.now();
+    const latestPublicationMs = (a) => {
+      if (typeof a?.publishedDate !== "string" || !a.publishedDate.trim()) return NaN;
+      const value = a.publishedDate.trim();
+      // Date.parse otherwise silently normalises impossible ISO dates such as 31 November.
+      const isoDay = /^(\d{4})-(\d{2})-(\d{2})(?:T|\s|$)/i.exec(value);
+      if (isoDay) {
+        const [, year, month, day] = isoDay.map(Number);
+        const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+        if (month < 1 || month > 12 || day < 1 || day > daysInMonth) return NaN;
+      }
+      return Date.parse(value);
+    };
+    const latestPattern = ["Local", "Local", "Business/Finance", "Business/Finance", "AI & Tech"];
+    const latestBuckets = { Local: [], "Business/Finance": [], "AI & Tech": [], UK: [], Other: [] };
+    const latestIds = new Set();
+    const latestTitles = new Set();
+    // No empty-pool fallback to unsuitable articles, stale quota fill or import-date rescue.
+    const latestCandidates = strategicPool.map(a => ({ article: a, publishedMs: latestPublicationMs(a) }))
+      .filter(({ publishedMs }) => Number.isFinite(publishedMs) && publishedMs <= latestNow && publishedMs >= latestNow - 7 * 86400000)
+      .sort((a, b) => b.publishedMs - a.publishedMs);
+    for (const candidate of latestCandidates) {
+      const a = candidate.article;
+      const key = articleKey(a);
+      const title = String(a?.title || "").trim().toLowerCase();
+      if (!key || key === heroKey || latestIds.has(key) || (title && latestTitles.has(title))) continue;
+      latestIds.add(key);
+      if (title) latestTitles.add(title);
+      const pillar = getPrimaryPillar(a);
+      const bucket = pillar === "Business" || pillar === "Finance" ? "Business/Finance" : pillar;
+      (latestBuckets[bucket] || latestBuckets.Other).push(candidate);
+    }
+    while (latestCards.length < 36) {
+      let bucket = latestPattern[latestCards.length % latestPattern.length];
+      if (!latestBuckets[bucket].length) {
+        const strategic = ["Local", "Business/Finance", "AI & Tech"].filter(name => latestBuckets[name].length);
+        // Retain eligible UK coverage once the preferred strategic pools are exhausted.
+        const available = strategic.length ? strategic : ["UK", "Other"].filter(name => latestBuckets[name].length);
+        if (!available.length) break;
+        bucket = available.sort((a, b) => latestBuckets[b][0].publishedMs - latestBuckets[a][0].publishedMs)[0];
+      }
+      pushLatest(latestBuckets[bucket].shift().article);
     }
 
 // 5b) AI & Business feed (dedupe-safe, 36 max)
@@ -1135,7 +1169,7 @@ return (
                   title={selectedCategory === "All" ? "Latest" : selectedCategory}
                   description={
                     selectedCategory === "All"
-                      ? "The newest stories from across Cheshire and the wider UK."
+                      ? "Recent reporting from Cheshire, business, finance and AI & tech."
                       : `The latest ${selectedCategory} stories.`
                   }
                   meta={`${latestFeed.length} stories`}

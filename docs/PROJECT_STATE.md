@@ -9674,3 +9674,179 @@ phrase-coverage limitations; production remains unchanged. Discretionary work
 otherwise remains frozen. Scheduler remains operationally ACTIVE as last verified,
 not freshly rechecked or reconfigured. QA-OPS-001 remains HIGH OPEN; preserve the
 22 November batch-3 qualification and all other operational/security findings.
+
+## 5 December 2026 — independently committed Finance eligibility; owner-approved mixed Latest candidate
+
+### Authority, sequence and policy supersession
+
+The owner accepted the completed identical-inventory comparison and approved
+Option B: freshness-controlled Local-first mixed Latest. This deliberately
+supersedes strict GLOBAL chronological ordering for Latest ONLY. Earlier
+chronology decisions and unsuccessful balanced-selection history remain above;
+they have not been rewritten or represented as the current owner decision.
+Newest-first publication order remains required WITHIN each existing pillar.
+Hero selection, seven-day Top Stories selection, their separate priorities and
+the existing five-selected/four-displayed distinction are not changed.
+
+First, the exact accepted five-file Finance eligibility candidate was verified
+against its approved hashes and evidence manifest and committed independently:
+
+- Commit: e91fab17599bbe1a30639faf945b0ee04e87cc14.
+- Parent: df795c47d3514394bfea698daf07898b1379cb37.
+- Subject: Allow contextual Finance reporting in editorial eligibility.
+- Exactly five files: editorialPolicy.js, HomePageV1.jsx, PublicHubPages.test.jsx,
+  HomePageV1.test.jsx and this documentation.
+- Worktree and staging were clean immediately after that commit. Accepted
+  Finance tests/build, screenshots and independent reviews were preserved, not
+  repeated for the commit. The mixed-Latest candidate is separate and UNCOMMITTED.
+
+Neither change has been pushed or deployed. Last verified production remains
+df795c47d3514394bfea698daf07898b1379cb37. Do not deploy Finance separately as part
+of this task. Owner visual approval of the completed mixed candidate is pending.
+
+### Bounded implementation and preserved behaviour
+
+Only HomePageV1.jsx runtime selection and its existing regression module change:
+
+- Repeat Local / Local / Business–Finance / Business–Finance / AI–Tech.
+- Use existing exclusive getPrimaryPillar classifications, combining Business
+  and Finance only for allocation; do not change stored or displayed categories.
+- Newest valid publication first inside each pillar, using publishedDate only.
+- Accept ages from zero through exactly seven days, inclusive; reject future,
+  missing, null, empty, non-string, invalid and impossible ISO calendar dates.
+  Recent creation/import dates and promotion flags cannot rescue stale records.
+- Filter shared-editorial and strategic eligibility before allocation. Latest
+  does not use the empty strategic-pool fallback to unsuitable/raw inventory.
+- Deduplicate fresh IDs/titles before bucketing; exclude the active Hero. Latest
+  still does not consume the shared dedupe pool used by other homepage sections.
+- Where the requested pillar is unavailable, use the newest remaining strategic
+  pillar. Once all three strategic queues exhaust, eligible fresh UK/Other
+  coverage remains available. This reproduces the explicitly approved comparison;
+  UK is prioritised as fallback, not categorically excluded.
+- Stop at 36, or earlier if eligible fresh supply runs out. Retain desktop initial
+  12 and mobile initial four, existing expansion and image/text-headline rendering.
+- Helper wording: "Recent reporting from Cheshire, business, finance and AI & tech."
+
+No change to backend retrieval, the 80-candidate request, 36 selection maximum,
+scheduler, publication quotas, Hero/Top Stories, other section selection, article
+records, dates, geography, categories, metadata, routes, sharing, Admin, newsletter,
+advertising, typography, styling, image handling or accepted layout safeguards.
+The intended publishing strategy remains 40% Cheshire Local / 40% Business and
+Finance / 20% AI and Technology; this change is presentation, not quota reporting.
+
+### Controlled regression and build verification
+
+New-policy RED evidence was retained: 16 failed / 97 passed against the committed
+Finance runtime. Initial implementation passed 113 homepage tests and all 420
+tests across eight relevant modules. These are overlapping, not additive totals.
+
+Peirce identified a lowercase ISO separator edge case: Date.parse accepted
+2026-11-31t00:00:00z as a normalised date. A focused regression demonstrated one
+failure / nine passes before the case-insensitive calendar-prefix correction.
+Final verification after that correction: EIGHT SUITES, 421 TESTS PASSED, including
+114 homepage tests. No test skipped in the final eight-suite run. Suites:
+
+- HomePageV1.test.jsx; PublicHubPages.test.jsx; CategoryPage.test.jsx.
+- CategoryDisplayLabels.test.jsx; PrimaryLocationDisplay.test.jsx.
+- ArticlePageV2MonetisationRestraint.test.jsx.
+- ArticlePageV2ContentLinks.test.jsx; ArticlePageV2Sharing.test.jsx.
+
+Coverage includes LLBBT allocation, sufficient and sparse supply, missing-pillar
+fallback, UK-only fallback, exclusive aliases, newest within pillars, seven-day
+boundary ±1ms, future/invalid publication dates, no import rescue, no stale quota
+fill, unsuitable-only inventory, identifier/title dedupe, unchanged Hero and
+Top Stories controls, expansion and mobile-four presentation. Only intentionally
+superseded Latest chronology/stale-fill assertions changed. General layout
+fixtures now use dates relative to the controlled clock; explicit historical
+age tests retain their own dates. Existing Finance/crime/promotion regressions
+and unrelated visual safeguards remain passing.
+
+Final frontend production build: COMPILED SUCCESSFULLY. Built outside repository
+at /private/tmp/ct-latest-implementation-20261205/build. Main bundle
+main.383291bc.js SHA-256:
+18406e72cf1ab6bf877ed7b76dacc76ed4b7f1c181ebbb19b65cf92b166ffcae.
+CSS main.680094cf.css SHA-256:
+d8e17cb713f5f3bd89892b4d0fc84cb0cb0e2484f4d06df064ab1c11c98d315c,
+BYTE-IDENTICAL to accepted Finance baseline CSS. No dependency installation.
+
+### Actual Safari comparison and allocation evidence
+
+Durable evidence directory:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/latest-mix-comparison-20261205/implementation
+
+Reuse the original 78 captured candidates and frozen clock
+2026-12-05T06:23:20Z; no new live inventory investigation. Inventory SHA-256:
+589932bbf0b3aca562e3c82f81d8fbdedc40ffa7476055962e357395c4017b2f.
+Loopback-only inert harness blocks non-GET and forwards no production APIs.
+Original public images load normally. No operational actions, artificial advert
+clicks, paid AI requests, article mutations or scheduler actions occurred.
+
+13 actual Safari captures: matched A/B opening and secondary cards at desktop
+1440px light and responsive mobile 390px dark; candidate 320px light controls,
+1440px dark opening, Hero and Top Stories. All nine B captures were repeated
+against the FINAL compiled date-hardened candidate; pre-hardening originals are
+retained separately. Privacy-cropped PNGs remove browser chrome only. They are
+not conceptual mock-ups. Owner-review.html presents the before/after gallery,
+first 12, every selected article, timestamps, movements and freshness metrics.
+
+Ten actual Safari DOM audits match the approved model's selected IDs exactly,
+including all 36, desktop initial 12 and mobile initial four. Hero ID unchanged:
+6b13000fb16f0909f290c424. Four displayed Top Stories IDs unchanged in every audit:
+6b12574ead462dd7733dfa3d, 6b12573ead462dd7733dfa3c,
+6b12ab50ad462dd7733e0278, 6b0d6583be6f464f49afdbe7.
+All recorded selections unique and without horizontal overflow.
+
+Frozen-inventory result, 36 selected:
+
+- 17 Local, nine Business, three Finance, seven AI & Tech, zero UK.
+- Strategic pillars: 47.2% Local / 33.3% Business–Finance / 19.4% AI–Tech.
+- Only 12 fresh Business–Finance candidates available (ideal cycle requests 14);
+  fresh Local fills two gaps. Two eligible UK candidates remain available, but
+  sufficient strategic supply means neither enters this 36.
+- Longest pillar/category run falls from seven Local to three Local at the tail;
+  opening five-AI run becomes one-at-a-time AI slots. Existing category identities
+  mean six Business–Finance selections also contain AI-topic keywords; do not
+  describe the displayed-category mix as semantic topic classification.
+- Oldest 120.381 hours (baseline 109.389); mean 61.083 hours (baseline 58.955);
+  no selected article older than seven days. 15 within 48h, 19 within 72h.
+- First 12 oldest 48.389h and mean 31.410h. The mix intentionally trades some
+  global immediacy for recent editorial balance. No stale filler is introduced.
+- Two additional Business–Finance selections displace the two UK baseline
+  selections; 31 shared articles move and three keep their positions. Complete
+  machine-readable list and timestamps: candidate-allocation.json.
+
+### Independent review, qualifications and preservation
+
+Peirce final functional review: PASS after the demonstrated lowercase date fix;
+no further blocking findings. Gauss independent source/visual review: PASS for
+the sampled actual Safari captures, with retained geometry, alignment, guides
+and advertising and no blocking clipping/overlap/visible overflow. Final-build
+representative captures received independent visual PASS. One 320px secondary
+capture contained Safari's "web page was reloaded because a problem occurred"
+notice. Its cause is not established by the screenshot. The warning capture is
+retained as B-320-secondary-reload-warning.jpg/png; a fresh actual Safari capture
+of the same control is clean. No warning was cropped away or runtime change made
+to obtain the clean capture. Retain this isolated browser-evidence qualification.
+
+These are frozen-fixture responsive MAC SAFARI results, not physical-iPhone
+acceptance. Differing article content and scroll framing prevent pixel-difference
+claims. Existing image-card versus text-headline handling is unchanged. Freshness
+is evaluated when the existing selection memo recalculates; no new background
+timer or automatic reload is introduced. This is not a forecast of release-day
+inventory or evidence of generation quotas. Original photographs, controlled
+landscape crops, natural-height minimum, portrait protection, paired arrangement,
+mobile layout, advertising slots and important-subject safeguards remain required.
+
+The entire pre-existing 653270-byte documentation prefix, SHA-256
+b5605335398fef3e1a6aee63b00f785afcf0a7a298521ebe57efe6c598c97037,
+is preserved byte-for-byte. The original repository remains at b25bc92 with its
+unfinished diff and protected index/config unchanged. No suspended scheduler
+worktree accessed. Latest candidate: one runtime file, one existing regression
+file and append-only documentation; staging empty. Exact hashes and saved
+artifact integrity are recorded in implementation/evidence-manifest.json.
+
+Disposition: FINANCE COMMITTED LOCALLY; MIXED LATEST LOCAL CANDIDATE VERIFIED,
+AWAITING OWNER VISUAL APPROVAL. NO PUSH OR DEPLOYMENT. Discretionary development
+otherwise remains frozen. Scheduler operationally ACTIVE as last verified, not
+freshly polled or changed. QA-OPS-001 remains HIGH OPEN. Preserve all existing
+operational/security qualifications, including 22 November batch-3.

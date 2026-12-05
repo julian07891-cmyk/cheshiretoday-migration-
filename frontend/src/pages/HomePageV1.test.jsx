@@ -39,8 +39,8 @@ jest.mock("../components/homepage/LeadSection", () => ({ title, items }) => (
     ))}
   </section>
 ));
-jest.mock("../components/homepage/SectionHeader", () => ({ title, meta }) => (
-  <h2 data-section-title={title}>{title}{meta ? ` ${meta}` : ""}</h2>
+jest.mock("../components/homepage/SectionHeader", () => ({ title, meta, description }) => (
+  <h2 data-section-title={title} data-section-description={description}>{title}{meta ? ` ${meta}` : ""}</h2>
 ));
 jest.mock("../components/CompactArticleCard", () => ({ article, variant, desktopCompact, desktopPaired }) => (
   <article data-card-id={article.id} data-card-variant={variant || "default"} data-desktop-compact={Boolean(desktopCompact)} data-desktop-paired={Boolean(desktopPaired)} data-image-dimensions={JSON.stringify(article.image_dimensions || null)}>{article.title}</article>
@@ -61,7 +61,9 @@ const makeArticle = (index, overrides = {}) => ({
   category: "Local News",
   scope: "cheshire",
   image: `https://example.com/image-${index}.jpg`,
-  publishedDate: new Date(Date.UTC(2026, 6, 23, 12, 0, 0) - index * 60000).toISOString(),
+  // Layout fixtures remain fresh against the controlled clock. Explicit stale
+  // publication cases below keep their own historical timestamps.
+  publishedDate: new Date(Date.now() - index * 60000).toISOString(),
   ...overrides,
 });
 
@@ -522,7 +524,7 @@ test('desktop hybrid keeps the first three features and compacts later cards wit
   }
   const latest = sectionByTitle('Latest');
   expect(sectionCards('Latest').map(card => card.dataset.cardId)).toEqual(
-    Array.from({ length: 12 }, (_, index) => `article-${index + 1}`)
+    [1, 2, 18, 19, 3, 4, 5, 20, 21, 6, 7, 8].map(index => `article-${index}`)
   );
   const before = latest.querySelector('[data-guide-strip]').parentElement.previousElementSibling;
   expect(before.querySelectorAll('[data-card-id]')).toHaveLength(6);
@@ -533,7 +535,7 @@ test('desktop hybrid keeps the first three features and compacts later cards wit
   expect(after.querySelectorAll('[data-card-id]')).toHaveLength(6);
   await clickButton(latest, 'Show more');
   expect(sectionCards('Latest').slice(0, 12).map(card => card.dataset.cardId)).toEqual(
-    Array.from({ length: 12 }, (_, index) => `article-${index + 1}`)
+    [1, 2, 18, 19, 3, 4, 5, 20, 21, 6, 7, 8].map(index => `article-${index}`)
   );
 });
 
@@ -806,7 +808,7 @@ describe("Top Stories publication freshness", () => {
     expect(selectedIds().slice(0, 4)).not.toContain(stale.id);
     expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(hero().title);
     expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([
-      localA.id, localB.id, tech.id, prices.id, crewe.id, stale.id,
+      localA.id, localB.id, prices.id, crewe.id, tech.id,
     ]);
     expect(global.fetch).toHaveBeenCalledTimes(2);
     expect(global.fetch.mock.calls[0][0]).toMatch(/\/api\/articles\?limit=80$/);
@@ -867,16 +869,14 @@ describe("Top Stories publication freshness", () => {
     expect(selected.textContent).toBe(fresh.title);
   });
 
-  test("insufficient recent inventory leaves Top Stories empty without changing an older Hero or Latest", async () => {
+  test("insufficient recent inventory leaves Top Stories and Latest empty without changing an older Hero", async () => {
     const olderHero = article("older-hero", "Local News", 192);
     const olderBusiness = article("older-business", "Business", 193);
     const olderUK = article("older-uk", "UK News", 194);
     await renderHomepage([olderHero, olderBusiness, olderUK]);
     expect(selectedIds()).toEqual([]);
     expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(olderHero.title);
-    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([
-      olderBusiness.id, olderUK.id,
-    ]);
+    expect(sectionCards("Latest")).toEqual([]);
   });
 });
 
@@ -909,7 +909,7 @@ describe("contextual Finance eligibility without allocation changes", () => {
 
   beforeEach(() => Date.now.mockReturnValue(now));
 
-  test.each([null, "complete"])("approved Finance examples enter chronological Latest with %s bodies", async bodyKind => {
+  test.each([null, "complete"])("approved Finance examples retain newest-first Finance ordering with %s bodies", async bodyKind => {
     const approval = bank(bodyKind === "complete" ? "The High Court approved the transfer of the bank's business. Accounts and savings will move on the agreed date." : null);
     const policy = energy(bodyKind === "complete" ? "The chancellor urged households to consider fixing energy bills before the price cap changes. Fixed unit rates do not guarantee total bills; exit fees and usage matter." : null);
     const hero = localHero();
@@ -932,11 +932,11 @@ describe("contextual Finance eligibility without allocation changes", () => {
     expect(sectionCards("Latest").map(card => card.dataset.cardId)).toEqual([approval.id]);
   });
 
-  test("a newly eligible but old financial approval cannot bypass Top Stories freshness", async () => {
+  test("a newly eligible but old financial approval cannot bypass Top Stories or Latest freshness", async () => {
     const approval = { ...bank(null), publishedDate: new Date(now - 8 * 86400000).toISOString() };
     await renderHomepage([localHero(), approval, sentinel()]);
     expect(topCounterIds()).not.toContain(approval.id);
-    expect(sectionCards("Latest").map(card => card.dataset.cardId)).toContain(approval.id);
+    expect(sectionCards("Latest").map(card => card.dataset.cardId)).not.toContain(approval.id);
   });
 
   test.each([
@@ -971,5 +971,133 @@ describe("contextual Finance eligibility without allocation changes", () => {
     const candidate = { ...energy(null), title: "Best mortgage deals ranked for borrowers", summary: "The chancellor discussed the budget." };
     await renderHomepage([localHero(), sentinel(), candidate]);
     expect(container.textContent).not.toContain(candidate.title);
+  });
+});
+
+describe("owner-approved Local-first mixed Latest", () => {
+  const now = Date.parse("2026-12-05T06:23:20Z");
+  const story = (id, category, hoursAgo, overrides = {}) => makeArticle(0, {
+    id, category, scope: category === "Local News" ? "cheshire" : "uk",
+    title: `${category} reporting ${id}`, summary: "A public service and economic update.",
+    publishedDate: new Date(now - hoursAgo * 3600000).toISOString(),
+    created_at: new Date(now).toISOString(), ...overrides,
+  });
+  const hero = () => story("mixed-hero", "Local News", 0);
+  const latestIds = () => sectionCards("Latest").map(card => card.dataset.cardId);
+  const expand = async () => {
+    const section = sectionByTitle("Latest");
+    if (Array.from(section?.querySelectorAll("button") || []).some(b => b.textContent === "Show more")) {
+      await clickButton(section, "Show more");
+    }
+  };
+  beforeEach(() => { Date.now.mockReturnValue(now); });
+
+  test("opens Local Local Business-Finance Business-Finance AI, newest first within each pillar", async () => {
+    const local = Array.from({length:6}, (_,i) => story(`local-${i}`, "Local News", 10+i));
+    const business = Array.from({length:6}, (_,i) => story(`business-${i}`, i%2 ? "Finance" : "Business", 20+i));
+    const tech = Array.from({length:3}, (_,i) => story(`tech-${i}`, "Tech", 1+i));
+    await renderHomepage([...tech].reverse().concat([...business].reverse(), hero(), [...local].reverse()));
+    await expand();
+    expect(latestIds()).toEqual([
+      "local-0","local-1","business-0","business-1","tech-0",
+      "local-2","local-3","business-2","business-3","tech-1",
+      "local-4","local-5","business-4","business-5","tech-2",
+    ]);
+    expect(container.querySelector("[data-hero-title]").dataset.heroTitle).toBe(hero().title);
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect(global.fetch.mock.calls[0][0]).toMatch(/\/api\/articles\?limit=80$/);
+    expect(sectionByTitle("Latest").querySelector("[data-section-title]").dataset.sectionDescription)
+      .toBe("Recent reporting from Cheshire, business, finance and AI & tech.");
+  });
+
+  test("keeps the 36 ceiling and 15/14/7 preferred allocation with sufficient fresh supply", async () => {
+    const local = Array.from({length:20}, (_,i) => story(`local-${i}`, "Local News", i+1));
+    const business = Array.from({length:20}, (_,i) => story(`business-${i}`, "Business", i+21));
+    const tech = Array.from({length:10}, (_,i) => story(`tech-${i}`, "Tech", i+41));
+    await renderHomepage([hero(), ...local, ...business, ...tech]);
+    expect(latestIds()).toHaveLength(12);
+    await expand();
+    expect(latestIds()).toHaveLength(36);
+    expect(latestIds().filter(id=>id.startsWith("local-"))).toHaveLength(15);
+    expect(latestIds().filter(id=>id.startsWith("business-"))).toHaveLength(14);
+    expect(latestIds().filter(id=>id.startsWith("tech-"))).toHaveLength(7);
+    expect(new Set(latestIds()).size).toBe(36);
+  });
+
+  test("missing Local supply uses fresh fallback rather than an old quota filler", async () => {
+    const oldLocal = story("old-local", "Local News", 192, {content:"Short old report."});
+    const freshBusiness = story("fresh-business", "Business", 1);
+    const freshTech = story("fresh-tech", "Tech", 2);
+    await renderHomepage([hero(), oldLocal, freshTech, freshBusiness]);
+    expect(latestIds()).toEqual([freshBusiness.id, freshTech.id]);
+    expect(latestIds()).not.toContain(oldLocal.id);
+  });
+
+  test("strategically eligible UK coverage remains a fresh fallback", async () => {
+    const uk = story("uk-fallback", "UK News", 3);
+    const business = story("business-only", "Business", 1);
+    const tech = story("tech-only", "Tech", 2);
+    await renderHomepage([hero(), uk, tech, business]);
+    expect(latestIds()).toEqual([business.id,tech.id,uk.id]);
+    expect(sectionCards("Latest").find(card=>card.dataset.cardId===uk.id)).toBeTruthy();
+  });
+
+  test("a sparse UK-only pool remains accessible without a fabricated Local opening", async () => {
+    const uk = [story("uk-older", "UK News", 5),story("uk-newer", "UK News", 2)];
+    await renderHomepage([hero(), ...uk]);
+    expect(latestIds()).toEqual(["uk-newer","uk-older"]);
+  });
+
+  test.each([
+    ["inside",168-1/3600000,true], ["exact",168,true], ["beyond",168+1/3600000,false],
+    ["future",-1/3600000,false], ["61 days",61*24,false],
+  ])("publication boundary %s is enforced independently of imports and promotion", async (_label,hours,allowed) => {
+    const candidate=story("boundary","Finance",hours,{featured:true,force_live:true,is_priority_cheshire:true});
+    await renderHomepage([hero(),candidate]);
+    expect(latestIds().includes(candidate.id)).toBe(allowed);
+  });
+
+  test.each([undefined,null,""," ","not-a-date","2026-11-31T00:00:00Z","2026-11-31t00:00:00z",false,0,{}])(
+    "invalid/missing publication %p cannot use current creation time", async publishedDate => {
+      const candidate=story("invalid-published","Finance",1,{publishedDate,featured:true,force_live:true});
+      await renderHomepage([hero(),candidate]);
+      expect(latestIds()).toEqual([]);
+    },
+  );
+
+  test("fresh duplicate identities and titles are not reserved by stale records", async () => {
+    const fresh=story("dedupe-id","Finance",1);
+    const stale={...fresh,publishedDate:new Date(now-192*3600000).toISOString()};
+    const duplicateTitle={...fresh,id:"another-id",publishedDate:new Date(now-2*3600000).toISOString()};
+    await renderHomepage([hero(),stale,fresh,{...fresh},duplicateTitle]);
+    expect(latestIds()).toEqual([fresh.id]);
+  });
+
+  test("all-unsuitable inventory cannot bypass the editorial gates through empty-pool fallback", async () => {
+    const promo=story("promo","Business",1,{title:"Best coffee machines buying guide"});
+    const crime=story("crime","Business",2,{title:"Company director jailed after Crown Court trial"});
+    await renderHomepage([promo,crime]);
+    expect(latestIds()).toEqual([]);
+  });
+
+  test("aliases keep exclusive pillars and source category identities", async () => {
+    const articles=[hero(),story("local","Local",1),story("local-two","Local News",2),
+      story("tax","Tax",3),story("economy","Economy",4),story("technology","Technology",5)];
+    const before=JSON.stringify(articles);
+    await renderHomepage(articles);
+    expect(latestIds()).toEqual(["local","local-two","tax","economy","technology"]);
+    expect(JSON.stringify(articles)).toBe(before);
+  });
+
+  test("mobile retains four initial cards and preserves their prefix after expansion", async () => {
+    Object.defineProperty(window,"innerWidth",{configurable:true,value:390});
+    const articles=[hero(),...Array.from({length:6},(_,i)=>story(`local-${i}`,"Local News",i+1)),
+      ...Array.from({length:6},(_,i)=>story(`business-${i}`,"Business",i+10)),
+      ...Array.from({length:3},(_,i)=>story(`tech-${i}`,"Tech",i+20))];
+    await renderHomepage(articles);
+    expect(latestIds()).toEqual(["local-0","local-1","business-0","business-1"]);
+    await expand();
+    expect(latestIds()).toHaveLength(15);
+    expect(latestIds().slice(0,5)).toEqual(["local-0","local-1","business-0","business-1","tech-0"]);
   });
 });
