@@ -16,6 +16,24 @@ from backend import server
 from backend.app import article_generation_observability as observability
 
 
+@pytest.fixture(autouse=True)
+def isolate_legacy_marker_environment(request, monkeypatch):
+    """Keep original exact-field assertions deterministic; new tests exercise
+    real availability formatting/collectors explicitly rather than host procfs.
+    """
+    if request.node.name.startswith("test_enhancement_"):
+        return
+    monkeypatch.setattr(observability, "_sample_process_identity", lambda: {})
+    monkeypatch.setattr(observability, "_sample_self_cgroup_memory", lambda: {})
+    monkeypatch.setattr(observability, "_MEMORY_STATUS_VALUES", {})
+
+    def current_only():
+        value = observability._sample_current_rss_mb()
+        return {"current_rss_mb": value} if value is not None else {}
+
+    monkeypatch.setattr(observability, "_sample_linux_status_memory", current_only)
+
+
 class RecordingLogger:
     def __init__(self, fail=False):
         self.messages = []
@@ -405,6 +423,8 @@ def test_prepare_failure_is_non_fatal(monkeypatch):
 
 def test_python_heap_sampler_reads_bounded_runtime_counters(monkeypatch):
     monkeypatch.setattr(observability, "_python_heap_diagnostics_enabled", True)
+    monkeypatch.setattr(observability.tracemalloc, "is_tracing", lambda: True)
+    monkeypatch.setattr(observability.tracemalloc, "get_tracemalloc_memory", lambda: 1234)
     monkeypatch.setattr(
         observability.tracemalloc,
         "get_traced_memory",
@@ -420,6 +440,9 @@ def test_python_heap_sampler_reads_bounded_runtime_counters(monkeypatch):
         "gc_gen0_count": 7,
         "gc_gen1_count": 8,
         "gc_gen2_count": 9,
+        "tracemalloc_memory_bytes": 1234,
+        "python_tracing_status": "active",
+        "tracemalloc_memory_status": "available",
     }
 
 
@@ -920,3 +943,256 @@ def test_observability_uses_no_forced_collection_or_native_trim():
     assert "gc.collect(" not in scheduled_source
     assert "malloc_trim" not in observability_source
     assert "malloc_trim" not in scheduled_source
+
+
+def test_enhancement_combined_status_one_bounded_read(monkeypatch):
+    calls = []
+    text = "VmRSS: 2048 kB\nRssAnon: 1024 kB\nRssFile: 768 kB\nRssShmem: 256 kB\nVmSwap: 0 kB\n"
+
+    class Status(io.StringIO):
+        def read(self, length=-1):
+            calls.append(length)
+            return super().read(length)
+
+    monkeypatch.setattr(builtins, "open", lambda *_a, **_k: Status(text))
+    monkeypatch.setattr(observability.sys, "platform", "linux")
+    assert observability._sample_linux_status_memory() == {
+        "current_rss_mb": 2.0, "rss_anon_mb": 1.0, "rss_file_mb": 0.75,
+        "rss_shmem_mb": 0.25, "swap_mb": 0.0, "linux_memory_status": "available",
+    }
+    assert calls == [16385]
+
+
+@pytest.mark.parametrize("text", ["VmRSS: -1 kB\n", "VmRSS: 4 MB\n", "VmRSS: 1 kB\nVmRSS: 2 kB\n", "VmRSS: 18446744073709551616 kB\n", "VmRSS: １２ kB\n", "x" * 16385])
+def test_enhancement_status_malformed_or_oversized(text, monkeypatch):
+    monkeypatch.setattr(builtins, "open", lambda *_a, **_k: io.StringIO(text))
+    assert observability._read_linux_status_memory() == {"linux_memory_status": "unavailable"}
+
+
+def test_enhancement_unsupported_and_missing_status(monkeypatch):
+    monkeypatch.setattr(observability.sys, "platform", "darwin")
+    monkeypatch.setattr(builtins, "open", lambda *_a, **_k: pytest.fail("unsupported procfs must not be read"))
+    assert observability._sample_linux_status_memory() == {"linux_memory_status": "unsupported"}
+    assert observability._sample_self_cgroup_memory() == {"cgroup_memory_status": "unsupported"}
+    monkeypatch.setattr(builtins, "open", lambda *_a, **_k: (_ for _ in ()).throw(PermissionError()))
+    assert observability._read_linux_status_memory() == {"linux_memory_status": "unavailable"}
+
+
+def test_enhancement_process_start_cached_per_pid(monkeypatch):
+    monkeypatch.setattr(observability.sys, "platform", "linux")
+    monkeypatch.setattr(observability, "_process_start_identity", None)
+    pid = [46]
+    monkeypatch.setattr(observability.os, "getpid", lambda: pid[0])
+    reads = []
+
+    def read(path, limit):
+        reads.append((path, limit))
+        return f"{pid[0]} (name with ) parens) " + " ".join(["S"] + ["0"] * 18 + [str(123 + pid[0])])
+
+    monkeypatch.setattr(observability, "_read_bounded", read)
+    assert observability._sample_process_identity()["process_start_ticks"] == 169
+    assert observability._sample_process_identity()["process_start_ticks"] == 169
+    assert len(reads) == 1
+    pid[0] = 47
+    assert observability._sample_process_identity()["process_start_ticks"] == 170
+    assert len(reads) == 2
+    monkeypatch.setattr(observability, "_process_start_identity", None)
+    monkeypatch.setattr(observability, "_read_bounded", lambda *_a: "malformed")
+    assert observability._sample_process_identity() == {"process_pid": 47, "process_identity_status": "pid_only"}
+
+
+def test_enhancement_disabled_tracing_does_not_report_false_zero(monkeypatch):
+    monkeypatch.setattr(observability, "_python_heap_diagnostics_enabled", True)
+    monkeypatch.setattr(observability.tracemalloc, "is_tracing", lambda: False)
+    monkeypatch.setattr(observability.tracemalloc, "get_traced_memory", lambda: pytest.fail("disabled"))
+    monkeypatch.setattr(observability.tracemalloc, "get_tracemalloc_memory", lambda: pytest.fail("disabled"))
+    fields = observability._sample_python_heap_diagnostics()
+    assert fields["python_tracing_status"] == "disabled"
+    assert fields["tracemalloc_memory_status"] == "unavailable"
+    assert "python_heap_current_mb" not in fields
+    assert "python_allocated_blocks" in fields
+
+
+def test_enhancement_tracing_counter_failure_does_not_change_tracing_or_peaks(monkeypatch):
+    monkeypatch.setattr(observability, "_python_heap_diagnostics_enabled", True)
+    monkeypatch.setattr(observability.tracemalloc, "is_tracing", lambda: True)
+    monkeypatch.setattr(observability.tracemalloc, "get_traced_memory", lambda: (1024**2, 9 * 1024**2))
+    def fail(*_a):
+        raise RuntimeError("private")
+    monkeypatch.setattr(observability.tracemalloc, "get_tracemalloc_memory", fail)
+    for name in ("start", "stop", "reset_peak"):
+        monkeypatch.setattr(observability.tracemalloc, name, lambda *_a: pytest.fail("must not alter tracing"))
+    fields = observability._sample_python_heap_diagnostics()
+    assert fields["python_heap_current_mb"] == 1.0
+    assert fields["python_heap_peak_mb"] == 9.0
+    assert fields["tracemalloc_memory_status"] == "unavailable"
+    assert "tracemalloc_memory_bytes" not in fields
+    monkeypatch.setattr(observability, "_python_heap_diagnostics_enabled", False)
+    assert observability._sample_python_heap_diagnostics() == {
+        "python_tracing_status": "not_enabled", "tracemalloc_memory_status": "unavailable",
+    }
+
+
+def _cgroup_fixture(monkeypatch, *, maximum="2000000000", root="/", group="/service", pid_text="46\n"):
+    monkeypatch.setattr(observability.sys, "platform", "linux")
+    monkeypatch.setattr(observability.os, "getpid", lambda: 46)
+    relative = group[len(root):] if root != "/" and group.startswith(root) else group
+    path = "/sys/fs/cgroup" + (relative if relative != "/" else "")
+    files = {
+        "/proc/self/cgroup": f"0::{group}\n",
+        "/proc/self/mountinfo": f"1 0 0:1 {root} /sys/fs/cgroup rw - cgroup2 cgroup rw\n",
+        path + "/cgroup.procs": pid_text,
+        path + "/memory.current": "123456\n", path + "/memory.max": maximum + "\n",
+        path + "/memory.stat": "anon 100000\nfile 23456\n",
+    }
+    reads = []
+
+    def read(name, limit):
+        reads.append((name, limit))
+        value = files.get(name)
+        return value if value is not None and len(value) <= limit else None
+
+    monkeypatch.setattr(observability, "_read_bounded", read)
+    return files, reads
+
+
+@pytest.mark.parametrize("maximum,root,group", [("2000000000", "/", "/service"), ("max", "/tenant", "/tenant/service"), ("max", "/tenant", "/")])
+def test_enhancement_cgroup_verified_self_scope(monkeypatch, maximum, root, group):
+    _cgroup_fixture(monkeypatch, maximum=maximum, root=root, group=group)
+    fields = observability._sample_self_cgroup_memory()
+    assert fields["cgroup_memory_current_bytes"] == 123456
+    assert fields["cgroup_memory_anon_bytes"] == 100000
+    assert fields["cgroup_memory_file_bytes"] == 23456
+    if maximum == "max":
+        assert fields["cgroup_memory_status"] == "self_v2_unlimited"
+        assert "cgroup_memory_limit_bytes" not in fields
+    else:
+        assert fields["cgroup_memory_limit_bytes"] == int(maximum)
+        assert fields["cgroup_memory_status"] == "self_v2_finite"
+    assert not any("render" in key or "headroom" in key for key in fields)
+
+
+@pytest.mark.parametrize("name,value", [
+    ("/proc/self/cgroup", "0::/../host\n"),
+    ("/proc/self/cgroup", "0::/service\n1:memory:/host\n"),
+    ("/proc/self/mountinfo", "1 0 0:1 / /outside rw - cgroup2 cgroup rw\n"),
+    ("/sys/fs/cgroup/service/cgroup.procs", "146\n"),
+    ("/sys/fs/cgroup/service/memory.current", "-1\n"),
+    ("/sys/fs/cgroup/service/memory.max", "nonsense\n"),
+    ("/sys/fs/cgroup/service/memory.stat", "anon 1\nanon 2\nfile 3\n"),
+    ("/sys/fs/cgroup/service/memory.stat", "anon 1\nfile 3\nanon 2 extra\n"),
+    ("/sys/fs/cgroup/service/memory.stat", "anon 1\n"),
+])
+def test_enhancement_cgroup_rejects_unsafe_or_malformed_scope(monkeypatch, name, value):
+    files, reads = _cgroup_fixture(monkeypatch)
+    files[name] = value
+    fields = observability._sample_self_cgroup_memory()
+    assert fields["cgroup_memory_status"] in {"unsupported", "unavailable"}
+    assert len(fields) == 1
+    if "cgroup.procs" in name:
+        assert not any(path.endswith("memory.current") for path, _ in reads)
+
+
+def test_enhancement_cgroup_moved_during_sample(monkeypatch):
+    files, _ = _cgroup_fixture(monkeypatch)
+    read = observability._read_bounded
+    def moving_read(name, limit):
+        value = read(name, limit)
+        if name.endswith("memory.stat"):
+            files["/proc/self/cgroup"] = "0::/different\n"
+        return value
+    monkeypatch.setattr(observability, "_read_bounded", moving_read)
+    assert observability._sample_self_cgroup_memory() == {"cgroup_memory_status": "unavailable"}
+
+
+def test_enhancement_cgroup_missing_and_ambiguous_mounts(monkeypatch):
+    files, _ = _cgroup_fixture(monkeypatch)
+    original = files["/proc/self/mountinfo"]
+    files["/proc/self/mountinfo"] = original + original
+    assert observability._sample_self_cgroup_memory() == {"cgroup_memory_status": "unavailable"}
+    files["/proc/self/mountinfo"] = original
+    del files["/sys/fs/cgroup/service/memory.stat"]
+    assert observability._sample_self_cgroup_memory() == {"cgroup_memory_status": "unavailable"}
+
+
+@pytest.mark.parametrize("writer,phase,sampled", [
+    ("log_article_generation_memory", "job_started", True),
+    ("log_article_generation_memory", "all_feed_fetch_completed", False),
+    ("log_daily_brief_memory", "provider_returned", True),
+    ("log_daily_brief_memory", "acceptance_evidence_persistence_completed", True),
+    ("log_daily_brief_memory", "recipient_selection_completed", False),
+    ("log_weekly_roundup_memory", "provider_returned", True),
+])
+def test_enhancement_marker_fields_privacy_and_selected_sampling(monkeypatch, writer, phase, sampled):
+    logger = RecordingLogger()
+    calls = []
+    monkeypatch.setattr(observability, "_sample_process_rss_mb", lambda: 9.0)
+    monkeypatch.setattr(observability, "_sample_process_identity", lambda: {"process_pid": 46, "process_start_ticks": 12, "process_identity_status": "pid_start_ticks", "email": "private"})
+    monkeypatch.setattr(observability, "_sample_linux_status_memory", lambda: {"current_rss_mb": 8.0, "rss_anon_mb": 6.0, "linux_memory_status": "partial"})
+    monkeypatch.setattr(observability, "_sample_python_heap_diagnostics", lambda: {"python_heap_current_mb": 2.0, "python_heap_peak_mb": 4.0, "python_allocated_blocks": 123, "gc_gen0_count": 4, "gc_gen1_count": 5, "gc_gen2_count": 6, "tracemalloc_memory_bytes": 200, "python_tracing_status": "active", "tracemalloc_memory_status": "available", "source": "private"})
+    def cgroup():
+        calls.append(True)
+        return {"cgroup_memory_status": "self_v2_finite", "cgroup_memory_current_bytes": 1000}
+    monkeypatch.setattr(observability, "_sample_self_cgroup_memory", cgroup)
+    getattr(observability, writer)(logger, phase, 0, {"email": "private", "accepted_count": 1})
+    line = logger.messages[0]
+    for expected in ("current_rss_mb=8.0", "python_heap_peak_mb=4.0", "tracemalloc_memory_bytes=200", "python_allocated_blocks=123", "gc_gen2_count=6", "process_pid=46", "linux_memory_status=partial"):
+        assert expected in line
+    assert "private" not in line and "email" not in line and "source=" not in line
+    assert bool(calls) == sampled
+    assert ("cgroup_memory_status=not_sampled" in line) != sampled
+
+
+def test_enhancement_each_collector_failure_preserves_phase(monkeypatch):
+    def fail():
+        raise RuntimeError("private exception")
+    for name in ("_sample_process_rss_mb", "_sample_linux_status_memory", "_sample_python_heap_diagnostics", "_sample_process_identity", "_sample_self_cgroup_memory"):
+        monkeypatch.setattr(observability, name, fail)
+    for writer, phase in ((observability.log_article_generation_memory, "job_started"), (observability.log_daily_brief_memory, "scheduled_start"), (observability.log_weekly_roundup_memory, "provider_returned")):
+        logger = RecordingLogger()
+        writer(logger, phase, 0)
+        assert len(logger.messages) == 1
+        assert f"phase={phase}" in logger.messages[0]
+        assert "unavailable" in logger.messages[0] and "private" not in logger.messages[0]
+
+
+def test_enhancement_scheduler_listener_scope_and_fail_open(monkeypatch):
+    from apscheduler.events import EVENT_JOB_EXECUTED, EVENT_JOB_ERROR
+    from app import article_generation_observability as server_observability
+    lines = RecordingLogger()
+    monkeypatch.setattr(server, "logger", lines)
+    # server imports app.*, whereas direct helper tests use backend.app.*.
+    monkeypatch.setattr(server_observability, "_append_memory_measurements", lambda fields, **_k: None)
+    for job in observability.SCHEDULED_MEMORY_JOB_IDS:
+        server._observe_scheduled_callable_return(SimpleNamespace(code=EVENT_JOB_EXECUTED, job_id=job))
+    assert len(lines.messages) == 8
+    server._observe_scheduled_callable_return(SimpleNamespace(code=EVENT_JOB_ERROR, job_id="daily_brief"))
+    server._observe_scheduled_callable_return(SimpleNamespace(code=EVENT_JOB_EXECUTED, job_id="cleanup_old_articles"))
+    assert len(lines.messages) == 8
+    assert all("phase=scheduled_callable_returned" in line for line in lines.messages)
+    assert sum(callback == server._observe_scheduled_callable_return for callback, _mask in server.scheduler._listeners) == 1
+    monkeypatch.setattr(server, "log_scheduled_callable_return_memory", lambda *_a: (_ for _ in ()).throw(RuntimeError("private")))
+    server._observe_scheduled_callable_return(SimpleNamespace(code=EVENT_JOB_EXECUTED, job_id="daily_brief"))
+    server._observe_scheduled_callable_return(object())
+
+
+def test_enhancement_actual_executor_return_boundary_does_not_read_result(monkeypatch):
+    from datetime import datetime, timezone
+    from apscheduler.executors.base import run_coroutine_job
+    events = []
+    class Payload:
+        def __str__(self):
+            pytest.fail("result must not be inspected")
+    async def callable_fixture():
+        try:
+            return Payload()
+        finally:
+            events.append("inside_finally")
+    job = SimpleNamespace(func=callable_fixture, args=(), kwargs={}, id="daily_brief", misfire_grace_time=None, _jobstore_alias="default")
+    monkeypatch.setattr(server, "log_scheduled_callable_return_memory", lambda *_a: events.append("external_return_observed"))
+    returned = asyncio.run(run_coroutine_job(job, "default", [datetime.now(timezone.utc)], "test.inert"))
+    assert events == ["inside_finally"]
+    for event in returned:
+        server._observe_scheduled_callable_return(event)
+    assert events == ["inside_finally", "external_return_observed"]
+    assert isinstance(returned[0].retval, Payload)

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import gc
 import math
+import os
+import posixpath
 import sys
 import time
 import tracemalloc
@@ -18,6 +20,12 @@ except ImportError:  # pragma: no cover - exercised through the None fallback
 LOG_PREFIX = "article_generation_memory"
 WEEKLY_LOG_PREFIX = "weekly_roundup_memory"
 DAILY_BRIEF_LOG_PREFIX = "daily_brief_memory"
+SCHEDULED_RETURN_LOG_PREFIX = "scheduled_return_memory"
+SCHEDULED_MEMORY_JOB_IDS = frozenset({
+    "morning_article_generation", "midday_article_generation",
+    "evening_article_generation", "daily_brief",
+    *(f"weekly_roundup_batch_{number}" for number in range(1, 5)),
+})
 NUB_LOG_PREFIX = "nub_pipeline_progress"
 
 APPROVED_PHASES = frozenset(
@@ -64,8 +72,10 @@ _PYTHON_HEAP_FIELD_ORDER = (
     "gc_gen0_count",
     "gc_gen1_count",
     "gc_gen2_count",
+    "tracemalloc_memory_bytes",
 )
 _python_heap_diagnostics_enabled = False
+_process_start_identity = None
 
 WEEKLY_ROUNDUP_PHASES = frozenset(
     {
@@ -186,22 +196,32 @@ def prepare_article_generation_memory_observability() -> None:
         _python_heap_diagnostics_enabled = False
 
 
-def _sample_python_heap_diagnostics() -> dict[str, float | int]:
+def _sample_python_heap_diagnostics() -> dict[str, float | int | str]:
     """Return fixed-size counters; never inspect objects or take snapshots."""
     if not _python_heap_diagnostics_enabled:
-        return {}
+        return {"python_tracing_status": "not_enabled", "tracemalloc_memory_status": "unavailable"}
 
-    fields: dict[str, float | int] = {}
+    fields: dict[str, float | int | str] = {}
     try:
-        current_bytes, peak_bytes = tracemalloc.get_traced_memory()
-        current_mb = current_bytes / (1024 * 1024)
-        peak_mb = peak_bytes / (1024 * 1024)
-        if current_mb >= 0 and math.isfinite(current_mb):
-            fields["python_heap_current_mb"] = current_mb
-        if peak_mb >= 0 and math.isfinite(peak_mb):
-            fields["python_heap_peak_mb"] = peak_mb
+        active = tracemalloc.is_tracing()
+        fields["python_tracing_status"] = "active" if active else "disabled"
+        if active:
+            current_bytes, peak_bytes = tracemalloc.get_traced_memory()
+            for key, value in (("python_heap_current_mb", current_bytes),
+                               ("python_heap_peak_mb", peak_bytes)):
+                if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+                    fields[key] = value / (1024 * 1024)
+            try:
+                overhead = tracemalloc.get_tracemalloc_memory()
+                if isinstance(overhead, int) and not isinstance(overhead, bool) and overhead >= 0:
+                    fields["tracemalloc_memory_bytes"] = overhead
+                    fields["tracemalloc_memory_status"] = "available"
+            except Exception:
+                pass
+            fields.setdefault("tracemalloc_memory_status", "unavailable")
     except Exception:
-        pass
+        fields["python_tracing_status"] = "unavailable"
+    fields.setdefault("tracemalloc_memory_status", "unavailable")
 
     try:
         allocated_blocks = sys.getallocatedblocks()
@@ -240,23 +260,223 @@ def _sample_process_rss_mb() -> float | None:
 
 
 def _sample_current_rss_mb() -> float | None:
-    """Read the current resident set size from Linux procfs."""
+    """Compatibility accessor; production markers use the combined status read."""
+    return _read_linux_status_memory().get("current_rss_mb")
+
+
+def _read_bounded(path: str, limit: int) -> str | None:
+    """No unbounded reads or error text (which could contain private paths)."""
     try:
-        with open("/proc/self/status", encoding="utf-8") as status_file:
-            for line in status_file:
-                label, separator, value = line.partition(":")
-                if separator != ":" or label.strip() != "VmRSS":
-                    continue
-                parts = value.split()
-                if len(parts) != 2 or parts[1] != "kB":
-                    return None
-                value_kb = int(parts[0])
-                if value_kb < 0:
-                    return None
-                return value_kb / 1024
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read(limit + 1)
+        return text if len(text) <= limit else None
     except Exception:
         return None
-    return None
+
+
+def _unsigned_counter(text: str) -> int | None:
+    if not text or len(text) > 20 or not text.isascii() or not text.isdecimal():
+        return None
+    value = int(text)
+    return value if value <= 2**64 - 1 else None
+
+
+def _read_linux_status_memory() -> dict:
+    text = _read_bounded("/proc/self/status", 16384)
+    if text is None:
+        return {"linux_memory_status": "unavailable"}
+    names = {"VmRSS": "current_rss_mb", "RssAnon": "rss_anon_mb",
+             "RssFile": "rss_file_mb", "RssShmem": "rss_shmem_mb", "VmSwap": "swap_mb"}
+    result, seen = {}, set()
+    for line in text.splitlines():
+        label, separator, value = line.partition(":")
+        label = label.strip()
+        if separator != ":" or label not in names:
+            continue
+        key = names[label]
+        if label in seen:
+            result.pop(key, None)
+            continue
+        seen.add(label)
+        parts = value.split()
+        number = _unsigned_counter(parts[0]) if len(parts) == 2 and parts[1] == "kB" else None
+        if number is not None:
+            result[key] = number / 1024
+    result["linux_memory_status"] = "available" if len(result) == len(names) else "partial" if result else "unavailable"
+    return result
+
+
+def _sample_linux_status_memory() -> dict:
+    if sys.platform != "linux":
+        return {"linux_memory_status": "unsupported"}
+    return _read_linux_status_memory()
+
+
+def _sample_process_identity() -> dict:
+    global _process_start_identity
+    pid = os.getpid()
+    result = {"process_pid": pid, "process_identity_status": "pid_only"}
+    if sys.platform != "linux":
+        return result
+    if _process_start_identity is not None and _process_start_identity[0] == pid:
+        result.update(process_start_ticks=_process_start_identity[1], process_identity_status="pid_start_ticks")
+        return result
+    text = _read_bounded("/proc/self/stat", 4096)
+    if text is not None:
+        prefix, separator, tail = text.rpartition(")")
+        parts = tail.split()
+        if separator and prefix.partition(" (")[0] == str(pid) and len(parts) > 19:
+            ticks = _unsigned_counter(parts[19])
+            if ticks is not None:
+                _process_start_identity = (pid, ticks)
+                result.update(process_start_ticks=ticks, process_identity_status="pid_start_ticks")
+    return result
+
+
+def _canonical_cgroup_path(path: str) -> bool:
+    return (path.startswith("/") and "\\" not in path and "\x00" not in path
+            and posixpath.normpath(path) == path and not path.startswith("//"))
+
+
+def _sample_self_cgroup_memory() -> dict:
+    """Best-effort v2 accounting, NOT the effective Render/ancestor limit.
+
+    Refuse ambiguous mounts, escaped paths, indirect parent membership, v1 and
+    changing membership. Read only two deterministic candidates; never walk.
+    """
+    if sys.platform != "linux":
+        return {"cgroup_memory_status": "unsupported"}
+    unavailable = {"cgroup_memory_status": "unavailable"}
+    membership = _read_bounded("/proc/self/cgroup", 4096)
+    mounts = _read_bounded("/proc/self/mountinfo", 65536)
+    if membership is None or mounts is None:
+        return unavailable
+    rows = membership.splitlines()
+    if len(rows) != 1 or not rows[0].startswith("0::"):
+        return {"cgroup_memory_status": "unsupported"}
+    group = rows[0][3:]
+    if not _canonical_cgroup_path(group):
+        return unavailable
+    matches = []
+    for line in mounts.splitlines():
+        before, separator, after = line.partition(" - ")
+        parts = before.split()
+        if separator and after.split()[:1] == ["cgroup2"]:
+            if len(parts) < 6 or parts[4] != "/sys/fs/cgroup" or not _canonical_cgroup_path(parts[3]):
+                return unavailable
+            matches.append(parts[3])
+    if len(matches) != 1:
+        return unavailable
+    root = matches[0]
+    candidates = [group]
+    if root != "/" and (group == root or group.startswith(root + "/")):
+        candidates.insert(0, group[len(root):] or "/")
+    verified = []
+    pid = str(os.getpid())
+    for relative in dict.fromkeys(candidates):
+        path = "/sys/fs/cgroup" + (relative if relative != "/" else "")
+        procs = _read_bounded(path + "/cgroup.procs", 16384)
+        if procs is not None and pid in procs.splitlines():
+            verified.append(path)
+    if len(verified) != 1:
+        return unavailable
+    path = verified[0]
+    current = _read_bounded(path + "/memory.current", 128)
+    maximum = _read_bounded(path + "/memory.max", 128)
+    stat = _read_bounded(path + "/memory.stat", 8192)
+    if current is None or maximum is None or stat is None:
+        return unavailable
+    used = _unsigned_counter(current.strip())
+    limit = _unsigned_counter(maximum.strip())
+    if used is None or (limit is None and maximum.strip() != "max"):
+        return unavailable
+    result = {"cgroup_memory_status": "self_v2_unlimited" if limit is None else "self_v2_finite",
+              "cgroup_memory_current_bytes": used}
+    if limit is not None:
+        result["cgroup_memory_limit_bytes"] = limit
+    seen = set()
+    for line in stat.splitlines():
+        parts = line.split()
+        if parts and parts[0] in {"anon", "file"}:
+            if len(parts) != 2:
+                return unavailable
+            key = "cgroup_memory_" + parts[0] + "_bytes"
+            number = _unsigned_counter(parts[1])
+            if parts[0] in seen or number is None:
+                return unavailable
+            seen.add(parts[0])
+            result[key] = number
+    if seen != {"anon", "file"} or membership != _read_bounded("/proc/self/cgroup", 4096):
+        return unavailable
+    if pid not in (_read_bounded(path + "/cgroup.procs", 16384) or "").splitlines():
+        return unavailable
+    return result
+
+
+_MEMORY_NUMERIC_FIELDS = (
+    "current_rss_mb", *_PYTHON_HEAP_FIELD_ORDER, "process_pid", "process_start_ticks",
+    "rss_anon_mb", "rss_file_mb", "rss_shmem_mb", "swap_mb",
+    "cgroup_memory_current_bytes", "cgroup_memory_limit_bytes",
+    "cgroup_memory_anon_bytes", "cgroup_memory_file_bytes",
+)
+_MEMORY_STATUS_VALUES = {
+    "python_tracing_status": {"active", "disabled", "not_enabled", "unavailable"},
+    "tracemalloc_memory_status": {"available", "unavailable"},
+    "process_identity_status": {"pid_only", "pid_start_ticks", "unavailable"},
+    "linux_memory_status": {"available", "partial", "unsupported", "unavailable"},
+    "cgroup_memory_status": {"self_v2_finite", "self_v2_unlimited", "unsupported", "unavailable", "not_sampled"},
+}
+
+
+def _append_memory_measurements(fields: list[str], *, cgroup: bool = False) -> None:
+    """Each optional collector fails independently; logs contain only allowlists."""
+    diagnostics = {}
+    for sampler, status in (
+        (_sample_linux_status_memory, "linux_memory_status"),
+        (_sample_python_heap_diagnostics, "python_tracing_status"),
+        (_sample_process_identity, "process_identity_status"),
+    ):
+        try:
+            diagnostics.update(sampler())
+        except Exception:
+            diagnostics[status] = "unavailable"
+    if cgroup:
+        try:
+            diagnostics.update(_sample_self_cgroup_memory())
+        except Exception:
+            diagnostics["cgroup_memory_status"] = "unavailable"
+    else:
+        diagnostics["cgroup_memory_status"] = "not_sampled"
+    for key in _MEMORY_NUMERIC_FIELDS:
+        value = diagnostics.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+            continue
+        if isinstance(value, float):
+            if math.isfinite(value):
+                fields.append(f"{key}={value:.1f}")
+        else:
+            fields.append(f"{key}={value}")
+    for key, permitted in _MEMORY_STATUS_VALUES.items():
+        if isinstance(diagnostics.get(key), str) and diagnostics[key] in permitted:
+            fields.append(f"{key}={diagnostics[key]}")
+
+
+def log_scheduled_callable_return_memory(logger, job_id: str) -> None:
+    """Normal callable return only: not successful publication or email delivery."""
+    try:
+        if job_id not in SCHEDULED_MEMORY_JOB_IDS:
+            return
+        fields = [SCHEDULED_RETURN_LOG_PREFIX, "phase=scheduled_callable_returned", f"job={job_id}"]
+        try:
+            high_water = _sample_process_rss_mb()
+            if high_water is not None:
+                fields.append(f"rss_mb={high_water:.1f}")
+        except Exception:
+            pass
+        _append_memory_measurements(fields, cgroup=True)
+        logger.info(" ".join(fields))
+    except Exception:
+        return
 
 
 def log_article_generation_memory(
@@ -285,29 +505,7 @@ def log_article_generation_memory(
         if rss_mb is not None:
             fields.append(f"rss_mb={rss_mb:.1f}")
 
-        try:
-            current_rss_mb = _sample_current_rss_mb()
-        except Exception:
-            current_rss_mb = None
-
-        if current_rss_mb is not None:
-            fields.append(f"current_rss_mb={current_rss_mb:.1f}")
-
-        try:
-            python_diagnostics = _sample_python_heap_diagnostics()
-        except Exception:
-            python_diagnostics = {}
-
-        for key in _PYTHON_HEAP_FIELD_ORDER:
-            value = python_diagnostics.get(key)
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                continue
-            if isinstance(value, float):
-                if value < 0 or not math.isfinite(value):
-                    continue
-                fields.append(f"{key}={value:.1f}")
-            elif value >= 0:
-                fields.append(f"{key}={value}")
+        _append_memory_measurements(fields, cgroup=phase in {"job_started", "job_completed"})
 
         for key, value in (counts or {}).items():
             if key not in APPROVED_COUNT_FIELDS:
@@ -345,22 +543,13 @@ def log_weekly_roundup_memory(
             f"phase={phase}",
             f"elapsed_seconds={max(0.0, time.monotonic() - float(started_at)):.2f}",
         ]
-        high_water = _sample_process_rss_mb()
-        current_rss = _sample_current_rss_mb()
+        try:
+            high_water = _sample_process_rss_mb()
+        except Exception:
+            high_water = None
         if high_water is not None:
             fields.append(f"rss_mb={high_water:.1f}")
-        if current_rss is not None:
-            fields.append(f"current_rss_mb={current_rss:.1f}")
-        diagnostics = _sample_python_heap_diagnostics()
-        for key in ("python_heap_current_mb", "python_heap_peak_mb"):
-            value = diagnostics.get(key)
-            if (
-                isinstance(value, (int, float))
-                and not isinstance(value, bool)
-                and value >= 0
-                and math.isfinite(float(value))
-            ):
-                fields.append(f"{key}={float(value):.1f}")
+        _append_memory_measurements(fields, cgroup=phase in {"subscriber_materialisation_completed", "provider_returned"})
         for key, value in (counts or {}).items():
             if key in WEEKLY_ROUNDUP_COUNT_FIELDS and isinstance(value, int) and not isinstance(value, bool) and value >= 0:
                 fields.append(f"{key}={value}")
@@ -393,22 +582,15 @@ def log_daily_brief_memory(
             f"phase={phase}",
             f"elapsed_seconds={max(0.0, time.monotonic() - float(started_at)):.2f}",
         ]
-        high_water = _sample_process_rss_mb()
-        current_rss = _sample_current_rss_mb()
+        try:
+            high_water = _sample_process_rss_mb()
+        except Exception:
+            high_water = None
         if high_water is not None:
             fields.append(f"rss_mb={high_water:.1f}")
-        if current_rss is not None:
-            fields.append(f"current_rss_mb={current_rss:.1f}")
-        diagnostics = _sample_python_heap_diagnostics()
-        for key in ("python_heap_current_mb", "python_heap_peak_mb"):
-            value = diagnostics.get(key)
-            if (
-                isinstance(value, (int, float))
-                and not isinstance(value, bool)
-                and value >= 0
-                and math.isfinite(float(value))
-            ):
-                fields.append(f"{key}={float(value):.1f}")
+        _append_memory_measurements(fields, cgroup=phase in {
+            "scheduled_start", "provider_returned", "acceptance_evidence_persistence_completed",
+        })
         for key, value in (counts or {}).items():
             if (
                 key in DAILY_BRIEF_COUNT_FIELDS

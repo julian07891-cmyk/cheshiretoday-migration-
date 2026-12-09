@@ -25,6 +25,7 @@ from openai import OpenAI
 import random
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
+from apscheduler.events import EVENT_JOB_EXECUTED
 from zoneinfo import ZoneInfo
 import asyncio
 from urllib.parse import urlsplit
@@ -160,6 +161,7 @@ from app.article_generation_observability import (
     log_article_generation_memory,
     log_daily_brief_memory,
     log_weekly_roundup_memory,
+    log_scheduled_callable_return_memory,
     prepare_article_generation_memory_observability,
     start_daily_brief_memory_observability,
     start_weekly_roundup_memory_observability,
@@ -19979,6 +19981,23 @@ def apply_ai_manual_review_guard(article: dict, content: str, ai_rewrite_used: b
 
 # Initialize scheduler
 scheduler = AsyncIOScheduler(timezone=ZoneInfo("Europe/London"))
+
+
+def _observe_scheduled_callable_return(event):
+    """Passive executed-event observation, never a business-success assertion."""
+    try:
+        if event.code == EVENT_JOB_EXECUTED:
+            log_scheduled_callable_return_memory(logger, event.job_id)
+    except Exception:
+        # Diagnostic failures must not affect scheduler operations.
+        pass
+
+
+# Registered once on this scheduler instance. No jobs, arguments or timings change.
+try:
+    scheduler.add_listener(_observe_scheduled_callable_return, EVENT_JOB_EXECUTED)
+except Exception:
+    pass  # Observability registration must never prevent application startup.
 
 async def cleanup_old_articles():
     """

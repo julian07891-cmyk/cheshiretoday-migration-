@@ -9850,3 +9850,1639 @@ AWAITING OWNER VISUAL APPROVAL. NO PUSH OR DEPLOYMENT. Discretionary development
 otherwise remains frozen. Scheduler operationally ACTIVE as last verified, not
 freshly polled or changed. QA-OPS-001 remains HIGH OPEN. Preserve all existing
 operational/security qualifications, including 22 November batch-3.
+
+## 5 December 2026 — Finance eligibility and mixed Latest released together; programme closed
+
+### Authorised release identity and preservation
+
+The owner approved the two independent homepage commits as ONE production release:
+
+1. e91fab17599bbe1a30639faf945b0ee04e87cc14 — Allow contextual Finance reporting
+   in editorial eligibility; parent df795c47d3514394bfea698daf07898b1379cb37.
+2. 8b85baa38ba6937f42453cb9a4377c6917eca843 — Restore freshness-controlled
+   Local-first mixed Latest presentation; parent e91fab17599bbe1a30639faf945b0ee04e87cc14.
+
+Exact final LIVE production commit: 8b85baa38ba6937f42453cb9a4377c6917eca843.
+Render automatic deployment: dep-dc9tqhss728c738bdt3g.
+
+Both commit ancestries and their authorised scopes were verified. All five
+Finance committed-file hashes and all three final Latest hashes matched the
+accepted manifests, including exact documentation hashes at each checkpoint.
+Combined scope is five unique files: editorialPolicy.js, HomePageV1.jsx,
+PublicHubPages.test.jsx, HomePageV1.test.jsx and PROJECT_STATE.md. Release worktree
+was clean with empty staging before push. All 58 mixed-candidate evidence artifacts,
+accepted builds, byte-identical candidate CSS and original unfinished/protected
+repository state were unchanged. No suspended scheduler worktree was accessed.
+
+The complete preceding 664339 documentation bytes are preserved as the exact
+prefix, SHA-256 4b1febfa428e4bc9b9f020aa70c46bc5bf04945142a0df95b5607378982a4d70.
+Before-image: homepage-release-20261205/PROJECT_STATE.before-release.md in the
+durable evidence root recorded below. Earlier local-only and pending-approval
+checkpoints remain historical evidence; this append records their later release.
+
+### Safety gates and one push
+
+Fresh GitHub ls-remote verified full-scrape-prod at the expected df795c47 parent.
+Origin remained git@github.com:julian07891-cmyk/cheshiretoday-migration-.git.
+Actual authenticated Safari showed that parent Live on Render, no conflicting
+deployment, Auto-Deploy On Commit on full-scrape-prod and one configured instance.
+
+Admin authentication returned HTTP 200/valid=true. Final pre-push activity at
+2026-12-05T09:45:27.152418+00:00 returned HTTP 200, known/ok, process_local,
+coverage active_operations_v1. All eight counters were zero: article_generation,
+article_import, article_maintenance, daily_brief, weekly_roundup,
+manual_newsletter, admin_ai and provider_evidence. all_instances_covered=false
+is retained explicitly. This is point-in-time process-local evidence, not a
+distributed exclusion lock or guarantee that later activity cannot begin.
+The one configured instance was independently observed in Render. Scheduler was
+running with eight jobs; next generation was 12:00 UTC, outside this release window.
+
+Executed exactly ONE normal fast-forward push, df795c4..8b85baa, containing both
+commits to origin/full-scrape-prod. No force push, separate intermediate release,
+manual deployment, duplicate push, restart command or configuration change.
+GitHub was verified at the full final approved SHA after push and again after
+live acceptance. Render showed trigger Auto-Deploy, start 5 December 09:45:43 UTC,
+duration 3m 3s, Deploy succeeded|Live for the exact full approved final commit.
+Render's authorised automatic build is not a repeated local verification build.
+
+### Actual live Safari acceptance
+
+Live homepage source includes the mixed selection and helper wording:
+"Recent reporting from Cheshire, business, finance and AI & tech."
+Verified both the root homepage and a cache-distinguishing release-check query.
+
+The actual 36 expanded Latest DOM identities were recorded in Safari at
+2026-12-05T09:52:35.657Z, reconciled with the existing bounded limit=80 public API
+response (78 records). Captured before/after response bytes matched SHA-256
+589932bbf0b3aca562e3c82f81d8fbdedc40ffa7476055962e357395c4017b2f.
+This was observed, not assumed from the historical fixture; it is not a full
+database census or evidence that scheduled publishing stopped.
+
+All 36 actual IDs exactly matched the approved policy applied to that same live
+inventory. Publication timestamps, not creation/import timestamps, establish:
+
+- Opening Local / Local / Finance / Finance / AI & Tech.
+- Newest-first order within each existing exclusive editorial pillar.
+- 17 Local, nine Business, three Finance, seven AI & Tech; zero selected UK.
+- Strategic mix 47.2% / 33.3% / 19.4%, not an assertion of exact quotas.
+- Fresh non-Hero supply: 29 Local, 12 Business–Finance, seven AI–Tech, two UK.
+  UK remains eligible fallback after strategic supply exhausts, not excluded.
+- Missing Business–Finance supply at slot 33 uses the newest available AI story;
+  slots 34 and 35 use fresh Local. Net allocation has two more Local than the
+  ideal 36-slot cycle, without promoting stale or unsuitable stories.
+- Maximum 36; every selected publication within seven days. Oldest 123.868 hours,
+  mean 64.571 hours, youngest 13.104 hours at the recorded observation time.
+- No duplicate IDs or normalised titles; active Hero excluded. All selected
+  records pass the retained shared and strategic eligibility predicates.
+- Desktop initial 12 and mobile initial four match the corresponding prefixes
+  of the expanded 36. Mobile 390px width/scroll width both measured 390px.
+
+Actual first twelve, publication timestamps in December 2026 (UTC/UK winter time):
+
+| # | Article | Display category | Published |
+|---|---|---|---|
+| 1 | Knutsford's Moor Pool dredging begins to improve water quality | Local | 4 Dec 05:00:00 |
+| 2 | New 20-minute-a-week strength training studio opens in Nantwich | Local | 4 Dec 00:00:00 |
+| 3 | The chancellor wants us all to fix our energy bills. But what's the best deal for you? | Finance | 4 Dec 07:00:38 |
+| 4 | Coventry Building Society takeover of Co-op Bank approved by High Court | Finance | 4 Dec 00:00:00 |
+| 5 | Researchers try and pin down exactly how fickle AI is with its changing answers | AI & Tech | 4 Dec 20:46:21 |
+| 6 | Up to 1,100 new homes could be built at Manor View in Alsager | Local | 3 Dec 11:08:00 |
+| 7 | What's on in Nantwich this weekend: Christmas Market and Stand Up Comedy | Local | 3 Dec 10:55:00 |
+| 8 | Jensen Huang says AI chips were smuggled into China in bruising Senate hearing | Business | 3 Dec 23:02:31 |
+| 9 | China seeks to regulate relationships between humans and robots | Business | 3 Dec 18:53:03 |
+| 10 | Tech giants agree to 10 rules for AI development after meeting with the King | AI & Tech | 4 Dec 18:26:00 |
+| 11 | Home Bargains to close all Cheshire stores on Boxing Day and New Year's Day | Local | 3 Dec 10:33:13 |
+| 12 | Paralympic legend unveils Macclesfield Hospital's new breast cancer diagnostic technology | Local | 3 Dec 06:00:00 |
+
+Exact unabridged titles, IDs, original timestamp strings, stored/display categories,
+ages, all 36 rows and fallback positions are preserved in live-allocation.json.
+Several source timestamp strings lack timezone suffixes. These age measurements
+use the observed UK winter/UTC browser interpretation, not independently verified
+source-timezone provenance. No timestamp or timezone-normalisation change was
+made. Classification counts describe existing exclusive mappings, not semantic
+topic proportions or a complete publishing-allocation census.
+
+Hero remains 6b13000fb16f0909f290c424 (Cheshire West care-leavers story). Four live
+Top Stories: Nantwich strength studio (4 Dec 00:00), Moor Pool (4 Dec 05:00), energy
+policy (4 Dec 07:00:38), Crewe investment (30 Nov 06:00); all within seven days.
+Before release Top Stories contained the same two Local stories, Crewe investment
+and house-price forecast. The newly eligible energy-policy article enters through
+the separately approved Finance correction, displacing the house-price slot.
+Do not call that change a Latest-mixing regression or a natural new publication:
+the captured bounded inventory was unchanged. Hero/Top selection logic itself is
+unchanged; the Latest ordering block does not consume their shared dedupe pool.
+
+### Visual, operational and evidence qualifications
+
+Actual desktop Safari (1195px normal window), Safari Responsive Design Mode at
+390px mobile and configured 1440px desktop were inspected. The configured 1440px
+view reports innerWidth/scrollWidth=1439 at 75% preview scale; no overflow or
+visible defect established, and no unrelated one-pixel investigation undertaken.
+Light/dark captures show the retained first three feature cards, paired secondary
+cards, inherited full-width sixth card, readable labels/metadata, existing image
+handling, guide strip and advertising positions. No new clipping/overlap or visible
+horizontal overflow in sampled views. No article, ad or affiliate link clicked.
+Gauss's independent live visual review of four saved captures returned qualified
+PASS, restricted to actual responsive Mac Safari, not physical-iPhone acceptance.
+No functionality or deployment identity is inferred from visual review alone.
+Peirce's additional read-only release reconciliation returned PASS: 36 unique
+IDs/titles, Hero exclusion, within-pillar chronology, freshness and fallback slots
+33/34/35 agree with the saved evidence. The final report explicitly distinguishes
+energy at Top Stories #3, Crewe at #4, existing category mappings, bounded-payload
+scope, timezone interpretation and Mac-responsive-only acceptance.
+
+397-test Finance and 421-test mixed-Latest acceptance evidence, successful builds,
+original screenshots and independent reviews remain preserved. No tests or local
+builds repeated. Crime/promotion vetoes, invalid-date boundaries, empty/sparse
+inventory and UK fallback remain supported by accepted offline regression evidence;
+no artificial adversarial content or operational mutation was introduced in production.
+The bounded public API uses content-null summaries; no new full-body semantic
+classification claim is made. Existing Business articles about AI remain Business.
+
+Post-release authenticated activity at 2026-12-05T09:57:41.888563+00:00 returned
+HTTP 200, known/ok, all eight counters zero. Scheduler freshly reported
+scheduler_running=true with eight jobs: operationally ACTIVE. Next generation
+12:00 UTC and evening 18:00 UTC; next Daily Brief 7 December 07:30 UTC. This task
+did not change scheduling, send newsletters or authorise scheduler development.
+
+Durable release evidence:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/homepage-release-20261205
+
+Includes release-acceptance.html, live-allocation.json, actual Safari AX audits,
+original JPEGs and browser-chrome-only privacy-cropped PNGs, Render status/source,
+preflight/operational snapshots and before-image. No forms submitted, article
+records changed, paid AI requests, artificial clicks, publication/maintenance
+actions or subscriber operations. Physical-iPhone acceptance remains outstanding.
+
+### Permanent disposition
+
+The Local-first mixed Latest policy now SUPERSEDES strict GLOBAL chronological
+Latest. Preserve seven-day publication freshness, newest within each pillar,
+flexible 40/40/20 presentation, fresh UK fallback, existing 36/mobile-four limits,
+Finance safeguards, Hero exclusion/dedupe and existing Top Stories behaviour.
+Publishing quotas, scheduler, backend retrieval limits, categories, geography,
+SEO/security, article sharing, Admin, newsletter, visual standards and advertising
+remain unchanged by this release.
+
+HOMEPAGE IMPROVEMENT PROGRAMME CLOSED after successful scoped live acceptance.
+Retain the discretionary development freeze and return to commercial observation.
+This release append remains uncommitted; do not trigger a documentation-only
+deployment. Preserve all historical evidence and original unfinished work.
+QA-OPS-001 remains HIGH OPEN and all other operational/security qualifications
+remain in force, including the 22 November batch-3 finding.
+
+## 5 December 2026 — location pilot closed; publishing-allocation reconciliation
+
+### Accepted editorial disposition
+
+The owner accepted and closed the Nantwich commercial-lettings correction for
+article 6b10087f25865082a660013c. Exactly one supported Admin editor save added
+primary_location={kind:place,label:Nantwich,confirmation:manual,status:confirmed}.
+The immediately refreshed private record was captured at 14:00:23.730 UTC; the
+save set manual_edited_at=2026-12-05T14:00:49.726782+00:00 and
+updated_at=2026-12-05T14:00:49.726828+00:00. Only those three stored fields and
+the derived Admin revision differed. All other returned fields were identical.
+Actual Safari displayed Local · Nantwich; canonical identity, publication date,
+content, images, routing, tags and protection/featured/force-live states remained
+unchanged. Record/source-query verification confirmed unchanged hub eligibility;
+this was not a fresh exhaustive hub census. Peirce's read-only review passed.
+
+Private before/after records, screenshot, full diff report, metadata, hashes and
+independent review remain preserved at:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/nantwich-location-correction-20261205.
+
+Little Daydreamers/Astbury, Manor View/Alsager and Home Bargains/Cheshire-wide are
+DEFERRED by owner decision. The existing full-editor PUT always sets manual-edit
+protection/timestamps and can materialise absent featured/force_live defaults and
+image dimensions. Manor View's authenticated 14:55:39 UTC read was unchanged from
+the accepted preflight; its normal preview loaded 1000 × 563. No save occurred.
+Do not create a location-only endpoint, use bulk backfill, bypass authentication/
+revision/publication safeguards or treat these three corrections as authorised.
+
+### Review scope and current authority
+
+Accepted production remains 8b85baa38ba6937f42453cb9a4377c6917eca843, Render
+dep-dc9tqhss728c738bdt3g, as previously verified. The release checkout is detached
+at that commit; this assessment made no production requests or fresh deployment
+claim. Reused the completed 5 December Latest reconciliation and its saved
+dated-stock report instead of repeating the 36-article/homepage investigation.
+Read relevant current source, actual historical Git diffs, Project Master,
+Decision Register, Editorial Evolution, Article Pipeline/Scheduler architecture,
+engineering history and retained redacted session evidence. Used grep, not rg.
+
+The current strategy remains 40% Cheshire Local / 40% Business and Finance /
+20% AI and Technology, subject to editorial quality. Older wording in
+CT-DEC-006 and Editorial Evolution describes 40% Local / 40% UK / 20% combined
+Business-Finance-AI-Tech. Preserve it as historical evidence, not the current
+measurement denominator. Raw UK/legacy/unknown stock must remain separately
+identifiable rather than being silently forced into the three strategic pillars.
+
+### Relevant history reconciled against actual changes
+
+| Date / evidence | Actual change or investigation | Outcome and present relevance |
+| --- | --- | --- |
+| February–March; 6b928d4, 6e77dd4, retained Latest history | Homepage mix and eligibility iterations | Presentation, not a publication-event reporting system. Reused the completed reconciliation; no homepage re-investigation. |
+| 3 March ef77028; 11 March 13daa62 / 32f88f8 | Visible-pool ratio block used 18 Local / 12 Business / 6 AI / 9 other UK in a 45-record pool; then gated behind ENABLE_RATIO_REBALANCE, default off, with indentation repair | Not a 40/40/20 publishing quota. Historical concerns about automatic stock reduction remain; do not re-enable it to improve a chart. Current live environment value was not newly inspected. |
+| 10 March 4e58cc1 / 76cf49b | Replaced age-based daily archiving with keep-newest-65, then exactly reverted it | Reverted count-based pool experiment, not a measurement solution. |
+| 29 March ecbdaba; 11 April 6891265 | Added Finance/Tax and Property processing before UK; then changed direct hybrid defaults to Local 5, UK/Finance group 7, Business 5, Tech 5 and increased Finance preference | Retained/refined supply controls. Request targets and raw categories are not actual public output or semantic pillar totals. |
+| 2 April 11d98cd / ad2e3b2 | Scheduled request count 4→8; stopped automatic hard-delete cleanup after generation because source-dated new imports could be deleted | Volume target changed; automatic age-based hard deletion remains disabled in this path. Source publication age is not import/publication time. |
+| 24–25 May a2bcb74 / 23c8595 | Added total/public/manual-review response counts, then removed that exact change in the broader import/Gemini rollback | Retained session evidence records a deployed result total=1, public=0, review=1. The rollback is real; it does not prove the reporting distinction was rejected as a concept. |
+| 27 May 65214c3; 29 May c8c5ff8 / 718a94b; 22 June c5475ee | Prioritised Local before Business/Tech; requests 8→12; reintroduced public/review counters with a four-public cap, later raised to six | Current scheduled cap is six public insertions per run; excess eligible candidates can be hidden for review. No exact 40/40/20 per-pillar public allocation was introduced. |
+| 24 July be5c4ed / dc18e65; 27 August 9bf8877 | Protected owner-approved records, excluded hidden/insufficient-content records from cap slots, restored eligible auto-cap/ratio archives, then streamed scalar planning | Retained. Current pool planner prioritises flags/hybrid dates, not three-pillar publication quotas. Some older narrative claims of balanced live-pool enforcement exceed these actual diffs and current planner. |
+| 31 July 42736f9; 1 August cac9b24; 4 August 5e1a875 | Added phase/memory counters, first-party engagement analytics and scheduled log-only similarity insertion diagnostics | Retained, but none is a complete first-publication ledger. Similarity logs can identify successful inserted IDs/context; they lack universal visibility/actor/category-event coverage and fail open. |
+| 14–15 October retained natural-run reports | Successful scheduled runs with mixed retained category counters, hidden-review records and later cleanup | Evidence of execution and bounded insertion accounting, not daily/weekly public allocation. The 15 October wrapper total 28 was explicitly not a public-visible count. |
+| 1 November retained owner-supplied execution checkpoint | Hybrid subtotal Local 4 / UK 0 / Business 1 / Tech 5 = 10, while separate summary reported 21; hidden review present, cleanup removed zero, ratio block disabled | Accounting distinction remains unresolved. Do not substitute either total for public publications or infer the discrepancy's cause. |
+| 5 December retained by-date report and e91fab1 / 8b85baa | Dated report returned 75 Local rows while known recent Tech controls were omitted; subsequent Finance eligibility and mixed Latest changes were frontend-only | Report is incomplete matched stock. Current LLBBT mixed Latest is owner-approved presentation only; it does not change generation, backend supply or establish publishing allocation. |
+
+### Current generation and reporting behaviour
+
+Source anchors: server.py _generate_articles_internal (about line 2100),
+HybridNewsRequest (2379), _import_hybrid_news_internal (2527), response (3840),
+Admin date/stats routes (10891/10939), cap planner (20057) and scheduled wrapper
+(20238); app/admin_analytics.py; app/article_generation_observability.py;
+app/editorial_similarity_shadow.py; app/news_feed_service.py.
+
+* Three configured daily London-time runs request count=12 with public cap=6.
+  The wrapper derives Local target int(12×0.6)=7 and UK/Finance-group target
+  int(12×0.4)=4, while Business and Tech each retain their independent default
+  target of five. Thus the request's name/count is not a total-public quota or a
+  40/40/20 calculation. Gates, duplicates, available supply and budgets can reduce
+  output; early hidden-review paths can add retained records outside those target
+  counters. These are source contracts, not new measured production totals.
+* Processing order is Finance/property/UK, Local RSS, Business, Tech, then Local
+  fallback. Suitable records consume a shared public cap in processing order;
+  there is no per-pillar reservation of those six public slots. Do not infer
+  actual under/over-publication from this alone or change quotas in this task.
+* Category imported counters count retained inserts, including hidden review.
+  The response separately has public_imported and manual_review_imported, but
+  the scheduled wrapper reduces it to generated/Cheshire/UK fields and does not
+  persist a complete per-category visibility result. The ordinary category
+  summary also omits a separate Finance total. No specific old subtotal mismatch
+  is explained merely by these observations.
+* Cap/restoration runs after imports and duplicate/short-content cleanup follows
+  in the scheduled wrapper. Current stock can therefore differ from insertion
+  visibility, and restored historical records are not new first publications.
+* RSS source dates may be strings or BSON datetimes. Manual Add sets publishedDate
+  to server creation time; imported publishedDate normally describes the source,
+  not Cheshire Today's first public exposure. created_at is missing on some
+  existing records and may be assigned during feed parsing, not public insertion.
+  updated_at/manual_edited_at describe edits; Nantwich proves a location-only
+  correction can refresh them without publishing a new article.
+
+### What existing evidence can and cannot establish
+
+| Required distinction | Reliable bounded capability | Limitation |
+| --- | --- | --- |
+| Newly published | A particular directly witnessed creation/visibility transition can be evidenced | No complete durable first-publication timestamp/event history across paths; 24-hour/seven-day totals UNKNOWN. |
+| Manual versus automatic | Specific Admin evidence and scheduled insertion-ID logs can establish individual cases | Source/author/manual flags/AI flags do not certify the original publishing actor; no complete actor/run join. |
+| Existing-record rewrite | Before/after images and revision evidence can prove a particular update | Current flags and last-edit timestamps cannot enumerate all historical rewrites or separate them from metadata-only edits. |
+| Hidden Manual Review | Current Admin state and explicit hidden/review flags; some insertion/review counters | A record's current state is not its complete visibility timeline; category import totals include review inserts. |
+| Archived records | Existing legacy archive flags and archived_articles provenance support particular cases | Stock reports and two storage systems are not an append-only publication history; cap restoration and previous deletion complicate reconstruction. |
+| Rejected/duplicate candidates | Some skip/rejection/duplicate counters and retained run logs, including Nub-specific counters | Coverage is path-specific; rejected records need not be stored, logging is not a complete denominator, titles can be truncated. |
+| Stored category versus editorial subject | Existing alias mappings identify raw category groups; complete-content editorial review can classify a bounded cohort | Source defaults/keyword overrides are not full semantic subject certification; AI stories can remain Business. Preserve raw categories and uncertainty without double counting Local economic stories. |
+
+GET /admin/articles/by-date uses a string comparison on publishedDate, no hidden-
+review exclusion and only the main collection, even with include_archived=true.
+Its end-of-day string boundary is not a normalised UTC event boundary. The stats
+route's raw-category/current-stock and seven-day source-date counts are likewise
+not publication events. Pagination completeness cannot repair the population.
+The existing 50-item Admin retrieval limit and loaded-count wording remain intact.
+
+Admin Analytics measures first-party article views/current category joins,
+Facebook attribution, newsletter and commercial activity, not publication
+allocation. The client Activity Log is an in-memory last-100 list, not durable
+publishing audit evidence. Scheduler status reports configured jobs/next runs;
+process-local active-operation counters and expiring/deleted locks are not run
+history. Memory phases and shadow logs are useful retained operational evidence,
+not coverage-certified 24-hour/seven-day publication totals.
+
+VERDICT: actual newly published 24-hour and seven-day Local/Business-Finance/
+AI-Tech allocation is UNKNOWN from the currently retained evidence. No percentage,
+quota breach, zero-output period or compliance claim is inferred. Historical
+deployment/log gaps and missing actor/first-visibility records remain unavailable;
+do not fill them from homepage candidate counts, request quotas or Mongo IDs.
+
+### Smallest useful next action and preservation
+
+At a future normal scheduled run, retain the existing start/lock, insertion-ID/
+context, review, cap and cleanup evidence; reconcile only that bounded logged
+cohort through existing Admin reads. Report retained insertions, hidden-review
+records and post-cleanup visibility separately, with completeness and subject-
+classification qualifications. This can improve per-run evidence, not repair a
+missing seven-day history. Do not manually trigger generation or pretend that
+an incomplete logged cohort is the whole day's publishing output. Any stronger
+reporting contract requires a separately approved evidence-led scope, not a
+quota change, unbounded database reconstruction or new infrastructure now.
+
+No runtime, scheduler, quota, database, article, AI/provider, tests, build, commit,
+push or deployment action occurred. No suspended scheduler worktree was accessed.
+Preserve Local-first mixed Latest with seven-day publication freshness, newest
+within pillars, UK fallback, existing caps, Hero/Top Stories and every editorial,
+visual, geographical, security and commercial safeguard. Discretionary development
+remains frozen. Scheduler remains operationally ACTIVE as last verified, not
+freshly inspected or changed in this read-only historical assessment.
+
+All previous 676,238 documentation bytes remain the exact prefix, SHA-256
+4a99566ec76a69c08ca3a4de31d856ec87e1dc899ed46c078c6057b0bb297002.
+Private before-copy: publishing-allocation-review-20261205/PROJECT_STATE.before.md
+under the existing thread visualizations root. This documentation append remains
+uncommitted; no documentation-only deployment is authorised.
+QA-OPS-001 remains HIGH OPEN; preserve all other unresolved operational/security
+findings, including the 22 November batch-3 qualification.
+
+## 5 December 2026 — single normal midday publishing run observed
+
+Reused the accepted allocation history; no repeated homepage/history investigation.
+Current production remains 8b85baa38ba6937f42453cb9a4377c6917eca843. Actual
+authenticated Safari Render still displayed that exact Live source and deployment
+dep-dc9tqhss728c738bdt3g before log inspection. No release action occurred.
+
+### Run identity and evidence boundary
+
+The newest normal completion visible in the last-24-hours completion search was
+the 5 December 12:00 GMT/UTC scheduled midday job on instance 5t8vf. The same
+search also showed the earlier 06:00 and previous-day 18:00 completions; those
+runs were not investigated. For the single selected run, retained application
+logs were narrowed to 11:59:50–12:06:00 UTC.
+
+* job_started: 12:00:00.002; lock_acquired: 12:00:00.274.
+* Normal completion message: 12:05:09.865; final job_completed and APScheduler
+  successful return: 12:05:09.991. Reported elapsed time: 309.99 seconds.
+* Twenty-one distinct successful insertion IDs in scheduled similarity logs
+  match the wrapper's 21-total summary. The main-record indexing/cleanup counts
+  also moved from 6,370 to 6,391. These controls reconcile this retained cohort;
+  they do not establish a complete rejection or seven-day publication ledger.
+* Six bounded authenticated Admin GETs captured the cohort: one existing Manual
+  Review page limited to 100, four exact-ID published searches limited to one,
+  and one exact-ID archive search limited to one. Unrelated review-page rows
+  were filtered out in the browser before private evidence export. All returned
+  HTTP 200; all 21 insertion identities were located. No unbounded database scan
+  or direct database access was performed for this observation.
+* Admin record capture finished at 15:48:43.293 UTC. Three read-only public detail
+  GETs completed by 15:51:32.044, all HTTP 200. Their complete title, intro, body,
+  category, source URL, image and publication timestamp matched Admin readback.
+
+### Targets, discovery and actual insertion outcomes
+
+The accepted source-derived normal-run contract is wrapper count=12, Local
+target 7, UK/Finance-group target 4, and independent Business/Tech defaults of
+five each, with a shared public insertion cap of six. These are configured
+candidate targets, not measured publications or an exact strategic split.
+
+Observed discovery counters were 1,453 all-feed candidates and 205 dedicated
+Local candidates. They can overlap and must not be added as a unique processed
+total. Total candidates actually examined, globally rejected or duplicate-skipped
+remain UNKNOWN.
+
+| Insertion path | Successful new records | New public | Hidden review |
+| --- | ---: | ---: | ---: |
+| Ordinary Local processing | 5 | 2 | 3 |
+| Early Local Manual Review routing | 7 | 0 | 7 |
+| UK category processing | 4 | 0 | 4 |
+| Tech category processing | 5 | 1 | 4 |
+| Total | 21 | 3 | 18 |
+
+No Business or Finance record was inserted in this cohort. All 18 hidden-review
+decisions are present in the retained insertion-time review/queue logs and agree
+with the current readback: 17 non-archived Manual Review records and one hidden
+archived review record. Raw stored categories are Local News 12, UK News 4,
+Tech 5, Business 0 and Finance 0. These are retained-record categories, not public
+or semantic pillar totals.
+
+The ordinary summary's 5 Cheshire + 4 UK + 0 Business + 5 Tech = 14 differs from
+the wrapper's 21 because seven early Local Manual Review inserts do not enter
+that ordinary Local counter. The seven corresponding IDs are directly present
+with local_rss_manual_review context. This reconciles THIS run's 14-versus-21
+accounting; it does not retrospectively explain November's different totals.
+
+Existing-article content rewriting was not part of this traced scheduled path:
+the provider expansions here produced new inserted records. This is not a claim
+that no other editor or process rewrote anything elsewhere on the site. Sitewide
+existing-article rewrite totals remain UNKNOWN.
+
+### Rejections, archiving and cleanup
+
+The existing Nub-only counter recorded 21 discovered/entered candidates, all
+rejected before rewriting: 13 duplicate titles, seven crime rejects and one
+editorial reject. Nub rewrite attempts, public insertions and duplicate-insert
+exceptions were zero. This is a SOURCE SUBSET, not the global 1,453/205 inventory
+or a complete run-wide rejection/duplicate denominator.
+
+The visible-pool cap completed at 12:05:04.257, logging keep=100, keep_ids=601
+and protected=516 for the global existing pool. Protected records make these
+figures different from a simple hard 100-record total. They are not run output.
+Ratio rebalancing was explicitly logged disabled. Duplicate/short-content cleanup
+reported zero removals and successful completion.
+
+The Russian-tanker/Jurassic Coast record 6b13fcdf7582ba0bde28b4eb was already
+hidden and archived for needs_manual_review at 12:00:30.888506, before its
+12:00:31.140 insertion log. It failed source-audit narration/word-floor safeguards.
+It is NOT a newly public article subsequently removed by cap/cleanup. No loss of
+one of the three new public records is evidenced; all three remained public at
+readback. A continuous visibility history between insertion and observation is
+not certified, and global cap-driven archival totals were not enumerated.
+
+Four later Tech records were queued without further provider expansion. The
+existing log says "Public import cap reached before AI rewrite", but that same
+source branch also handles a failed AI-budget guard. Therefore the text alone
+does not establish that six public slots were filled or which guard triggered.
+Observed public output is THREE, not the configured maximum six.
+
+### Verified public editorial allocation
+
+Complete stored article bodies, not raw labels alone, support these assignments:
+
+| Article / insertion ID | Source publishedDate | Actual insertion log | Editorial pillar |
+| --- | --- | --- | --- |
+| Cheshire East adopts new “rights of way” 10-year plan / 6b13fdbf7582ba0bde28b4f0 | 5 Dec 09:27:55 | 12:04:15.848 | Cheshire Local: borough access policy, consultation and public rights of way |
+| Nantwich Station photo of gingerbread figures shortlisted for award / 6b13fdc37582ba0bde28b4f1 | 5 Dec 09:19:12 | 12:04:20.103 | Cheshire Local: Nantwich pupils, station adoption and community competition |
+| Keep AI under human control or risk extinction, Anthropic investor warns / 6b13fdec7582ba0bde28b4f9 | 5 Dec 10:59:40 | 12:05:00.632 | AI & Technology: AI capability, control, development restrictions and safeguards |
+
+Public denominator n=3: Local 2 (66.7%), Business/Finance 0 (0%), AI/Tech 1
+(33.3%), versus strategic target 40% / 40% / 20%. This one small run did not match
+the directional target, but proves neither weekly compliance nor a weekly quota
+failure. No quota adjustment, weaker safeguard or forced publication is justified
+from this sample alone.
+
+The complete available stored content for all 21 records was reviewed. Hidden
+records include economically relevant EV competition, corporate trading/closure
+and planning subjects, alongside weather, incidents, soft content and very short
+previews. Raw Local labels do not independently establish Cheshire primary
+subjects: the Saltney/Flintshire restaurant and Liverpool City Region tolls
+records remain hidden. Short stubs and Business/Technology overlaps retain
+UNKNOWN/provisional subject classifications rather than invented certainty.
+Do not include hidden material in the public strategic denominator or silently
+recategorise records. Detailed bounded content-audit notes are in the observation
+summary; no original-source fact-check or publication-quality certification is
+implied merely by reading the stored text.
+
+The source publication times above precede Cheshire Today's insertion events.
+For example, the rights-of-way record's created_at is 12:00:39.436688, several
+minutes before insertion at 12:04:15.848. This directly illustrates why source
+publication and feed-created timestamps cannot substitute for event evidence.
+
+### Naturally produced geography observations
+
+Eleven cohort records have geography_assessment sidecars; all eleven report
+outcome=unavailable, suggestion=null and "No valid assessment returned." Ten
+records have no sidecar. Usable geographical suggestions: zero. Confirmed
+primary_location values in this new cohort: zero.
+
+The eleven sidecars label article coverage complete_available_text with no
+reported input/output truncation, but source coverage is url_reference_only and
+publisher_completeness is unknown. This is not complete original-source review,
+nor a confirmed geographical finding. Existing approvals/manual confirmation
+remain necessary. No additional AI call, retry, suggestion application, automatic
+confirmation or historical correction was made. This is an observation result,
+not a newly authorised geography debugging or implementation task.
+
+### Evidence and preservation
+
+Private evidence directory:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/scheduled-run-observation-20261205.
+Includes the latest-completion screenshot, filtered insertion/phase/review/Nub
+logs, private 21-record snapshot, three public responses, machine-readable
+observation summary with all identity/content-audit notes, and documentation
+before-image. Raw log tails can contain incidental request IPs and remain private;
+no subscriber or customer identities or revision credentials are disclosed.
+Clipboard extraction was unavailable; visible DOM log exports were used instead.
+
+All previous 691,012 documentation bytes remain the exact prefix, before SHA-256
+89ba5a20de3cc744b3a1d87dfa5ca42e613163dfb639f3ce111c029423c188cf.
+No new generation run, paid AI request, article/database mutation, scheduler or
+quota change, implementation, test, build, commit, push or deployment occurred.
+Preserve Local-first mixed Latest, all existing editorial/public/operational
+safeguards and the deferred historical location corrections. Discretionary
+development remains frozen. Scheduler's normal midday execution is freshly
+verified; no schedule or configuration was changed. QA-OPS-001 remains HIGH OPEN
+and all earlier operational/security qualifications remain in force.
+
+## 8 December 2026 — confirmed OOM and memory-history reconciliation
+
+### Scope, production and preservation
+
+Read-only reconciliation of the accepted 8 December incident, relevant actual Git
+diffs (including available branch-only evidence), retained project/engineering/
+QA/decision records and original Codex reports. No suspended scheduler-development
+worktree was opened. Main-thread turn summaries were searched back to the first
+available July records; earlier outcomes rely on retained documentation and Git.
+This is not a claim that unavailable historical Render logs were recovered.
+
+Accepted production remains 8b85baa38ba6937f42453cb9a4377c6917eca843,
+deployment dep-dc9tqhss728c738bdt3g, service srv-d5virmm3jp1c73c9d6tg.
+Release checkout is detached at that HEAD. The unfinished Business/Finance
+eligibility and diagnostic candidate remains on HOLD, unchanged and unstaged.
+The original unfinished checkout and protected metadata remain unchanged.
+
+### Reused incident evidence — recovery is not memory closure
+
+Render Events records instance 5t8vf exceeding 2 GB at 17:26 GMT and recovery at
+17:27. Replacement Uvicorn process PID 46 started at 17:26:58; application and
+scheduler startup completed at 17:27:01. The same instance label is not proof of
+uninterrupted process continuity. No manual recovery action was taken.
+
+Saved public probes at 17:30 and 17:45:52 returned HTTP 200 for homepage, health
+and Admin. These are the accepted incident observations, not a new health probe
+during this historical review. Incident-hour CPU was low; no sustained saturation
+or startup/database failure was identified. Actual edge-502 duration and exact
+final allocation remain UNKNOWN. Post-restart memory was visually approximately
+0.15–0.17 GB, not an exact process-RSS sample.
+
+Generation completion markers with recorded instance label 5t8vf, RSS in MiB:
+
+| GMT completion | Current RSS | Current traced heap | Comparison |
+| --- | ---: | ---: | --- |
+| 7 December 18:01:36.636 | 1734.8 | 13.5 | Already elevated |
+| 8 December 06:02:11.634 | 1829.6 | 2.1 | +94.8 since previous completion |
+| 8 December 12:01:33.707 | 2012.9 | 5.9 | +183.3 since morning; +278.1 since previous evening |
+
+Completion-to-completion differences span intervening activity and are not
+isolated generation-run deltas. Log names use _mb but the helper divides by
+1024*1024, hence MiB. Traced peak is cumulative, not a per-job maximum.
+The common instance label alone cannot prove process continuity across every
+intervening hour; no exact per-operation attribution follows from these samples.
+
+Today's Daily Brief completed at 07:44:56.716 with 1,000 provider acceptances;
+acceptance is not proof of recipient delivery. Recent generation jobs completed
+before the OOM. No interrupted scheduled job was identified, but process-local
+post-restart activity counters cannot reconstruct killed/unlogged manual work.
+No generation/newsletter replay was performed or authorised.
+
+Safari became inaccessible during this reconciliation (cgWindowNotFound).
+Additional incident-specific job-start/phase and Daily Brief RSS deltas could
+not be recovered. They remain UNKNOWN rather than inferred from completion
+timestamps. No new application/database queries or expensive production scans
+were issued. Existing saved incident evidence is preserved.
+
+### Historical changes, outcomes and non-duplication decisions
+
+| Date / reference | Actual implementation or incident | Outcome and retained limitation |
+| --- | --- | --- |
+| 11 May 9580cbd; 22 May OOM; 27 May 55f36ac | Daily personalised HTML rendered/deleted in chunks of 100; default Daily/Weekly caps 2000 to 1000 after 512 MB OOM during a 2000-recipient send | Retained safety measures, not a leak fix. Partial provider acceptance cannot justify replay. Weekly still prepares its selected batch before transport chunks. |
+| 31 May 4822007 | Admin Archive replaced unbounded materialisation with bounded sorted per-store reads and separate counts | Retained query protection; no scheduler-memory closure evidence. |
+| 16 July proposal; 24 July be9fbe5 | Unapplied proposal was concurrency 4 / 40 entries per feed. Shipped helper uses semaphore 8 across all/category fetches with order and partial failures preserved | Retained. Do not repeat arbitrary feed truncation or claim concurrency is unbounded. |
+| 29–30 July OOM; 31 July 42736f9; CT-DEC-018 | Added 12 bounded fail-open phase markers after recurrent 512 MB failures | Retained/extended observability. Lifetime high-water ru_maxrss does not prove current-memory recovery. |
+| 7 August 49e5fe4; 8 August recurrence | Released first full cleanup list/groups/loop references before second read | Specific simultaneous-list problem reduced; three normal runs passed, then next import OOMed before cleanup with an already near-full baseline. Retained, not a complete fix. |
+| 9–11 August c06c837, cd3f093, 1811430 | Projected streaming short-content/duplicate scans; scalar retention; full candidate refetch/revalidation; fewer combined/lowercased string copies | Retained. First natural string-copy observation did not show material improvement (+28.5 versus previous +26 MiB). Preserve archive-before-delete and final scoring. |
+| 9–17 August fd7cc82, 0cdc089, 6ffcede | Current Linux RSS, Stage 2/helper boundaries, traced heap current/peak, blocks and GC counters | Retained diagnostics demonstrate heap release with RSS retention; no production forced GC/trim policy. |
+| 18 August 06:46 BST, original session 01a01369-4361-7fc2-ab74-17fa5314d5c3 | Render Starter to Standard, unchanged 6ffcede revision and reused artifact; process 06:47:10, Live 06:47:15; 2 GB / 1 CPU / one worker | Exact upgrade time is now recovered, superseding later summaries that could only establish it by 20 August. First Standard noon run still rose 259.0 to 438.7 MiB with only 1.9 MiB final traced heap. Temporary headroom, not cure. |
+| 20 August 0052b68 | Hermetic process-isolated synthetic BSON/allocator harness; fresh/repeated cycles and default/250/100/50 batching | Local batching reduced about 21 MiB in one model. GC had no material effect; Linux malloc_trim unsupported/unmeasured on Mac. Not production Motor/newsletter proof. No rerun now. |
+| 20–21 August b3550c0 | Only short-content cursor gained batch_size(250) | Natural isolated deltas +3.9/+1.0 MiB versus supplied prior mean about +39.5. Provisional keep, still retained. Overall retention remained unresolved. |
+| 27 August 9bf8877 | Streamed visible-pool planning, scalar state, existing 10000 ceiling and exact decisions/writes preserved | Retained; later cap growth persisted. Do not restore full lists or alter publication semantics. |
+| 2 September 70057e1 | Exact homepage list request skips unused count, caps Local/UK materialisation at 100 each | Retained bounded API protection, not scheduler-memory fix. Later candidate completeness corrections preserve bounded retrieval. |
+| 19 October 4a2b126, Stage 2P/Q/R | Released projected active/archive importer lists immediately after scalar indexes, before shadow pool; bounded Weekly/Nub diagnostics | Initial later-release candidate was blocked then corrected before commit. Initial natural PASS windows were followed by 20 October memory FAIL, reaching 1086.6 MiB. |
+| 21 October f12d635, a029936 | Daily Brief phase observability; immutable four-field acceptance/recipient snapshots before await; finer post-provider diagnostics and complete-zero versus unknown-partial distinction | Retained race/safety correction. Daily RSS 131.0 to 520.6 MiB; largest growth after provider return. Memory acceptance failed. |
+| 23–26 October 10a3c70 | Nonunique retained-event lookup index (provider, provider_message_id, correlated) in existing bootstrap | Production index verified. Retained persistence observations about 1070.8 to 875.6 seconds, but RSS +290.7 to +283.6 MiB. Not a memory fix; by 26 October same process reached 1836.5 MiB. |
+| 26–28 October fe20ed4 | Removed content/unused preliminary keep-score from first duplicate projection; final full-record refetch and scoring preserved | First-scan +0.1 then +7.4 MiB, but second observed full run +101 MiB including cap +57.3. Retained isolated improvement; wider stability inconclusive. |
+| 6 / 16 November OOM | 6 November mtgw5, 12:47; comparable detailed logs later unavailable. 16 November k8gdh import began at 2030.0 MiB, last checkpoint 2033.3 / heap 43.9 | Repeated 2 GB failures. Overnight near-ceiling plateau and next-job start establish cumulative pressure. Exact final allocation/library unknown. |
+| 16 November original sessions 01a1e607… and 01a1e60d… | Source lifetime review plus isolated uncommitted four-case successful-path test at fb5fc4b | Working objects live during persistence/finally marker but collectible after actual return in tested cases. Intentional singleton state is scalar metadata. Already completed; do not recommend repeating as a new diagnostic. Real RSS/drivers/concurrency/failure paths unmeasured. |
+| 13 November trace, recovered 16 November, 01a1e628… | Same-instance import completion 283.7; Daily start 527.0; provider 543.0; evidence persistence 904.7; noon start 930.1 MiB | Direct persistence interval +361.7 MiB, retained to next start; extra inter-job +243.3 had Admin/public activity, not proven idle leak. Traced heap final 20.8 and noon start 9.6. Prior bounded trace is complete, not to repeat. |
+| 22–24 November, 342450d branch-only QA evidence | nrc82 over 2 GB during third Roundup batch; 488 single-article GETs for five IDs; later exact-five BSON check total 15901 bytes, range 2500–4962 | Oversized current records unsupported, not an incident-time snapshot or concurrency exoneration. Batch 3 accepted 1000 but durable completion UNKNOWN. Branch-only docs are not current production ancestry. |
+| 8 December accepted incident | Elevated RSS across completed jobs, low current heap, platform OOM and automatic restart | Same unresolved failure class, no proven attribution to latest frontend commit, one RSS/AI/provider operation, newsletter or endpoint. |
+
+### Current resource-lifecycle reconciliation
+
+Verified source still contains the mitigations above. Import active/archive
+projection lists remain bounded to 10000 each and are released after scalar
+indexes. Cleanup streams; short scan retains batch 250; visible-pool planning
+uses bounded scalar state. This limits but does not eliminate text/BSON costs.
+
+Daily subscriber selection can materialise 15000 projected records; Weekly
+can materialise 15000 subscribers and 50000 analytics rows. Working lists remain
+live across long persistence. Retained November evidence showed at least 3000
+sequential database interactions for 1000 acceptances before additional event
+reconciliation; this is a workload/lifetime fact, not proof of retained memory
+after actual return. The existing singleton last-send lists contain bounded
+recipient strings/four-field acceptance metadata, not accumulated HTML history.
+
+The shared Motor client is intentional long-lived infrastructure. Reviewed RSS
+and Perplexity requests use scoped AsyncClient contexts. Source adapters close
+owned clients in finally, leaving injected clients to their caller. No concrete
+unclosed HTTP/AI-client leak was established. Client scoping alone cannot rule
+out native/allocator buffering, which remains unmeasured.
+
+The API cache is used only for a narrow default first-page 20-item request shape,
+with lazy expiry, overwrite and clear. It is not an all-article growing history.
+No measured cache-root retention supports attribution of hundreds of MiB to it.
+
+### Confirmed findings, hypotheses and unsuccessful approaches
+
+Confirmed: large temporary Python peaks; persistent current RSS after traced
+heap/block decline; elevated next-job baselines; repeated phase association with
+acceptance persistence and cap/cleanup scans; recurrence despite retained
+mitigations and Standard headroom.
+
+Unconfirmed: exact allocator/library/buffer ownership, reusable arenas versus
+fragmentation versus live native allocations, tracing overhead, any individual
+endpoint or final request. RSS minus traced heap is not an exact native-memory
+measurement. Small mocked lifetime tests do not prove every path leak-free.
+
+Do not repeat completed chunking, list-release, cursor-batch, projection, index
+or four-case lifetime work as new fixes. Short-scan string-copy reductions did
+not establish material improvement. Local forced GC did not materially help;
+Linux trim was unmeasured and never approved for production. Arbitrary feed
+truncation, broad database rewrites, production GC/trim/allocator settings,
+scheduled restarts, downgrade to 512 MB and job replay are not authorised.
+A larger instance demonstrably bought time, not a cure.
+
+### Exactly one evidence-supported next action — awaiting approval
+
+When Safari is accessible, recover the already-existing same-process 8 December
+06:00–12:05 article/Daily phase logs, including 07:30 provider return through
+acceptance persistence/final marker and the 12:00 next-job start. Establish the
+process/startup boundary and compare current RSS plus heap, without triggering
+work or querying broad application collections. This fills today's missing
+interval and is not a repeat of the completed 13 November trace. If records are
+inaccessible/expired, keep the delta UNKNOWN.
+
+No runtime correction, restart or resize is justified as a proven solution yet.
+Existing markers can narrow a phase but cannot alone separate allocator from
+native retention. Further profiling or lifecycle changes require separate
+evidence and approval. Leave normal existing service operations unchanged.
+Recurrence and interrupted-bookkeeping risks remain; no replay is authorised.
+
+Financial consequences: existing-log review adds no hosting tier, paid AI call
+or recurring infrastructure. Current bill is unchanged. Further resizing would
+increase recurring spend and create a process/redeployment boundary without
+proving a fix; no current tier price, savings, safe downgrade or revenue-loss
+amount is established.
+
+### Evidence and append-only integrity
+
+Durable private report/evidence:
+ /Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/memory-history-reconciliation-20261208.
+Includes the detailed HTML table/report, selected original session reports,
+documentation before-image and evidence manifest. Accepted 8 December incident
+directory and screenshots remain unchanged.
+
+All previous 701336 documentation bytes remain the exact prefix; before SHA-256
+0c8cfb9266c3a7dba17eee92a55eb5dd78262b27ab7fd27c3b0d29b3c22a6de6.
+Held runtime/test hashes remain:
+backend/server.py 779333c5fd1b0fe994c9231e1cd93fc83ae5185d24c1f48283031b655de9e9e6;
+tests/test_rss_preview_quality.py 270bd17f3c78dc593a6cce19bedc752c41a1aaac21528813e173673dab4ba0b0;
+tests/test_hybrid_source_format_review.py 785a132c660f0e818eb417d717da373b9df8a3064519ae0ef6506e8e7e2c7d55.
+
+No runtime implementation, restart, redeployment, resizing, environment/scheduler
+change, replay, production-record mutation, paid AI call, test/build, commit or
+push. No independent agents were started for this bounded review. Normal
+scheduler remains operationally ACTIVE as last verified in the incident capture,
+not freshly re-measured here. Discretionary development remains frozen.
+QA-OPS-001 remains HIGH OPEN. Await explicit owner approval.
+
+## 8 December 2026 — approved memory-phase recovery: access HOLD
+
+The owner authorised recovery only of existing 8 December 06:00–12:05 logs.
+Attempted Safari access at this checkpoint (20:31 GMT), using both app name and
+the confirmed com.apple.Safari identifier. Both returned cgWindowNotFound.
+Computer inventory confirms Safari is running but supplies no accessible window;
+browser inventory also reports its native pipe unavailable. This does not prove
+the website or Render service is unavailable. No Render logs were newly read.
+
+Recovery remains INCOMPLETE / HOLD, not completed diagnostic acceptance. Reused
+only the accepted incident evidence; no historical investigation was repeated.
+
+| Requested 8 December stage, GMT | Process current RSS / traced current heap | Available evidence |
+| --- | --- | --- |
+| 06:00 generation start | UNKNOWN / UNKNOWN | Missing phase log |
+| 06:02:11.634 generation completion | 1829.6 / 2.1 MiB | Saved incident marker; cumulative traced peak 780.0 MiB |
+| 07:30 newsletter baseline and preparation | UNKNOWN / UNKNOWN | Existing digest record starts 07:30:00.007; no phase RSS recovered |
+| Provider return and evidence persistence | UNKNOWN / UNKNOWN | Missing phase logs; do not infer from send status |
+| 07:44:56.716 newsletter completion | UNKNOWN / UNKNOWN | Existing completed digest record, 1000 provider acceptances; not delivery proof |
+| After newsletter completion | UNKNOWN / UNKNOWN | No compatible post-return memory sample recovered |
+| 12:00 generation start | UNKNOWN / UNKNOWN | Missing phase log |
+| 12:01:33.707 generation completion | 2012.9 / 5.9 MiB | Saved incident marker; cumulative traced peak 881.0 MiB |
+
+The two saved completion markers share recorded instance label 5t8vf, but that
+label alone does not establish uninterrupted process identity. Their numeric
+RSS difference is +183.3 MiB across the whole interval, not a measured newsletter
+or generation increment. Do not attribute allocation ownership or retained
+growth to a specific phase without the missing compatible boundaries.
+Traced heap and cumulative peak are not process RSS or container memory.
+No container-level memory sample for 06:00–12:05 was recovered; the saved
+incident-hour chart around 17:26 cannot substitute for that morning interval.
+
+Smallest next action: unlock the Mac and bring a normal Safari window to the
+foreground, then resume the already-approved exact-window log recovery. No
+further implementation approval, job triggering, profiling or database scan is
+needed to read those existing logs. If evidence is unavailable, retain UNKNOWN.
+
+Release checkout remains detached at 8b85baa38ba6937f42453cb9a4377c6917eca843
+with empty staging. Held backend/server.py and both eligibility-test hashes
+remain identical to the preceding checkpoint. All prior 716777 documentation
+bytes are preserved, before SHA-256
+46faa7056a51c523b45ed1162b52ed7df02cf8e6297cfe0cfc4fa9a075d7886b.
+Private before-image and access/result manifest:
+/Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/memory-phase-recovery-20261208.
+No production requests/queries, jobs, AI calls, runtime changes, forced GC,
+restart, resize, scheduler change, tests, builds, commits, pushes or deployments.
+Suspended scheduler-development worktrees were not accessed. Existing incident
+and historical evidence remain unchanged. QA-OPS-001 remains HIGH OPEN.
+
+## 8 December 2026 — missing memory phases recovered; evening health verified
+
+The previously approved bounded log recovery is complete. Safari access was
+restored. Preserved the preceding access-HOLD checkpoint and all historical/
+incident evidence. No historical investigation was repeated and no suspended
+scheduler-development worktree was accessed.
+
+Release checkout remains detached at 8b85baa38ba6937f42453cb9a4377c6917eca843.
+Authenticated Render Events identified that same Live revision and deployment
+dep-dc9tqhss728c738bdt3g, with the accepted 17:26 OOM / 17:27 recovery pair and no
+new deployment evidenced. Held Business/Finance candidate and diagnostic edits
+remain unchanged, unstaged and uncommitted.
+
+### Read scope and compatible measurements
+
+Recovered matching loaded Render UI rows only for 8 December 06:00–12:05 GMT:
+15 morning-generation markers, 14 Daily Brief markers and 15 midday-generation
+markers. Additionally recovered the owner's requested existing 18:00–18:05
+normal generation run: 15 markers. Saved full matching loaded text exports and
+actual Safari screenshots; these are not an unrestricted full log export.
+
+Current RSS is process resident memory; existing _mb fields use MiB.
+Tracemalloc current/peak are distinct from process/container memory. Peak is
+cumulative since tracing began, not a per-phase maximum. Logged rss_mb is the
+separate process high-water metric and must not be used to infer current release.
+
+All markers carry label 5t8vf. Compatible morning/noon continuity is supported by
+no matching "Started server process" logs in the exact morning window, no
+intervening Render restart event and non-reset cumulative counters. Markers do
+not include PID; the label alone is not the proof. Evening belongs to the
+replacement process after the established 17:26:58 restart and is not a same-
+process recovery comparison. Its initial traced 0.0/0.0 is newly started
+instrumentation, not absence of Python allocations.
+
+### Chronological memory table — 8 December, GMT, MiB
+
+| GMT | Phase | Current RSS | Traced current | Cumulative traced peak |
+| --- | --- | ---: | ---: | ---: |
+| 06:00:00.008 | Morning generation start | 1737.9 | 13.5 | 780.0 |
+| 06:01:59.980 | Morning Business/Tech processing complete | 1766.3 | 43.5 | 780.0 |
+| 06:02:05.634 | Morning visible-pool cap complete | 1814.0 | 43.7 | 780.0 |
+| 06:02:11.634 | Morning generation complete | 1829.6 | 2.1 | 780.0 |
+| 07:30:00.007 | Daily Brief start | 1830.0 | 2.1 | 780.0 |
+| 07:30:01.655 | Subscriber materialisation complete | 1830.0 | 7.9 | 780.0 |
+| 07:30:02.888 | Candidate-context preparation complete | 1830.0 | 10.8 | 780.0 |
+| 07:30:03.145 | Recipient selection complete | 1830.0 | 12.0 | 780.0 |
+| 07:30:03.412 | Article selection complete | 1830.0 | 12.1 | 780.0 |
+| 07:30:03.896 | Delivery preparation complete | 1830.0 | 13.1 | 780.0 |
+| 07:30:10.423 | Provider returned, 1000 accepted | 1834.0 | 15.4 | 780.0 |
+| 07:30:10.427 | Acceptance snapshot complete | 1834.0 | 15.6 | 780.0 |
+| 07:44:56.715 | Acceptance-evidence persistence complete | 1922.6 | 18.2 | 881.0 |
+| 07:44:56.848 | Digest-result persistence complete | 1922.6 | 18.2 | 881.0 |
+| 07:44:57.156 | Send-ledger persistence complete | 1922.6 | 18.2 | 881.0 |
+| 07:44:57.283 | Cursor persistence complete | 1922.6 | 18.2 | 881.0 |
+| 07:44:57.284 | Completion persistence / final marker | 1922.6 | 18.2 | 881.0 |
+| 12:00:00.004 | Midday generation start | 1937.7 | 6.8 | 881.0 |
+| 12:01:24.009 | Midday Business/Tech processing complete | 1955.8 | 44.6 | 881.0 |
+| 12:01:27.366 | Midday visible-pool cap complete | 2000.1 | 44.9 | 881.0 |
+| 12:01:33.707 | Midday generation complete | 2012.9 | 5.9 | 881.0 |
+| 18:00:00.002 | Evening start, replacement process | 136.4 | 0.0 | 0.0 |
+| 18:02:02.554 | Evening Business/Tech processing complete | 250.6 | 28.0 | 48.7 |
+| 18:02:05.562 | Evening visible-pool cap complete | 296.8 | 24.1 | 70.4 |
+| 18:02:11.459 | Evening generation complete | 307.0 | 14.6 | 70.4 |
+
+All 59 individual phase records, including scan/return boundaries and available
+block/GC counters, are retained in recovered-phase-data.json and the report's
+full chronological table. No subscriber identities were read or disclosed.
+
+### Confirmed phase-associated growth and qualifications
+
+Morning generation: +91.7 MiB current RSS. The next sampled Daily baseline
+remained +0.4 above its completion, not near the earlier pre-job baseline.
+
+Daily preparation through delivery preparation: no net RSS increase at sampled
+boundaries, although current traced allocations rose 2.1 to 13.1 MiB. Provider
+return added 4.0 MiB. The acceptance snapshot to evidence-persistence interval
+07:30:10.427–07:44:56.715 lasted 886.288 seconds and added 88.6 MiB current RSS
+(1834.0 to 1922.6), while traced current rose 15.6 to 18.2 and the cumulative
+peak rose 780.0 to 881.0. Attempted/inserted evidence counts were both 1000.
+Subsequent ledger/cursor/completion checkpoints added no measured RSS.
+Provider acceptance remains distinct from recipient delivery.
+
+Daily start to final marker: +92.6 MiB. The final marker is inside finally,
+before coroutine locals are released; it is not a post-return memory sample.
+APScheduler's subsequent success at 07:44:57.338 establishes completed return.
+The earlier digest-record timestamp 07:44:56.716 preceded final bookkeeping;
+the new later marker refines, rather than contradicts, that record.
+
+By the next midday start RSS was 1937.7 (+15.1 above Daily final marker), with
+traced current down to 6.8. There was no sampled net RSS recovery to the
+pre-newsletter level. This does not prove continuous retention of the same
+bytes: concurrent activity or release/replacement between samples is possible.
+
+Midday job added 75.2 MiB. The original 183.3 MiB difference between morning
+and midday completions is now bracketed as +0.4 before Daily, +92.6 during
+Daily, +15.1 before midday and +75.2 during midday. These are boundary
+measurements, not exclusive allocation ownership.
+
+Visible-pool intervals separately added 47.7 / 44.3 / 46.2 MiB in morning,
+midday and evening runs. This repeated phase association and the newsletter
+persistence interval are measurable targets, not proof of a particular leaking
+object, library, allocator or the final allocation causing the 17:26 OOM.
+RSS minus traced heap is not an exact native-memory measurement.
+
+APScheduler success timestamps:
+morning 06:02:11.635; Daily 07:44:57.338; midday 12:01:33.707;
+evening 18:02:11.459. The existing normal jobs returned successfully; none
+was triggered for this review. No replay is authorised.
+
+### Current website and post-18:00 memory
+
+At approximately 21:07 GMT, three bounded public HTTP checks returned:
+homepage 200 (TTFB 0.407028 s), /api/health 200 (0.352741 s) and Admin shell
+200 (0.705914 s). Health body: healthy / cheshire-news. Safari rendered the
+homepage normally. Admin-shell 200 is availability evidence, not a fresh Admin
+authentication assertion. No real form or operational control was activated.
+
+The normal 18:00 run completed in 131.46 seconds. Current RSS rose 136.4 to
+307.0 MiB (+170.6); traced current ended 14.6 and cumulative peak 70.4.
+That is post-restart headroom, not proof that the old process released memory
+or that QA-OPS-001 has been fixed.
+
+Render charts captured approximately 21:03–21:05 show latest service/container
+memory approximately 0.30–0.35 GB against a displayed 2 GB limit. This is a
+visual estimate, not exact current process RSS. The four-hour trace shows
+the accepted OOM drop, ordinary 18:00 growth and a much lower subsequent
+baseline. CPU is low apart from a brief roughly 0.3-CPU evening-job peak;
+one instance is plotted. No immediate recovery action is indicated.
+
+The day-scale chart is directionally consistent with morning/noon stepwise
+growth. Exact morning container tooltip samples were not recovered, so do not
+equate that chart's GB values with process MiB or calculate native retention
+from their difference. No new exact process-RSS sample after 18:02 was emitted
+for this review.
+
+### Smallest next action; no operational correction
+
+Leave the currently healthy service and normal schedules unchanged. Smallest
+next observation: compare the same already-deployed boundaries in the next
+normal morning generation/Daily cycle using the replacement-process baseline,
+without triggering work or adding instrumentation. No automatic observation
+task or recurring job was created here.
+
+Any deeper allocation attribution requires separate approval, narrowly scoped
+to the evidenced persistence/visible-pool intervals, reusing completed historical
+lifecycle findings. Do not repeat generic cleanup releases, the retained-event
+index, GC experiments or the successful-path lifetime check as new fixes.
+No implementation, profiling activation, forced GC, restart or resize is
+justified as a proven remedy by phase timing alone.
+
+### Evidence, documentation and preservation
+
+Private durable directory:
+ /Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/memory-phase-recovery-20261208-resumed.
+Includes three bounded raw loaded log exports, 59 parsed phase rows,
+scheduler-success and metrics screenshots, live Render identity screenshot,
+homepage screenshot, public HTTP responses, report, before-image and manifest.
+Residual inactive Render UI drawer text in loaded exports is not a production
+build failure. The deliberate loading-state screenshot is not metric evidence.
+
+All prior 720204 documentation bytes remain the exact prefix, before SHA-256
+4383313e8483af2553560ebb95264a74c366592789d47ba77ea0e9f627953c20.
+Held backend/server.py and both eligibility-test hashes remain identical to
+the preceding HOLD checkpoint. Release HEAD and empty staging are preserved;
+original checkout tracked diff and protected index/config hashes are unchanged.
+
+Only the requested documentation append and local evidence artifacts were
+written. No production article/database mutation, paid AI call, generation/send,
+expensive database query, profiling/GC activation, implementation, service or
+scheduler change, test/build, commit, push or deployment. Scheduler's normal
+18:00 execution is freshly verified; no settings changed. Discretionary
+development remains frozen. QA-OPS-001 remains HIGH OPEN.
+
+
+## 9 December 2026 — morning memory observation: partial / Safari access HOLD
+
+Reused the accepted 8 December incident and 59-record phase evidence. No
+historical investigation was repeated. Release HEAD remains
+8b85baa38ba6937f42453cb9a4377c6917eca843, detached, staging empty. Held backend
+eligibility/diagnostic edits and both associated test hashes match the preceding
+checkpoint unchanged.
+
+At approximately 08:04 GMT, bounded read-only public checks returned:
+homepage HTTP 200 (TTFB 0.318878 s), /api/health HTTP 200 (0.726355 s), Admin
+shell HTTP 200 (0.389457 s). Health reported healthy / cheshire-news; response
+Date 08:04:38 GMT, Uvicorn origin, Cloudflare DYNAMIC. Admin-shell availability
+does not establish authenticated Admin access or completion of scheduled jobs.
+
+Safari returned cgWindowNotFound using both app name and com.apple.Safari.
+Inventory reports Safari running, but no accessible window; browser native
+pipe unavailable. Requested Mac unlock/foreground Safari while completing
+public checks. No Render logs or metrics were newly recovered.
+
+Today's 06:00 generation start/completion, 07:30 Daily preparation/provider/
+evidence-persistence/completion, current RSS/heap/container memory, process
+continuity, current Render revision and remaining headroom remain UNKNOWN.
+Do not substitute yesterday's 307.0 MiB evening completion or 0.30–0.35 GB
+chart estimate for today's values. No recurring-growth or no-growth conclusion
+can be drawn for 9 December from public availability alone.
+
+Midday operational risk assessment is INCONCLUSIVE pending current metrics and
+normal-run evidence. Retain QA-OPS-001 HIGH OPEN; HTTP 200 is not memory-safety
+clearance. This checkpoint neither directs a job pause nor authorises any
+schedule change, restart, resizing or replay. Smallest next step is restore
+Safari access and resume the same authorised bounded observation before noon.
+
+Private evidence directory:
+ /Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/memory-observation-20261209.
+Includes public HTTP headers/bodies, status manifest and documentation
+before-image. All prior 730530 documentation bytes are preserved, before
+SHA-256 da1ebc9fded72a5f5a0cfbc3b1452a1c31f22c944123184ec50b4d49540355d7.
+Only this documentation append and local evidence were written. No generation,
+newsletter send, paid AI call, profiling/GC activation, runtime implementation,
+restart, resize, scheduler change, article/database mutation, test/build,
+commit, push or deployment. Suspended scheduler-development worktrees were
+not accessed. Previous evidence and the held candidate remain preserved.
+QA-OPS-001 remains HIGH OPEN.
+
+
+
+## 9 December 2026 — resumed morning memory observation complete
+
+Resolved the Safari access HOLD without changing previous documentation.
+Reused the accepted 8 December 59-marker evidence; no historical investigation
+or suspended scheduler-development worktree access was repeated.
+
+### Current production, availability and continuity
+
+Authenticated Render Events at approximately 08:23 GMT shows the accepted Live
+commit 8b85baa38ba6937f42453cb9a4377c6917eca843 and deployment
+dep-dc9tqhss728c738bdt3g on service srv-d5virmm3jp1c73c9d6tg. No newer
+deployment or failure/recovery event is displayed after the accepted 8 December
+17:26 OOM / 17:27 recovery.
+
+Recovered 15 existing generation markers and 14 Daily Brief markers for
+9 December 06:00–08:20 GMT. All use instance label 5t8vf. A bounded startup
+search from 8 December 18:00 to 9 December 08:20 returned no matching
+"Started server process" rows. The single-instance chart, absence of a newer
+restart event and cumulative traced peak 70.4 carried from yesterday evening
+into today's morning support continuity of the replacement-process epoch.
+Markers lack PID, so label alone is not the identity proof.
+
+Fresh /api/health at approximately 08:27 GMT returned HTTP 200 and healthy /
+cheshire-news (TTFB 0.269111 s). A resumed homepage check also returned 200
+(TTFB 0.308063 s). Existing earlier Admin-shell 200 at 08:04 remains preserved
+but is not a fresh authentication assertion. No real Admin mutations occurred.
+
+### Chronological process-memory comparison — GMT, MiB
+
+| Date/time | Phase | Current RSS | Traced current | Cumulative traced peak |
+| --- | --- | ---: | ---: | ---: |
+| 8 Dec 18:00:00.002 | Replacement-process generation start | 136.4 | 0.0 | 0.0 |
+| 8 Dec 18:02:11.459 | Evening generation complete | 307.0 | 14.6 | 70.4 |
+| 9 Dec 06:00:00.003 | Morning generation start | 313.5 | 20.7 | 70.4 |
+| 9 Dec 06:02:33.962 | Business/Tech processing complete | 341.3 | 26.8 | 70.4 |
+| 9 Dec 06:02:37.057 | Visible-pool cap complete | 384.8 | 22.8 | 70.4 |
+| 9 Dec 06:02:42.962 | Morning generation complete | 388.4 | 12.8 | 70.4 |
+| 9 Dec 07:30:00.002 | Daily Brief start | 388.4 | 12.9 | 70.4 |
+| 9 Dec 07:30:02.070 | Subscriber materialisation complete | 389.1 | 18.7 | 70.4 |
+| 9 Dec 07:30:03.523 | Candidate contexts complete | 389.1 | 21.5 | 70.4 |
+| 9 Dec 07:30:03.765 | Recipient selection complete | 389.1 | 22.8 | 70.4 |
+| 9 Dec 07:30:04.037 | Article selection complete | 389.1 | 22.9 | 70.4 |
+| 9 Dec 07:30:04.406 | Delivery preparation complete | 389.1 | 23.9 | 70.4 |
+| 9 Dec 07:30:10.940 | Provider returned | 419.1 | 32.9 | 70.4 |
+| 9 Dec 07:30:10.942 | Acceptance snapshot complete | 419.1 | 33.0 | 70.4 |
+| 9 Dec 07:45:23.187 | Acceptance evidence persisted | 666.3 | 20.3 | 676.7 |
+| 9 Dec 07:45:23.313 | Digest result persisted | 666.3 | 20.3 | 676.7 |
+| 9 Dec 07:45:23.635 | Send ledger persisted | 666.3 | 20.3 | 676.7 |
+| 9 Dec 07:45:23.763 | Cursor persisted | 666.3 | 20.3 | 676.7 |
+| 9 Dec 07:45:23.764 | Completion / final marker | 666.3 | 20.3 | 676.7 |
+
+All 29 newly recovered phase rows, including existing index/feed/cleanup
+boundaries and available block/GC counters, are saved in observation-data.json.
+Existing _mb process/traced fields use MiB. Current RSS, RSS high-water,
+traced current/cumulative peak and Render's GB-labelled container chart are
+distinct measurements; do not subtract them to quantify native allocations.
+Cumulative peak is not a per-phase maximum; initial replacement-process
+0.0 fields represent newly started tracing, not no Python memory.
+
+### Recurring growth, completion and evidence limits
+
+Overnight evening completion to morning start: +6.5 MiB current RSS.
+Morning generation: +74.9 MiB. Its 388.4 MiB completion baseline remained
+388.4 at Daily start, with no sampled net recovery towards pre-job RSS.
+
+Daily start to final marker: +277.9 MiB. Preparation accounted for +0.7 at
+the sampled delivery boundary; provider-return interval +30.0; acceptance
+snapshot to evidence-persistence completion +247.2. The last bracket lasted
+912.245 seconds (07:30:10.942–07:45:23.187). Current traced allocations fell
+33.0 to 20.3 MiB while RSS rose 419.1 to 666.3. Cumulative traced peak rose
+70.4 to 676.7. Later result/ledger/cursor/completion checkpoints added no
+sampled RSS. Provider accepted 1000; attempted/inserted evidence 1000;
+ledger 1000. Acceptance is not proof of recipient delivery.
+
+APScheduler executed-successfully records confirm morning generation completed
+at 06:02:42.962 and Daily Brief returned at 07:45:23.824. The Daily final
+marker is inside finally before local release; the later scheduler success
+establishes actual return. No exact post-return process sample was emitted
+for this review, but the later container chart remains near 0.65–0.70 GB,
+rather than returning to the pre-newsletter plateau.
+
+RSS since yesterday's evening completion: 307.0 to 666.3 (+359.3 MiB), composed
+of +6.5 overnight, +74.9 morning generation, +0.0 to Daily start and +277.9
+during Daily. This is recurring phase-associated growth, not allocation
+ownership, proof of continuously retained identical bytes or a linear OOM
+forecast. A particular library/object/allocator or concurrent request remains
+unidentified.
+
+Yesterday's equivalent persistence bracket was +88.6 MiB versus today's
++247.2. Do not call this a new regression from two unlike workloads: today's
+newsletter selected five articles versus yesterday's three, with different
+process high-water/reuse state and possible concurrent activity. Differences
+between cumulative traced peaks are not isolated allocation totals.
+
+### Current headroom and next scheduled workload
+
+At approximately 08:26 GMT Render's 12-hour chart shows roughly 0.65–0.70 GB
+against displayed 2 GB, leaving approximately 1.30–1.35 GB headroom (a visual
+service/container estimate, not exact current process RSS). One instance is
+plotted; CPU is currently low with brief approximately 0.35 CPU peaks around
+normal jobs on the 1 CPU service. Latest exact process sample remains the
+07:45 marker; later container readings have different accounting/times.
+
+The supported read-only /api/scheduler-status response at approximately
+08:27 GMT returned 200, scheduler_running=true and eight jobs. Next workload:
+midday_article_generation, 9 December 12:00 GMT. No job was triggered.
+
+This bounded operational risk review finds no present evidence requiring
+interruption, restart, resizing or schedule changes before normal midday
+generation. Headroom is substantially greater than before yesterday's OOM.
+This 08:26 snapshot is not noon safety certification or a guarantee: recurring
+growth remains unresolved, recent job deltas are not worst-case limits, and a
+read-only existing-metric check nearer noon is prudent. No automation/monitor
+or recurring job was created. Normal existing schedules remain unchanged.
+
+### Evidence and preservation
+
+Private durable directory:
+ /Users/iuliandumitrascu/.codex/visualizations/2026/07/17/019f6f1d-746b-7553-b7a2-09c7ec97ff37/memory-observation-20261209-resumed.
+Includes raw loaded matching generation/newsletter text, 29 parsed rows,
+Render identity/continuity/metrics/success screenshots, current health and
+scheduler responses, report, before-image and manifest. Previous HOLD,
+incident, historical reconciliation and 59-marker evidence are unchanged.
+
+All prior 733220 documentation bytes are preserved exactly, before SHA-256
+55c7e49bd2a61343bc0db12a87438c87082072482cfaede14cd11838f03069f6.
+Held backend/server.py and both eligibility-test SHA-256 values match the
+previous checkpoint. Release HEAD remains detached at 8b85baa; staging empty.
+Original checkout tracked diff and protected index/config hashes are unchanged.
+
+No historical reinvestigation, paid AI request, new generation/newsletter
+run, article/database mutation, profiling/GC activation, implementation,
+restart, resize, scheduler alteration, tests, builds, commit, push or deployment.
+Suspended scheduler-development worktrees were not accessed. Discretionary
+development remains frozen; scheduler operationally ACTIVE, freshly verified.
+QA-OPS-001 remains HIGH OPEN.
+
+## 9 December 2026 — pre-midday memory safety check
+
+At approximately 11:44–11:47 GMT, actual Safari Render inspection confirms
+Live commit 8b85baa38ba6937f42453cb9a4377c6917eca843, deployment
+dep-dc9tqhss728c738bdt3g. Latest Events remain the 8 December 17:26 OOM
+and 17:27 recovery; no newer failure, recovery or deployment event appeared.
+
+Current Render memory is approximately 0.70 GB against the displayed 2 GB
+limit: roughly 35% used, 1.30 GB / 65% headroom. This is a visual chart
+estimate at service level, not a new process-RSS measurement. It is broadly
+unchanged from the accepted 08:26 estimate of 0.65–0.70 GB; no material
+growth is established at this chart resolution. Last-hour CPU is near zero,
+with small excursions below approximately 0.02 CPU on the 1 CPU limit.
+The instance chart remains at one.
+
+Bounded Last 4 hours application-log search for "Started server process"
+returns No matching logs. Together with the retained morning evidence and
+unchanged Events, continuity of the replacement process is supported, not
+proven by a fresh PID. No new exact process RSS sample was obtained.
+
+Fresh read-only public GETs: homepage HTTP 200 at 11:47:04 GMT,
+TTFB 0.431151 seconds; /api/health HTTP 200 at 11:47:05 GMT,
+TTFB 0.473912 seconds, status healthy. An initial sandbox DNS restriction
+was bypassed only by authorised network access for these public reads;
+it was not a website outage.
+
+Operational assessment before the normal 12:00 generation: no present
+evidence warrants intervention. Leave normal operations unchanged.
+This is not a guarantee against workload peaks; previously established
+recurring memory growth remains unresolved. No generation, send, restart,
+resize, profiling, GC, scheduler pause, implementation or deployment occurred.
+No historical investigation was repeated. The held Business/Finance runtime
+and test hashes remain unchanged; staging remains empty, HEAD unchanged.
+
+Evidence: memory-premidday-20261209 in the existing private visualization
+root, including actual Render screenshots, bounded continuity search,
+public HTTP responses, observation data, before-image and manifest.
+All preceding 741386 documentation bytes are preserved; before SHA-256
+1bb39ed837a642690bfed9e59b82bcf8b8e22354f791e9423c0267f27a422bdb.
+QA-OPS-001 remains HIGH OPEN. Discretionary development remains frozen.
+
+## 9 December 2026 — targeted newsletter evidence-persistence review
+
+Read-only scoped source/history review completed at accepted production
+8b85baa38ba6937f42453cb9a4377c6917eca843. Reused accepted December phase
+measurements and pre-midday check; no new production request/query or workload.
+Normal scheduled operations remain unchanged. No profiling or diagnostic ran.
+
+Actual diffs reviewed: 9580cbd Daily chunked HTML, f6ddd7b provider evidence
+foundation, f12d635 and a029936 observability/safe snapshots, 10a3c70 retained
+lookup index, 0052b68 synthetic BSON/allocator harness. Current production
+evidence repository differs from its October foundation only by that index.
+No subsequent bulk-persistence optimisation is present in current ancestry.
+4aa5bd3 resumable-correlation and b25bc92 hygiene-report allocation diagnostics
+are branch-only, not production ancestors; neither is silently adopted.
+
+Reused November sessions 01a1e607-41d7-7351-9bd3-47c4f6af0ead and
+01a1e60d-9406-7630-9c8b-169a09731954. The earlier four successful-path cases
+already established working-object collectability after actual return,
+including positive retained-reference controls; they did not measure real
+driver memory, RSS, concurrency or failure-path lifetimes. Their temporary
+test source is now unavailable; retained original reports survive. Do not
+repeat this test as a new diagnostic or infer all-path leak freedom.
+
+Lifecycle: provider returns, Daily snapshots four scalar evidence fields and
+accepted recipients before await; wrapper uses collection handles from the
+shared long-lived Motor client; each valid acceptance is upserted with
+$setOnInsert, persisted mapping read back, retained events queried and
+reconciled. The unchanged serial loop performs at least 3000 database
+interactions for 1000 acceptances even with no retained events, plus event
+correlation/state writes where needed. Mapping readback preserves original
+identity on idempotent repeats. No bulk write, per-row client, detached task
+or repository-owned accumulating cross-message list was found. Per-message
+to_list(1000) is a count ceiling, not a byte/wire-buffer guarantee.
+
+Acceptance documents contain no article body/rendered HTML. Working subscriber,
+context, delivery and article locals remain live during the long persistence
+await. The intentional singleton state is bounded last-send strings/scalars,
+not rendered-message history. Driver/BSON buffer sizes and exact December
+retained-event/command counts remain UNKNOWN. Do not attribute hundreds of MiB
+to small documents or a specific driver without allocation evidence.
+
+Confirmed RSS brackets remain +88.6 MiB on 8 December and +247.2 MiB on
+9 December. On the latter, current traced heap fell 33.0 to 20.3 MiB, while
+the process-wide cumulative peak rose 70.4 to 676.7 MiB. No allocating stack
+is recorded. Later result/ledger/cursor checkpoints showed no additional net
+RSS at their boundaries, not proof of no transient allocations. Prior index
+observation improved persistence from about 1070.8 to 875.59 seconds on a
+different instance but left +283.6 MiB growth; it was not memory recovery.
+
+Ranked hypotheses: (1) temporary allocation plus allocator high-water retention
+or fragmentation, best-supported mechanism class, owner unknown; (2) real
+driver/BSON/native/pool buffering across repeated calls; (3) process-wide
+tracing bookkeeping or concurrent requests contributing to the interval;
+(4) escaping application objects on paths not covered by November successful
+cases. These can coexist. Current counters do not measure tracing's own memory
+separately; official Python API supports an offline measurement of that cost.
+
+Exactly one proposed next diagnostic, NOT EXECUTED and awaiting approval:
+bounded Linux/glibc replay of unchanged save_acceptances using pinned real
+Motor/PyMongo and a disposable local synthetic MongoDB fixture, no production
+credentials/provider/scheduler/app startup. Reuse existing isolation/fixtures;
+fresh and warmed repeated <=1000-row cycles, fixed small retained-event control,
+after-actual-return RSS/live-snapshot/tracing-overhead/allocator measurements,
+offline client-close boundary and sacrificial offline-only GC/guarded trim
+controls. Matched tracing-disabled child bounds observer overhead. Parent-owned
+wall/RSS caps must fail incomplete. This adds actual driver/Linux evidence,
+not another fake collectability test or article-decode model. Appropriate
+offline Linux/database fixture availability and provisioning cost are not
+verified; do not provision without authority. A negative/failed-to-reproduce
+result cannot exonerate production. No trim response does not prove live leaks.
+
+No production correction justified yet. Bulk/reordered writes, cursor or ledger
+changes, early local release, closing the shared production client, GC/trim or
+resizing are not approved. Provider acceptance precedes bookkeeping; interruption
+can leave partial evidence/ledger/cursor state. No send replay or cursor repair.
+Offline work would use bounded CPU/RAM and engineering/setup time, with no
+inherent new mail/AI charges or recurring hosting. No priced savings or runtime
+benefit is established. This review introduced no provider/hosting change.
+
+Detailed private report and evidence manifest: existing visualization root,
+newsletter-persistence-review-20261209. Includes source hashes, prior-evidence
+references, actual Git/ancestry reconciliation and diagnostic decision criteria.
+All prior 743736 documentation bytes are preserved; before SHA-256
+a8d3357f38185e94770261856cb6d769332361bc57eec36939e9dc90ba22eba3.
+Held runtime/test hashes, original tracked diff and protected index/config
+hashes remain unchanged. Staging empty; HEAD unchanged. No suspended
+scheduler-development worktrees accessed. No implementation, tests, builds,
+production database operations, AI calls, new sends/generation, restart,
+resize, commit, push or deployment. QA-OPS-001 remains HIGH OPEN.
+
+## 9 December 2026 — offline persistence diagnostic feasibility HOLD
+
+Owner approved the bounded real-driver offline diagnostic, conditional on an
+existing suitable Linux environment and disposable local MongoDB. Feasibility
+checks at approximately 12:19–12:22 GMT did not pass. No diagnostic executed.
+
+Host: Darwin 27.0.0 arm64; Python 3.13.0. Metadata-only inspection confirms
+host Motor 3.3.1 and PyMongo 4.5.0, matching repository pins. No driver or
+application module imported. No explicit Python version pin was found in
+tracked runtime/config filenames and inspected render/build requirements.
+Do not infer an exact production Python version from the host interpreter.
+
+Docker client 29.7.2 (a7dcaa6), Docker.app and backend processes are present.
+Existing desktop-linux context uses the local user Docker Unix socket;
+/var/run/docker.sock points to the same socket. Read-only info failed to
+complete and its own CLI process was interrupted; a subsequent bounded local
+GET /_ping returned HTTP 503, body: Docker Desktop is unable to start.
+No service/daemon was started, restarted or repaired. Empty info fields are
+failed-probe output, not valid Linux resource measurements.
+
+Linux kernel/server version and container/image inventory remain UNKNOWN.
+No disposable local MongoDB instance could be verified available. Host
+mongod/mongosh/mongo executables were not found on PATH; absence of stored
+MongoDB containers/images is not established. No production/remote database
+connection was made. No cloud infrastructure, containers, database, system
+dependency or image was provisioned/installed. No attempt to replace the
+required Linux real-driver diagnostic with the old Mac synthetic BSON model.
+
+Zero cycles; all new RSS, traced/current/peak, tracing-overhead, database-process,
+client-boundary, allocator and reconciliation measurements are unavailable.
+Growth was NOT TESTED, not a negative reproduction result. Production allocation
+owner remains UNKNOWN. Normal operations remain unchanged at accepted commit
+8b85baa38ba6937f42453cb9a4377c6917eca843.
+
+Smallest next step: restore availability of the existing local Linux runtime
+and establish an existing safe disposable MongoDB fixture, then resume the
+approved diagnostic. No runtime repair/provisioning is authorised by this
+checkpoint. Evidence saved separately in newsletter-persistence-diagnostic-
+20261209 under the existing private visualization root.
+
+All preceding 749696 documentation bytes preserved; before SHA-256
+f24a01eb68f929b7f7b2cafea65ecc4ee659afb75b6fc9253fd39eb31324ce37.
+Held backend/test hashes and staging remain unchanged. No scheduler-development
+worktrees accessed, production queries, sends, paid AI calls, profiling/GC/trim,
+tests, builds, runtime correction, restart, resize, commit, push or deployment.
+QA-OPS-001 remains HIGH OPEN. Diagnostic remains on feasibility HOLD.
+
+## 9 December 2026 — local Docker availability cause and recovery HOLD
+
+Bounded local read-only investigation establishes the retained engine failure:
+30 November 16:59:26.446 GMT, linux/virtualization-framework shutdown requested
+after a host VM init.log write failed with no space left on device. The guest
+stopped gracefully at 17:00:06; engine state became stopped at 17:04:26.
+Docker's recorded Disk full message explicitly instructs freeing host space
+before starting again. Current local socket ping still returns HTTP 503,
+Docker Desktop is unable to start. This explains local Docker unavailability,
+not the production newsletter memory allocation owner.
+
+Docker Desktop 4.86.0 build 236216; client 29.7.2. Local helper/backend processes
+exist; no virtualization process in filtered inventory. CLI status could not
+retrieve engine status and its own read-only process was interrupted. Context
+desktop-linux remains the existing local Unix socket; no remote connection.
+Host Data volume had 3.9 GiB free initially, later 3.7 GiB / 99% reported used.
+Docker.raw is sparse: logical 245106737152 bytes, allocated 10135646208 bytes
+(about 9.4 GiB), mtime 30 November 16:59:31.993 GMT. Do not treat its 228 GiB
+logical extent as actual host consumption or shrink/delete it.
+
+Guest console retains five EXT4 failed-extent-conversion warnings, error -5,
+with potential-data-loss wording. This is not proof of irreversible corruption
+or confirmed missing Docker data. It warrants preservation before a boot retry.
+No filesystem checking/repair was run. Current settings JSON content access
+remains blocked by macOS EPERM even after sandbox escalation; no privacy or
+configuration permissions were changed. Logged engine type is established;
+current CPU/memory settings are unverified. No diagnostics bundle generated or
+uploaded; existing logs were used, avoiding extra disk pressure/disclosure.
+
+Smallest proposed recovery: owner-approved freeing of host space using selected
+non-Docker data, preserve Docker data on adequate existing backup storage given
+the I/O warnings, then one separately authorised ordinary Docker Desktop start
+with no resource/engine changes. Do not copy a large image onto the nearly full
+volume. Backup destination capacity and sparse-file handling are not verified.
+Stop on further I/O errors. No factory reset, reinstall, upgrade, prune, deletion,
+disk-image shrink/relocation or automatic filesystem repair is proposed.
+
+A future Docker start may resume existing containers. Autostart policies and
+remote-connection behaviour are currently UNKNOWN; owner confirmation of
+nonproduction workload safety is required before startup. If unknown, retain
+HOLD. No network/configuration change is assumed or authorised.
+
+Investigation-only authority respected: no start/restart or recovery attempted,
+no resources/configuration changed. Because Docker remains inaccessible,
+MongoDB inventory/version/isolation/disposable ownership cannot be verified;
+diagnostic remains HOLD, zero cycles. Production allocation owner UNKNOWN.
+No external infrastructure, production connection or operational change.
+
+Private selected evidence/report/manifest: docker-availability-20261209 under
+the existing visualization root. All prior 752571 documentation bytes preserved;
+before SHA-256 ec90a3731d26137702e3e70a516e830e032d83392cf1fc9db8ec439c8a4c6cbb.
+Held backend/test hashes remain unchanged; staging empty, HEAD 8b85baa unchanged.
+No suspended scheduler worktree access, provider/AI calls, tests, builds,
+commits, pushes or deployments. QA-OPS-001 remains HIGH OPEN.
+
+## 9 December 2026 — Docker work stopped; non-Docker memory next step
+
+Owner stopped Docker investigation and recovery. Do not resume Docker work,
+alter its resources or make Docker a dependency for Cheshire Today development
+or diagnostics. Existing containers, images, volumes and configuration remain
+untouched. Earlier Docker recovery and Docker-dependent replay proposals are
+superseded, not a continuing prerequisite. No diagnostic was completed and
+no production allocation owner has been established.
+
+Accepted non-Docker methods reviewed without rerunning them:
+0052b68 August process-isolated synthetic article/PyMongo BSON harness already
+demonstrated temporary traced allocation release with elevated RSS and small
+later-cycle increments. Local GC made no material difference; Linux/glibc trim
+was unsupported on Mac. It did not exercise actual newsletter Motor operations.
+November sessions 01a1e607-41d7-7351-9bd3-47c4f6af0ead and
+01a1e60d-9406-7630-9c8b-169a09731954 already showed successful-path working
+objects collectible after actual return, using four small instrumented cases.
+Those cases did not measure real driver buffers, native allocations or failure
+paths. No repetition or recreation of these experiments is recommended now.
+
+Existing host Python 3.13.0 has Motor 3.3.1/PyMongo 4.5.0 distribution metadata,
+but matching package numbers do not make this Darwin arm64 runtime equivalent
+to production. No complete real-driver local persistence replay is established
+without a suitable existing nonproduction database. Mocking that database or
+adding another BSON-only replay would not fill the accepted driver-memory gap.
+Do not create a fake database/wire server or abandoned benchmark infrastructure.
+
+macOS limitations: Darwin allocator differs from Linux/glibc; the existing trim
+control explicitly refuses unsupported platforms. Linux /proc/smaps and
+container/cgroup accounting are unavailable on Mac. Current RSS and lifetime
+high-water are distinct, with platform-specific ru_maxrss units already handled
+by the existing helper. Host Python, CPU architecture and native-driver/runtime
+build equivalence are not verified against production. Local observations cannot
+prove Linux allocator, TLS/socket/pool or container-memory behaviour.
+
+Smallest practical recommendation, AWAITING APPROVAL, not executed: recover only
+the not-yet-reviewed 9 December normal 12:00 generation start/completion memory
+markers and surrounding existing Render memory/continuity evidence. Compare
+same-process RSS and traced-current/peak, plus allocated blocks where present,
+against the accepted 07:45 final 666.3 MiB sample and pre-midday approximately
+0.70 GB service chart. Do not directly subtract unlike RSS/container measures.
+No new run, instrumentation, query, installation or testing required. This is a
+new observation window, not repetition of the recovered 8 December or morning
+9 December investigations. If logs or continuity are missing, report UNKNOWN.
+
+Question answered would be whether the elevated post-newsletter process
+baseline persists and whether the next normal workload adds memory or reuses
+existing resident capacity. This is operational evidence, NOT an allocator-
+ownership diagnostic. Stable RSS can be consistent with reuse but does not
+prove it; higher RSS with low traced heap cannot distinguish fragmentation,
+live native allocation or tracing overhead. Existing markers do not include
+allocation stacks or tracing's own memory. No production instrumentation change
+is authorised. Production allocation owner remains UNKNOWN.
+
+Only this documentation decision was appended. All preceding 756155 bytes are
+preserved; before SHA-256
+33465eb54b622854db9eddacb85718cc21f6673cffac184402ff7c2be9c9205d.
+Held candidate, release HEAD and empty staging preserved. No Docker action,
+implementation, installation, infrastructure, production request/change,
+diagnostic experiment, test, build, paid AI, commit, push or deployment.
+QA-OPS-001 remains HIGH OPEN. Normal scheduled operations unchanged.
+
+## 9 December 2026 — actual midday generation memory observation
+
+Approved existing-marker review completed through actual Safari/Render.
+Recovered all 15 normal 12:00 generation phase records, not a new run.
+Current Live commit 8b85baa38ba6937f42453cb9a4377c6917eca843 and deployment
+dep-dc9tqhss728c738bdt3g unchanged. All phase/scheduler rows use instance 5t8vf.
+
+Logged current RSS / traced fields below are MiB. Calculations consistently
+use current_rss_mb, not the separately sampled lifetime-high-water rss_mb.
+
+| GMT phase | Current RSS | Traced current | Traced cumulative peak |
+| --- | ---: | ---: | ---: |
+| 07:45:23.764 accepted newsletter final marker | 666.3 | 20.3 | 676.7 |
+| 12:00:00.005 job start | 726.0 | 9.0 | 676.7 |
+| 12:01:28.823 Business/Tech complete | 741.5 | 32.0 | 676.7 |
+| 12:01:32.038 visible-pool cap complete | 802.0 | 32.3 | 676.7 |
+| 12:01:32.083 import coroutine returned | 799.1 | 22.3 | 676.7 |
+| 12:01:32.629 first cleanup read complete | 807.4 | 27.8 | 676.7 |
+| 12:01:32.652 first cleanup Stage 2 complete | 807.4 | 22.3 | 676.7 |
+| 12:01:37.865 second cleanup read complete | 852.8 | 22.3 | 676.7 |
+| 12:01:38.113 job complete | 852.8 | 22.3 | 676.7 |
+
+Noon run: +126.8 MiB RSS and +13.3 MiB current traced heap over 98.11 seconds.
+Allocated blocks 716033 to 818279. The cumulative traced peak remains 676.7
+throughout all 15 checkpoints, not a run-local peak or proof of no transient
+allocation. Business/Tech-to-cap bracket added 60.5 MiB; first cleanup Stage 2
+to second read added 45.4 MiB with equal sampled current heap. Bracketing does
+not establish allocation ownership.
+
+Newsletter final marker to noon start: +59.7 MiB RSS while current traced heap
+fell 20.3 to 9.0. Intervening operation/allocator ownership UNKNOWN; do not
+assign this post-marker increase to the newsletter. Newsletter final to noon
+completion: +186.5 MiB. The elevated baseline did not return to pre-newsletter
+levels and normal noon work added RSS, rather than demonstrating full reuse.
+
+Scheduler explicitly records executed successfully at 12:01:38.114 GMT.
+An unquoted plain-text Started server process query over bounded last 24 hours
+returns only the known replacement startup, 8 December 17:26:58 GMT, PID 46.
+No later startup was observed. Same instance label/cumulative counters plus
+unchanged Events support process continuity; no fresh in-process PID query.
+Events still end at the accepted 8 December 17:26 OOM / 17:27 recovery, with
+no newer failure/recovery/deployment event. A positive scheduler entry was
+retrieved using unquoted executed; an initially quoted multiword query did
+not return it. Current conclusions do not rely on that empty quoted search.
+
+At approximately 12:52:53 GMT, Render's last-hour service chart shows roughly
+0.83–0.85 GB of displayed 2 GB, about 42% used / 58% remaining, estimated
+1.15–1.17 GB headroom. Elevated plateau persists after noon completion.
+CPU is currently near idle, with a brief roughly 0.48 CPU run-associated peak
+against 1 CPU. One instance throughout. These are visual service-level estimates,
+not a new exact process-RSS sample; no post-12:01:38 process marker was obtained.
+
+No present exhaustion or evidence requiring intervention. Normal operations
+unchanged. Persistent baseline and ordinary-workload growth remain unresolved;
+no linear OOM forecast, allocator reuse proof or memory-safety certification.
+Production allocation owner remains UNKNOWN. No root-cause correction justified.
+
+Private evidence/report/manifest: memory-midday-20261209 under the existing
+visualization root. Includes raw loaded matching text, all parsed rows, actual
+Safari scheduler/startup/events/metric screenshots, before-image and manifest.
+Prior 760195 documentation bytes remain exact; before SHA-256
+6a43c6675bfb2bf723d52852c1f2a5a2f85b5c8a24052ee64ff1ac6b378f44aa.
+Held backend/test hashes unchanged, staging empty, release HEAD unchanged.
+No Docker work, historical reinvestigation, new experiments, profiling,
+tests/builds, database queries/mutations, job triggers, paid AI, restart,
+resize, scheduler changes, commit, push or deployment. No suspended scheduler
+worktree access. QA-OPS-001 remains HIGH OPEN.
+
+## 9 December 2026 — bounded memory-marker enhancement design review
+
+Read-only design/history review complete; NO implementation approved or made.
+Accepted production remains 8b85baa38ba6937f42453cb9a4377c6917eca843.
+Do not repeat the general memory investigation or restore Docker as a dependency.
+Production allocation owner remains UNKNOWN.
+
+Actual relevant diffs reviewed: 42736f9 initial twelve generation phases and
+normalised process high-water RSS; fd7cc82 Linux current VmRSS; 0cdc089 first
+Stage 2; 6ffcede fifteen-phase/helper-return and traced/block/GC counters;
+0052b68 test-only allocator/BSON/smaps/GC/trim controls; 4a2b126 Weekly markers;
+f12d635/a029936 Daily markers and finer persistence boundaries; 23079cc process-
+local active-operation identity. Targeted available helper/server/test history
+found no equivalent deployed own-tracing-memory, cgroup, process-start-token
+or completion-listener implementation/reversion. No universal never-attempted
+claim: external/session evidence is incomplete. Smaps parsing is a known
+test-only precedent, not a new technique or established failed Linux rollout.
+
+Confirmed existing coverage: all three families emit high-water/current RSS and
+current/process-cumulative traced peak. Generation also emits allocated blocks
+and GC counts. The common sampler ALREADY computes block/GC counts for Daily
+and Weekly, but those writers deliberately emit only two heap fields. Exposing
+the existing four numeric fields adds no sampling calls. Process ID also already
+exists in active-operation snapshots/startup logs, but not memory lines.
+
+Missing in production markers: tracing's own storage counter, colocated PID/
+process-start identity, anonymous/file/shared/swap breakdown, validated cgroup
+accounting, and a whole-scheduled-callable post-return sample. Existing article
+helper-return markers are already after their helper awaits; they are not outer
+job return. Newsletter function_returned markers are inside finally. November's
+four successful-path lifetime cases already established that distinction; do
+not repeat them or merely relabel the existing final marker as after release.
+
+Smallest proposed runtime scope, AWAITING EXPLICIT OWNER APPROVAL:
+1. backend/app/article_generation_observability.py: one extra tracing-bookkeeping
+counter using get_tracemalloc_memory while existing tracing is active; PID and
+bounded Linux process-start token; extend the SAME bounded /proc/self/status read
+for RssAnon/RssFile/RssShmem/VmSwap; emit already-computed newsletter block/GC
+counts. Preserve tracing depth, state and cumulative peaks. No snapshots/reset.
+2. backend/server.py: one idempotent passive EVENT_JOB_EXECUTED listener restricted
+to existing generation/Daily/Weekly job IDs, with one distinctly named immediate
+post-callable-return marker. No new jobs, target/cron/arg changes, delays, tasks,
+polling or changes to active-operation registry/release-safety semantics.
+
+Repository-pinned APScheduler and installed source version are both 3.11.1.
+Source inspection confirms async executor awaits the callable before creating
+the executed event and dispatching it. No callback was executed in this review.
+New marker must mean normal callable return only, not successful publication or
+delivery; business functions can catch errors internally. Exclude error/cancel
+events from released-locals claims; do not retain/log event/result/traceback/task
+objects. Current scheduled callables return no business payload. Immediate return
+is not process idle, forced collectability or proof that no other roots survive.
+
+Container proposal is optional best-effort v2 self-cgroup current/max plus
+anon/file counters at selected start/provider/persistence/return boundaries,
+not per-recipient/request. Validate current-process membership/mount scope using
+bounded metadata reads; omit explicitly if unavailable, unlimited or ambiguous.
+Do not assume 2 GB, read arbitrary host groups, walk ancestry or claim an exact
+Render/effective ancestor limit. Defer v1/complex layouts instead of adding a
+generic framework. These data are not operational clearance gates.
+
+Initial routine scope excludes full smaps and smaps_rollup: experimental parser
+exists, but mapping/page accounting is heavier than status counters. Also exclude
+heap snapshots, increased trace depth, continuous profiling, forced GC, trim,
+subprocesses, database/provider requests and diagnostic sample history.
+
+Expected overhead is low but unmeasured: one scalar tracing query/PID lookup,
+bounded small file reads and fixed formatting. Around sixteen additional scalar
+fields including already-collected newsletter counters can be constrained below
+roughly 1 KiB extra formatted data per marker. On a fully executed scheduled
+weekday, 59 current markers plus four proposed return markers imply tens of KiB
+extra log text, not measured memory savings. No new scheduled workloads. Exact
+latency/RSS cost UNKNOWN; kernel/file I/O and logging can still impose pressure,
+and fail-open exceptions cannot prevent kernel OOM or log backpressure.
+
+Reuse tests/test_article_generation_memory_observability.py for new focused
+coverage; existing newsletter and active-operation suites for preservation,
+without a new benchmark framework. Proposed cases: denied/malformed/oversized/
+missing Linux data, unlimited cgroups, PID changes, unsupported platforms,
+tracing failure, numeric/privacy bounds, exact post-return ordering, listener
+once-only/allowlist behaviour and unchanged exceptions/schedules/operations.
+No tests or build were run.
+
+Diagnostic value: distinguish tracing bookkeeping from tracked blocks; classify
+resident memory; reduce continuity ambiguity; compare process and scoped-group
+usage; sample after actual return. Cannot identify an allocating object/library,
+separate live anonymous memory from retained freed arenas, certify quiescence or
+exonerate concurrency. Sequential counters are not an atomic snapshot; macOS
+cannot validate actual Linux procfs/cgroup behaviour. No root-cause fix claimed.
+
+Private full review/manifest: memory-diagnostic-enhancement-review-20261209 under
+the existing visualization root. All prior 764389 documentation bytes preserved;
+before SHA-256 64767185c068863d7aa83f3476bb7704555188545fe09e0a61d2dc882cda6133.
+Held candidate/test hashes unchanged, staging empty, release HEAD unchanged.
+No runtime implementation, Docker, infrastructure, production request/change,
+generated workload, profiling activation, restart, resize, tests, builds,
+commits, pushes or deployments. QA-OPS-001 remains HIGH OPEN.
+
+## 9 December 2026 — isolated observability-only memory diagnostic candidate
+
+Owner-approved bounded implementation completed locally; NOT committed, pushed
+or deployed. Accepted production remains 8b85baa38ba6937f42453cb9a4377c6917eca843.
+No production requests or operational changes were made for this verification.
+Normal scheduling remains unchanged (operationally ACTIVE as last verified).
+This is diagnostic instrumentation, NOT a memory leak correction or an allocation-
+owner finding. Discretionary development otherwise remains frozen.
+
+Isolation: checked available disk before creating a detached linked worktree at
+/private/tmp/ct-memory-observability-20261209, exact production parent 8b85baa.
+About 21.1 MB tracked content / 22 MB checkout; 3.9 GiB available at creation,
+4.9 GiB at final observation. No full clone, installation or suspended scheduler-
+development worktree access. The held Business/Finance candidate remains in its
+original release worktree, byte-identical across server.py, both held tests and
+documentation. No held runtime/test edits were copied. All 770953 bytes of the
+latest documentation (SHA-256 cec2a9049d3b4316fe00aaa33d0d6da2168412737b0a1c68d9732af0d7f03cde)
+were preserved as the exact prefix before this append. Original unfinished main-
+checkout binary diff, index and Git configuration hashes remain unchanged.
+
+Exact candidate scope: backend/app/article_generation_observability.py,
+backend/server.py, tests/test_article_generation_memory_observability.py and
+docs/PROJECT_STATE.md. Two authorised runtime files; one reused regression module.
+
+New allowlisted measurements: tracemalloc_memory_bytes (tracing bookkeeping, not
+tracked application bytes); process_pid and Linux process_start_ticks when safely
+available; existing block/GC counters now emitted for Daily/Weekly markers; Linux
+current RSS, RssAnon/RssFile/RssShmem/VmSwap from one bounded status-file read.
+Preserved high-water rss_mb, current_rss_mb, current traced heap and process-
+cumulative heap peak meanings. No changes to preparation, trace depth/state or
+peak resets. Diagnostic-preparation-not-enabled, tracing-disabled, unsupported,
+partial and unavailable states are explicit; no fabricated zero heap readings.
+
+Optional cgroup-v2 accounting validates bounded current membership/mount metadata,
+checks exact direct self-PID membership, reads only fixed memory.current/max/stat
+files and rechecks membership. At most two deterministic candidates, no ancestry
+walk. Ambiguous, malformed, missing, unsupported or changing scope is omitted
+explicitly. self_v2_finite/unlimited status denotes SELF-CGROUP accounting only;
+memory.max is not asserted to be Render's effective service/ancestor limit.
+No inferred headroom or hardcoded 2 GB limit. Selected boundaries only: generation
+start/completion; Daily start/provider/evidence persistence; Weekly subscriber
+materialisation/provider; plus the external scheduled-return observation.
+
+One passive EVENT_JOB_EXECUTED listener, registered once per existing scheduler,
+allowlists morning/midday/evening generation, Daily Brief and four Weekly batches.
+scheduled_return_memory phase=scheduled_callable_returned means the scheduled
+callable returned normally, including skips and internally handled failures.
+It does NOT assert successful publication, provider acceptance, email delivery,
+idle process or complete collectability. Existing internal function_returned and
+helper-return markers remain unchanged. No retained event/result/task/traceback,
+new task, polling, delayed sampling, scheduling/argument/lock/retry change.
+Registration, collector and logging failures fail open. No payload, path or
+exception text is added to logs; numeric/status/job output is allowlisted.
+
+Verification: final combined directly relevant run 251 PASS, 28 existing
+deprecation warnings, 2.47 seconds. Modules: article-generation memory
+observability, Daily delivery, Weekly delivery and active-operation observability.
+Initial 70-test and intermediate 248/250-test runs overlap final evidence, not
+additional independent totals. Network connect/connect_ex/DNS disabled in the
+test process; inert fixtures, no provider/database network or production startup.
+New coverage includes bounded/denied/malformed/oversized Linux reads, disabled
+tracing, unchanged cumulative peaks, process identity caching/PID changes, cgroup
+scope/membership/unlimited/malformed accounting, privacy, independent collector
+failure and actual APScheduler coroutine-return event ordering. Original exact
+phase inventory and original numeric-field assertions remain covered.
+
+Independent read-only functional review (Russell) and operational-safety review
+(Lovelace) found no blocking findings. One low-severity malformed tracked cgroup
+row case was corrected to reject the sample and regression-covered; no behaviour
+outside diagnostics changed. Reviewers performed no edits or production actions.
+
+Bounded local sampling/formatting measurement: macOS 27.0.1 arm64, Python 3.13.0,
+100 calls per case, in-memory counting sink. Active-tracing generation median
+49.896 us / p95 52.417 us versus accepted helper 39.458 / 42.167 us; 419-420 UTF-8
+bytes versus 208 bytes. Daily median 50.041 us (442-443 bytes), Weekly 49.167 us
+(421-422 bytes), external return 46.208 us (429 bytes). Preparation-not-enabled
+generation median 5.209 us versus accepted 3.916 us. No generated article/email
+workloads, full snapshots, collection, native trim or database operations.
+These are tiny fresh-process Mac samples, not production-shaped measurements.
+Linux procfs/cgroup I/O, production-scale tracing bookkeeping and real log-sink
+cost remain UNVERIFIED; sequential readings are not atomic. Fail-open cannot
+prevent kernel stalls, log backpressure or OOM. Added instrumentation allocations
+can themselves affect current/peak counters. Allocation ownership remains UNKNOWN.
+
+Private report, final hashes/manifest, regression outputs, local timing evidence
+and independent review reconciliation are saved under the existing visualization
+root in memory-diagnostic-enhancement-20261209. No frontend/build changes or build
+run; no Docker, production profiling, AI calls, newsletter sends, database writes,
+restart, resize, scheduler changes, commit, push or deployment. Candidate awaits
+separate owner approval. QA-OPS-001 remains HIGH OPEN.
