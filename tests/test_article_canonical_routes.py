@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 from bson import ObjectId
 from fastapi import HTTPException
+from fastapi.testclient import TestClient
 from starlette.requests import Request
 
 os.environ.setdefault("MONGO_URL", "mongodb://localhost:27017")
@@ -122,6 +123,99 @@ def assert_permanent_redirect(response):
     assert "?" not in response.headers["location"]
 
 
+@pytest.fixture
+def article_spa_index(monkeypatch):
+    # Use the tracked HTML shell with the real FileResponse and cache policy.
+    public = server.ROOT_DIR.parent / "frontend" / "public"
+    monkeypatch.setattr(server, "_FRONTEND_DIR", public)
+    monkeypatch.setattr(server, "_INDEX_HTML", public / "index.html")
+    return server._INDEX_HTML
+
+
+def article_http_pair(path, status, user_agent="Mozilla/5.0", encoding="identity"):
+    # Exercise actual route dispatch without running application startup jobs.
+    client = TestClient(server.app, follow_redirects=False)
+    headers = {"User-Agent": user_agent, "Accept-Encoding": encoding}
+    get = client.get(path, headers=headers)
+    head = client.head(path, headers=headers)
+    assert get.status_code == status
+    assert head.status_code == status
+    assert head.headers == get.headers
+    assert head.content == b""
+    return get
+
+
+@pytest.mark.parametrize("prefix", ["/article", "/api/article"])
+@pytest.mark.parametrize("encoding", ["identity", "gzip"])
+@pytest.mark.parametrize("query", ["", "?utm_source=facebook&utm_medium=social&utm_campaign=social_publishing"])
+def test_article_http_canonical_and_tracked(monkeypatch, article_spa_index, prefix, encoding, query):
+    install_database(monkeypatch, active=[article_document()])
+    get = article_http_pair(f"{prefix}/{MONGO_ID}/{SLUG}{query}", 200, encoding=encoding)
+    if encoding == "gzip":
+        assert get.headers["content-encoding"] == "gzip"
+        assert "Accept-Encoding" in get.headers["vary"]
+    if prefix == "/article":
+        assert get.content == article_spa_index.read_bytes()
+        assert get.headers["cache-control"] == "public, max-age=0, must-revalidate"
+    else:
+        assert f'<link rel="canonical" href="{CANONICAL_URL}">' in get.text
+
+
+@pytest.mark.parametrize("prefix", ["/article", "/api/article"])
+@pytest.mark.parametrize(
+    ("archived", "overrides", "robots"),
+    [
+        (False, {}, "index"),
+        (False, {"manual_review_hidden_from_public": True}, "noindex"),
+        (True, {}, "noindex"),
+        (True, {"force_live": True}, "index"),
+    ],
+)
+def test_article_http_crawler_visibility(monkeypatch, prefix, archived, overrides, robots):
+    document = article_document(**overrides)
+    if archived:
+        document.pop("archived")  # Collection provenance alone must suffice.
+        install_database(monkeypatch, archived=[document])
+    else:
+        install_database(monkeypatch, active=[document])
+    get = article_http_pair(f"{prefix}/{MONGO_ID}/{SLUG}", 200, "facebookexternalhit/1.1")
+    assert get.headers["cache-control"] == "public, max-age=3600"
+    assert f'<link rel="canonical" href="{CANONICAL_URL}">' in get.text
+    assert f'<meta property="og:url" content="{CANONICAL_URL}">' in get.text
+    assert f'<meta property="og:image" content="{document["image"]}">' in get.text
+    assert f'<meta name="robots" content="{robots}, follow, max-image-preview:large">' in get.text
+
+
+@pytest.mark.parametrize("suffix", [
+    MONGO_ID, INTERNAL_UUID, SLUG, f"{INTERNAL_UUID}/{SLUG}",
+    f"{MONGO_ID}/old-title", f"000000000000000000000001/{SLUG}",
+])
+def test_article_http_legacy_redirects(monkeypatch, suffix):
+    install_database(monkeypatch, active=[article_document()])
+    get = article_http_pair(f"/article/{suffix}?utm_source=facebook&token=private", 301)
+    assert_permanent_redirect(get)
+
+
+def test_article_http_historical_facebook_redirect(monkeypatch):
+    install_database(monkeypatch)
+    old_id = "69e85a2b5c3fd0f57cf3a438"
+    get = article_http_pair(f"/article/{old_id}/old-title", 301)
+    assert get.headers["location"] == (
+        "https://cheshiretoday.co.uk/article/69e9031c87e34f348b321972/"
+        "the-cheshire-village-fighting-to-have-its-own-council"
+    )
+
+
+@pytest.mark.parametrize("path", [
+    f"/article/{INTERNAL_UUID}/{SLUG}", f"/article/{MONGO_ID}/missing",
+    f"/api/article/{MONGO_ID}/missing", "/article/too/many/segments", "/not-a-real-page",
+])
+def test_article_http_not_found(monkeypatch, path):
+    install_database(monkeypatch)
+    get = article_http_pair(path, 404, "Googlebot")
+    assert "location" not in get.headers
+
+
 @pytest.mark.parametrize(
     ("article_id", "slug"),
     [
@@ -167,7 +261,7 @@ def test_id_only_article_variants_redirect_to_mongo_canonical(
         "Mozilla/5.0 (compatible; Googlebot/2.1)",
     ],
 )
-def test_current_mongo_canonical_serves_without_redirect(monkeypatch, user_agent):
+def test_current_mongo_canonical_serves_without_redirect(monkeypatch, article_spa_index, user_agent):
     install_database(monkeypatch, active=[article_document()])
 
     response = asyncio.run(

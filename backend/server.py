@@ -17583,6 +17583,29 @@ async def serve_article_for_production_slug(article_id: str, slug: str, request:
 
     return _spa_index_or_500()
 
+
+class _GzipArticleHead(Response):
+    """Let gzip see the same file bytes as GET; Uvicorn suppresses the HEAD body."""
+
+    def __init__(self, file_response):
+        super().__init__(status_code=file_response.status_code)
+        self.file_response = file_response
+
+    async def __call__(self, scope, receive, send):
+        # FileResponse otherwise skips the file before gzip can set representation
+        # headers. Only the file sees GET, not the request or the HTTP transport.
+        await self.file_response({**scope, "method": "GET"}, receive, send)
+
+
+@app.head("/article/{article_id}/{slug}", include_in_schema=False)
+async def head_article_slug(article_id: str, slug: str, request: Request):
+    response = await serve_article_for_production_slug(article_id, slug, request)
+    if isinstance(response, FileResponse) and "gzip" in request.headers.get("accept-encoding", ""):
+        return _GzipArticleHead(response)
+    return response
+
+
+@api_router.head("/article/{article_id}/{slug}", include_in_schema=False)
 @api_router.get("/article/{article_id}/{slug}")
 async def serve_article_for_api_slug(article_id: str, slug: str):
     """Slug URL variant (API router)"""
