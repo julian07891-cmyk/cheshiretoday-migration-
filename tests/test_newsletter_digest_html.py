@@ -2,6 +2,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 import struct
 import sys
+from urllib.parse import quote
+
+import pytest
 
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1] / "backend"
@@ -186,6 +189,41 @@ def test_weekly_roundup_uses_verified_text_masthead_and_balanced_html(monkeypatc
     assert "Cafe &lt;Review&gt;" in rendered
     assert "&quot; onclick=&quot;alert(" in rendered
     assert "/api/email/track/open/" in rendered
+
+
+@pytest.mark.parametrize(
+    "image_fields, show_photo",
+    [
+        ({"image": "https://cheshiretoday.co.uk/images/story.jpg?w=576&v=2"}, True),
+        ({"image": "https://i.postimg.cc/0NSc2Tgd/a-realistic-well-lit-kitchen-tabletop-still-life.png"}, False),
+        ({"image": "https://postimg.cc/story"}, False),
+        ({"image": "https://postimage.org/story.jpg"}, False),
+        ({"image": "https://POSTIMAGES.ORG/story.png"}, False),
+        ({}, False),
+        ({"image": None}, False),
+        ({"image": ""}, False),
+    ],
+)
+def test_weekly_big_read_email_image_compatibility(monkeypatch, image_fields, show_photo):
+    article = {"id": "lead", "title": "Cheshire update", "content": "Local news.", **image_fields}
+    message = _capture_single_email(
+        monkeypatch, EmailService(), "send_weekly_roundup", ["reader@example.com"], article, []
+    )
+    rendered = message["html"]
+    _assert_balanced_html(rendered)
+    lead = rendered.split("The Big Read", 1)[1].split("</h1>", 1)[0]
+    if show_photo:
+        assert 'src="https://cheshiretoday.co.uk/images/story.jpg?w=576&amp;v=2"' in lead
+    else:
+        assert "<img" not in lead
+        assert "postimg.cc" not in rendered.lower()
+        assert "postimage" not in rendered.lower()
+
+    destination = "https://cheshiretoday.co.uk/article/lead/cheshire-update"
+    assert rendered.count(f'?url={quote(destination, safe="")}"') == (3 if show_photo else 2)
+    assert "Cheshire update</a>" in lead
+    assert "Local news." in rendered
+    assert destination in message["text"]
 
 
 def test_digest_identity_preheaders_and_logo_asset_are_shared(monkeypatch):

@@ -1634,7 +1634,7 @@ Cheshire Today Jobs Team
         big_read_id = big_read.get('id', big_read.get('_id', ''))
         big_read_url_original = self._article_url(big_read)
         big_read_url = self._get_tracked_url(tracking_id, big_read_url_original)
-        big_read_image = big_read.get('image', '')
+        big_read_image = self._safe_email_image_url(big_read.get('image', ''))
         big_read_excerpt = big_read.get('content', '')[:300].strip() + '...'
         
         # ICYMI section with tracked URLs
