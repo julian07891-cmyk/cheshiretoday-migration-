@@ -89,6 +89,198 @@ describe('Admin presentation and grouped navigation', () => {
   });
   const paths = () => global.fetch.mock.calls.map(([url]) => new URL(String(url), 'http://localhost').pathname);
 
+  describe('Operational Activity on Overview', () => {
+    const endpoint = '/api/admin/active-operations';
+    const counters = {
+      article_generation: 0, article_import: 0, article_maintenance: 0, daily_brief: 0,
+      weekly_roundup: 0, manual_newsletter: 0, admin_ai: 0, provider_evidence: 0,
+    };
+    const snapshot = (overrides = {}) => ({
+      status: 'known', reason: 'ok', scope: 'process_local', all_instances_covered: false,
+      instance_id: 'synthetic-1', process_id: 123, coverage_version: 'active_operations_v1',
+      coverage_age_seconds: 0, snapshot_at: new Date().toISOString(), active_counts: counters,
+      ...overrides,
+    });
+    const panel = () => container.querySelector('[aria-labelledby="activity-title"]');
+    const refresh = () => act(async () => panel().querySelector('button').click());
+    const status = () => panel().querySelector('[role="status"] span').textContent;
+    const values = () => Array.from(panel().querySelectorAll('dd'), el => el.textContent);
+    const unknown = () => {
+      expect(status()).toBe('UNKNOWN');
+      expect(values()).toEqual(Array(8).fill('—'));
+    };
+
+    beforeEach(async () => {
+      jest.useFakeTimers('modern');
+      jest.setSystemTime(new Date('2026-12-21T21:00:00Z'));
+      await renderDashboard();
+    });
+    afterEach(() => jest.useRealTimers());
+
+    test('explicit authenticated GET only, UTC identity, expiry without polling and Overview scope', async () => {
+      expect(paths()).not.toContain(endpoint);
+      unknown();
+      expect(panel().querySelectorAll('button')).toHaveLength(1);
+      global.fetch.mockResolvedValueOnce(response(snapshot({
+        snapshot_at: '2026-12-21T20:59:55.000123+00:00', coverage_age_seconds: 2,
+      })));
+      await refresh();
+      expect(paths().filter(path => path === endpoint)).toHaveLength(1);
+      const options = global.fetch.mock.calls.find(([url]) => String(url).endsWith(endpoint))[1];
+      expect(options.headers).toEqual({ Authorization: 'Bearer test-admin-token' });
+      expect(options.cache).toBe('no-store');
+      expect(status()).toBe('INACTIVE');
+      expect(values()).toEqual(Array(8).fill('0'));
+      expect(panel().textContent).toContain('synthetic-1 · PID 123');
+      expect(panel().textContent).toContain('2026-12-21 20:59:55 UTC');
+      expect(panel().textContent).toContain('This process only');
+      expect(panel().textContent).not.toContain('test-admin-token');
+      act(() => jest.advanceTimersByTime(22999));
+      expect(status()).toBe('INACTIVE');
+      act(() => jest.advanceTimersByTime(1));
+      unknown();
+      expect(paths().filter(path => path === endpoint)).toHaveLength(1);
+      await click('tab-articles');
+      expect(panel()).toBeNull();
+      await click('tab-overview');
+      unknown();
+    });
+
+    test.each(Object.keys(counters))('shows ACTIVE for %s alone', async key => {
+      const counts = { ...counters, [key]: 1 };
+      global.fetch.mockResolvedValueOnce(response(snapshot({ active_counts: counts })));
+      await refresh();
+      expect(status()).toBe('ACTIVE');
+      expect(values()).toEqual(Object.values(counts).map(String));
+    });
+
+    test('multiple active operations; clear prior results on navigation away from the page', async () => {
+      const counts = { ...counters, admin_ai: 2, article_generation: 1 };
+      global.fetch.mockResolvedValueOnce(response(snapshot({ active_counts: counts })));
+      await refresh();
+      expect(status()).toBe('ACTIVE');
+      expect(values()).toEqual(Object.values(counts).map(String));
+      act(() => window.dispatchEvent(new Event('pagehide')));
+      unknown();
+    });
+
+    test.each([
+      ['unknown', { status: 'unknown' }],
+      ['failed coverage', { reason: 'incomplete_coverage' }],
+      ['wrong version', { coverage_version: 'active_operations_v2' }],
+      ['wrong scope', { scope: 'global' }],
+      ['wrong topology', { all_instances_covered: true }],
+      ['missing coverage age', { coverage_age_seconds: undefined }],
+      ['invalid age', { coverage_age_seconds: -1 }],
+      ['old coverage', { coverage_age_seconds: 30 }],
+      ['old snapshot', { snapshot_at: '2026-12-21T20:59:29Z' }],
+      ['future snapshot', { snapshot_at: '2026-12-21T21:00:02Z' }],
+      ['invalid date', { snapshot_at: 'not a date' }],
+      ['no zone', { snapshot_at: '2026-12-21T21:00:00' }],
+      ['unknown instance', { instance_id: 'unknown' }],
+      ['bad PID', { process_id: 0 }],
+      ['missing counters', { active_counts: null }],
+      ['partial counters', { active_counts: { admin_ai: 0 } }],
+      ['extra counter', { active_counts: { ...counters, other: 0 } }],
+      ['negative', { active_counts: { ...counters, provider_evidence: -1 } }],
+      ['string', { active_counts: { ...counters, article_import: '0' } }],
+      ['boolean', { active_counts: { ...counters, weekly_roundup: false } }],
+      ['fractional', { active_counts: { ...counters, daily_brief: 0.5 } }],
+    ])('fails closed: %s', async (_, fields) => {
+      global.fetch.mockResolvedValueOnce(response(snapshot(fields)));
+      await refresh();
+      unknown();
+    });
+
+    test.each([
+      ['authentication failure', async () => ({ status: 401 })],
+      ['network failure', async () => { throw new Error('private details'); }],
+      ['malformed response', async () => response(null)],
+      ['JSON failure', async () => ({ status: 200, json: async () => { throw new Error('private details'); } })],
+    ])('clears successful results after %s', async (_, fail) => {
+      global.fetch.mockResolvedValueOnce(response(snapshot())).mockImplementationOnce(fail);
+      await refresh();
+      expect(status()).toBe('INACTIVE');
+      await refresh();
+      unknown();
+      expect(panel().textContent).not.toContain('private details');
+    });
+
+    test('only the latest manual refresh can populate the panel, even if abort is ignored', async () => {
+      let finish;
+      global.fetch.mockResolvedValueOnce(response(snapshot()))
+        .mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }))
+        .mockResolvedValueOnce(response(snapshot({ active_counts: { ...counters, daily_brief: 1 } })));
+      await refresh();
+      expect(status()).toBe('INACTIVE');
+      await refresh();
+      unknown();
+      await refresh();
+      expect(status()).toBe('ACTIVE');
+      await act(async () => finish(response(snapshot())));
+      expect(status()).toBe('ACTIVE');
+      expect(values()[3]).toBe('1');
+    });
+
+    test('missing session clears the previous reading without sending an anonymous request', async () => {
+      global.fetch.mockResolvedValueOnce(response(snapshot()));
+      await refresh();
+      expect(status()).toBe('INACTIVE');
+      localStorage.removeItem('cheshire_admin_token');
+      await refresh();
+      unknown();
+      expect(paths().filter(path => path === endpoint)).toHaveLength(1);
+    });
+
+    test('a session change in another tab invalidates the pending response', async () => {
+      let finish;
+      global.fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+      await refresh();
+      act(() => window.dispatchEvent(new StorageEvent('storage', { key: 'cheshire_admin_token' })));
+      await act(async () => finish(response(snapshot())));
+      unknown();
+    });
+
+    test('an outstanding refresh cannot repopulate a hidden page', async () => {
+      let finish;
+      global.fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+      await refresh();
+      jest.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+      act(() => document.dispatchEvent(new Event('visibilitychange')));
+      await act(async () => finish(response(snapshot())));
+      unknown();
+    });
+
+    test('elapsed request time consumes the remaining coverage window', async () => {
+      let finish;
+      global.fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+      await refresh();
+      act(() => jest.advanceTimersByTime(3000));
+      await act(async () => finish(response(snapshot({ coverage_age_seconds: 28 }))));
+      unknown();
+    });
+
+    test('window focus checks expiry even when timers were suspended', async () => {
+      global.fetch.mockResolvedValueOnce(response(snapshot()));
+      await refresh();
+      expect(status()).toBe('INACTIVE');
+      jest.setSystemTime(new Date('2026-12-21T21:05:00Z'));
+      act(() => window.dispatchEvent(new Event('focus')));
+      unknown();
+    });
+
+    test('timeout stays unknown after a late response and does not retry', async () => {
+      let finish;
+      global.fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+      await refresh();
+      act(() => jest.advanceTimersByTime(10000));
+      expect(panel().textContent).toContain('timed out');
+      await act(async () => finish(response(snapshot())));
+      unknown();
+      expect(paths().filter(path => path === endpoint)).toHaveLength(1);
+    });
+  });
+
   test('places six clear management areas before the preserved overview shortcuts and statistics', async () => {
     await renderDashboard();
     const nav = control('admin-navigation');

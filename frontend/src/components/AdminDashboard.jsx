@@ -37,6 +37,7 @@ import {
 import ManualReviewEditorialMetadata from './ManualReviewEditorialMetadata';
 import SocialPublishingDialog from './admin/SocialPublishingDialog';
 import AdminAnalyticsPanel from './admin/AdminAnalyticsPanel';
+import OperationalActivityPanel from './admin/OperationalActivityPanel';
 
 // Memoized stat card for performance
 const StatCard = memo(({ title, value, icon: Icon, color }) => (
@@ -3172,6 +3173,10 @@ const handleDeleteArticle = async (articleId) => {
           </Card>
         </div>
 
+        )}
+
+        {activeTab === 'overview' && (
+          <OperationalActivityPanel getAuthHeaders={getAuthHeaders} sessionKey={TOKEN_KEY} />
         )}
 
         {/* Original operational actions remain together behind the Stage 1 disclosure. */}
