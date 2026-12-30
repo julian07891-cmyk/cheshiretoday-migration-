@@ -3,9 +3,20 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
+import logging
 from typing import Final
 
 from pymongo.errors import DuplicateKeyError
+
+from . import daily_brief_diagnostics
+from .article_generation_observability import log_daily_brief_memory
+
+
+def _mapping_checkpoint(phase, origin):
+    try:
+        log_daily_brief_memory(logging.getLogger(__name__), phase, origin)
+    except Exception:
+        pass
 
 
 PROVIDER_MESSAGE_COLLECTION: Final = "newsletter_provider_messages"
@@ -198,6 +209,14 @@ class ResendDeliveryEvidenceRepository:
     async def save_acceptances(self, rows, *, accepted_at=None, run_fields=None):
         timestamp = accepted_at or datetime.now(timezone.utc)
         run_fields = dict(run_fields or {})
+        origin = None
+        if run_fields.get("digest_time") == "DailyBrief":
+            try:
+                origin = daily_brief_diagnostics.mapping_origin()
+            except Exception:
+                pass
+        first = origin is not None
+        completed = 0
         saved = 0
         for row in rows or ():
             provider_message_id = row.get("provider_message_id")
@@ -225,14 +244,27 @@ class ResendDeliveryEvidenceRepository:
                 {"$setOnInsert": document},
                 upsert=True,
             )
+            if first:
+                _mapping_checkpoint("first_mapping_upsert_completed", origin)
             if getattr(result, "upserted_id", None) is not None:
                 saved += 1
             outbound = await self.messages.find_one({
                 "provider": "resend",
                 "provider_message_id": document["provider_message_id"],
             })
+            if first:
+                first = False
+                _mapping_checkpoint("first_mapping_readback_completed", origin)
             if outbound:
                 await self._correlate_retained_events(outbound)
+                # Count completed paths, not attempts or new inserts. A missing
+                # readback or failed reconciliation never qualifies.
+                if origin is not None and completed < 10:
+                    completed += 1
+                    if completed == 1:
+                        _mapping_checkpoint("first_retained_reconciliation_completed", origin)
+                    elif completed == 10:
+                        _mapping_checkpoint("tenth_mapping_completed", origin)
         return saved
 
     async def record_event(self, event):

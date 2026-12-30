@@ -11486,3 +11486,30 @@ root in memory-diagnostic-enhancement-20261209. No frontend/build changes or bui
 run; no Docker, production profiling, AI calls, newsletter sends, database writes,
 restart, resize, scheduler changes, commit, push or deployment. Candidate awaits
 separate owner approval. QA-OPS-001 remains HIGH OPEN.
+
+## QA-OPS-001 — 30 December 2026 | isolated Daily Brief diagnostic candidate
+
+Local, uncommitted B+C candidate only, based on eb45ef0c49534e30760bf92eefce088783143090.
+No production change. The 08:17:49 GMT preventive restart was separate; the
+replacement settled at 6.009%. QA-OPS-001 remains HIGH OPEN. The general
+development freeze continues. No allocator, batching or delivery change.
+
+Daily-only memory markers after the first mapping upsert and readback, first
+completed retained-event reconciliation and tenth completed mapping reuse the
+enhanced collector. Readback completion does not imply a hit. Only a returned
+mapping followed by completed reconciliation counts towards ten; existing rows
+can qualify. Self-cgroup headroom is non-negative finite limit minus usage
+where available, not a Render service guarantee. Traced peak is cumulative.
+
+Aggregate Resend handler starts, exits (including errors/cancellation), opening
+and current in-flight counts and maximum are scoped to the serving loop thread,
+from before synchronous submission through the internal function_returned
+marker. The external Daily scheduled_callable_returned event independently
+samples only the instantaneous gauge. Correlate adjacent records by job, time
+and process; never infer a durable receipt, upstream arrival, queue depth,
+campaign membership or allocation ownership. No per-reader diagnostic state.
+
+Isolated synthetic regression: 22 new tests passed; combined 800 passed with
+the same pre-existing asymmetric decorator-comparison failure at
+tests/test_active_operation_status.py:273 as the untouched baseline (778 passed).
+No release, live validation or memory improvement claimed.

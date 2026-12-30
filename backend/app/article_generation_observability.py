@@ -11,6 +11,8 @@ import time
 import tracemalloc
 from typing import Mapping
 
+from . import daily_brief_diagnostics as daily_diagnostics
+
 try:
     import resource
 except ImportError:  # pragma: no cover - exercised through the None fallback
@@ -105,6 +107,7 @@ WEEKLY_ROUNDUP_COUNT_FIELDS = frozenset(
 
 DAILY_BRIEF_PHASES = frozenset(
     {
+        *daily_diagnostics.MAPPING_PHASES,
         "scheduled_start",
         "subscriber_materialisation_completed",
         "candidate_context_preparation_completed",
@@ -428,7 +431,8 @@ _MEMORY_STATUS_VALUES = {
 }
 
 
-def _append_memory_measurements(fields: list[str], *, cgroup: bool = False) -> None:
+def _append_memory_measurements(fields: list[str], *, cgroup: bool = False,
+                                include_headroom: bool = False) -> None:
     """Each optional collector fails independently; logs contain only allowlists."""
     diagnostics = {}
     for sampler, status in (
@@ -459,6 +463,11 @@ def _append_memory_measurements(fields: list[str], *, cgroup: bool = False) -> N
     for key, permitted in _MEMORY_STATUS_VALUES.items():
         if isinstance(diagnostics.get(key), str) and diagnostics[key] in permitted:
             fields.append(f"{key}={diagnostics[key]}")
+    if include_headroom and diagnostics.get("cgroup_memory_status") == "self_v2_finite":
+        limit = diagnostics.get("cgroup_memory_limit_bytes")
+        used = diagnostics.get("cgroup_memory_current_bytes")
+        if type(limit) is int and type(used) is int and limit > 0 and used >= 0:
+            fields.append(f"cgroup_memory_headroom_bytes={max(0, limit - used)}")
 
 
 def log_scheduled_callable_return_memory(logger, job_id: str) -> None:
@@ -474,6 +483,8 @@ def log_scheduled_callable_return_memory(logger, job_id: str) -> None:
         except Exception:
             pass
         _append_memory_measurements(fields, cgroup=True)
+        if job_id == "daily_brief":
+            daily_diagnostics.append_counts(fields, scheduled_return=True)
         logger.info(" ".join(fields))
     except Exception:
         return
@@ -588,9 +599,11 @@ def log_daily_brief_memory(
             high_water = None
         if high_water is not None:
             fields.append(f"rss_mb={high_water:.1f}")
-        _append_memory_measurements(fields, cgroup=phase in {
+        mapping = phase in daily_diagnostics.MAPPING_PHASES
+        _append_memory_measurements(fields, cgroup=mapping or phase in {
             "scheduled_start", "provider_returned", "acceptance_evidence_persistence_completed",
-        })
+        }, include_headroom=mapping)
+        daily_diagnostics.append_counts(fields)
         for key, value in (counts or {}).items():
             if (
                 key in DAILY_BRIEF_COUNT_FIELDS

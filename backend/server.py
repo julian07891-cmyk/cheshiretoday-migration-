@@ -140,6 +140,7 @@ from app.newsletter_management_email import (
     NewsletterManagementEmailPurpose,
     NewsletterManagementEmailRequest,
 )
+from app import daily_brief_diagnostics
 from app.resend_delivery_evidence import (
     PROVIDER_EVENT_COLLECTION,
     PROVIDER_MESSAGE_COLLECTION,
@@ -14911,35 +14912,47 @@ async def get_digest_log(limit: int = 50, auth: bool = Depends(get_admin_auth)):
 @_observe_active_operation("provider_evidence")
 async def receive_resend_webhook(request: Request):
     """Verify and retain bounded Resend delivery evidence."""
-    max_body_bytes = 256 * 1024
-    secret = os.environ.get("RESEND_WEBHOOK_SECRET", "").strip()
-    if not secret:
-        raise HTTPException(status_code=503, detail="Webhook unavailable")
-    body_parts = []
-    body_size = 0
-    async for part in request.stream():
-        body_size += len(part)
-        if body_size > max_body_bytes:
-            raise HTTPException(status_code=413, detail="Webhook payload too large")
-        body_parts.append(part)
-    raw_body = b"".join(body_parts)
-    signature_headers = {
-        name: request.headers.get(name)
-        for name in ("svix-id", "svix-timestamp", "svix-signature")
-    }
     try:
-        payload = verify_resend_webhook(raw_body, signature_headers, secret)
-        event = normalize_resend_event(payload, signature_headers["svix-id"])
-    except ValueError:
-        raise HTTPException(status_code=400, detail="Invalid webhook") from None
-    if event is None:
-        return Response(status_code=204)
-    try:
-        await _resend_delivery_evidence_repository().record_event(event)
+        daily_brief_diagnostics.handler_started()
+        observed = True
     except Exception:
-        logger.error("Resend webhook evidence persistence failed")
-        raise HTTPException(status_code=503, detail="Webhook unavailable") from None
-    return Response(status_code=204)
+        observed = False
+    try:
+        max_body_bytes = 256 * 1024
+        secret = os.environ.get("RESEND_WEBHOOK_SECRET", "").strip()
+        if not secret:
+            raise HTTPException(status_code=503, detail="Webhook unavailable")
+        body_parts = []
+        body_size = 0
+        async for part in request.stream():
+            body_size += len(part)
+            if body_size > max_body_bytes:
+                raise HTTPException(status_code=413, detail="Webhook payload too large")
+            body_parts.append(part)
+        raw_body = b"".join(body_parts)
+        signature_headers = {
+            name: request.headers.get(name)
+            for name in ("svix-id", "svix-timestamp", "svix-signature")
+        }
+        try:
+            payload = verify_resend_webhook(raw_body, signature_headers, secret)
+            event = normalize_resend_event(payload, signature_headers["svix-id"])
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid webhook") from None
+        if event is None:
+            return Response(status_code=204)
+        try:
+            await _resend_delivery_evidence_repository().record_event(event)
+        except Exception:
+            logger.error("Resend webhook evidence persistence failed")
+            raise HTTPException(status_code=503, detail="Webhook unavailable") from None
+        return Response(status_code=204)
+    finally:
+        if observed:
+            try:
+                daily_brief_diagnostics.handler_exited()
+            except Exception:
+                pass
 
 
 @api_router.get("/admin/newsletter-delivery/{campaign_id}")
@@ -20666,6 +20679,7 @@ async def send_scheduled_news_digest(digest_time: str = "DailyBrief"):
         except Exception:
             pass
 
+    diagnostic_window = None
     daily_memory_checkpoint("scheduled_start")
     
     try:
@@ -21217,6 +21231,11 @@ async def send_scheduled_news_digest(digest_time: str = "DailyBrief"):
             {"digest_time": digest_time, "date_key": date_key, "instance_id": instance_id},
             {"$set": delivery_counts},
         )
+        if digest_time == "DailyBrief":
+            try:
+                diagnostic_window = daily_brief_diagnostics.open_window(daily_memory_started_at)
+            except Exception:
+                pass
         success_count = email_service.send_daily_brief(
             prepared_deliveries=deliveries,
             token_service=token_service,
@@ -21382,7 +21401,15 @@ async def send_scheduled_news_digest(digest_time: str = "DailyBrief"):
         except:
             pass
     finally:
-        daily_memory_checkpoint("function_returned")
+        try:
+            daily_memory_checkpoint("function_returned")
+        finally:
+            if diagnostic_window is not None:
+                try:
+                    daily_brief_diagnostics.close_window(diagnostic_window)
+                except Exception:
+                    pass
+                diagnostic_window = None
 
 
 @_observe_active_operation("weekly_roundup")
